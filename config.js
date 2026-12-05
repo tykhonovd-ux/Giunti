@@ -1,6 +1,5 @@
-/* Сюда вставляются 2 строки из Supabase: Project Settings → API (Data API / API Keys).
-   Это публичные данные для приложения: секретный ключ (service_role / secret) сюда НЕ вставлять. */
+/* Supabase: Project URL и publishable key (публичные данные приложения; данные защищены входом и правилами доступа). */
 window.APP_CONFIG={
- SUPABASE_URL:'https://YOUR-PROJECT.supabase.co',
- SUPABASE_KEY:'YOUR-PUBLISHABLE-OR-ANON-KEY'
+ SUPABASE_URL:'https://wdzhnxcugsczazftauxq.supabase.co',
+ SUPABASE_KEY:'sb_publishable_kFUh2QoasPgdseTaGL6M-g_ajDfVqJd'
 };
