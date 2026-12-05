@@ -1,0 +1,679 @@
+{
+const I18N={
+ru:{
+ T:{ROE:'ROE',MUFOLA:'Муфта',ARMADIO:'Шкаф',OTHER:'Прочее'},
+ P:{P:'P — люк (pozzetto)',DENT:'D — внутри здания',MURO:'Стена (muro)',COLON:'Колонка (colonnina)',PALO:'Столб (palo)'},
+ PS:{P:'Люк',DENT:'Внутри',MURO:'Стена',COLON:'Колонка',PALO:'Столб'},
+ S:{done:'Готово (F)',wip:'В работе',nog:'Собрано, не сварено',redo:'Переделать'},
+ hint:{spilata:'петля: кабель закольцован и идёт дальше'},
+ slot:{ROE:{before:'До',out:'Снаружи (наклейка R / Q)',in:'Внутри: панель адаптеров',cass:'Внутри: кассета сварки'},MUFOLA:{in:'Внутри',cass:'Кассеты',pozz:'Готовая в люке'},ARMADIO:{before:'До: вошедшие кабели',cass:'Кассеты',after:'После'},extra:'Доп. фото'},
+ tab:{list:'Журнал',tree:'Шкафы',report:'Отчёт',map:'Карта'},ttl:{list:'Журнал',tree:'Шкафы',report:'Отчёт за месяц',map:'Карта точек'},
+ add:'+ Запись',cancel:'Отмена',yes:'Да',offline:'Хранилище сейчас недоступно: записи сохраняются только в этом браузере и без фото.',
+ search:'Адрес, номер ROE/кварты, R10, заметка…',allT:'Все типы',allR:'Все шкафы',allS:'Любой статус',month:'Месяц',
+ count:(a,b)=>`${a} из ${b} записей`,atR:(r,n,q)=>` · у R${r}: ROE ${n}, кварт ${q}`,noFound:'Ничего не найдено. Попробуйте номер (например 41) или R10.',emptyJ:'Журнал пуст. Нажмите «+ Запись», чтобы добавить первую работу.',
+ cab:'каб.',photo:'фото',redoW:'переделать',noR:'Без R',noRec:'Пока нет записей.',
+ treeNote:'Шкаф → муфты → ROE. ROE попадает под муфту, если их номера пересекаются (например муфта 36:43 и ROE 41:43).',
+ treeSum:(n,q,a,m,c)=>`ROE ${n} · кварт ${q} · AG ${a} · муфт ${m} · шкаф ${c}`,orphan:'ROE без найденной муфты',
+ fileLang:'Язык файла',roeQ:k=>k?`ROE на ${k} Q`:'ROE без числа кварт',qIn:'кварт в ROE',agAll:'сварок (AG) всего',mufN:'муфт',armN:'шкафов',redoN:'переделать',nogN:'не сварено',
+ byQ:'ROE по числу кварт',mufH:'Муфты',armH:'Шкафы',none:'Нет.',noMonth:'За этот месяц записей нет.',
+ th:{date:'Дата',place:'Место',nums:'Номера',cables:'Кабели',conn:'Соедин.',feat:'Особенности'},
+ mkX:'Готовлю Excel…',mkP:'Готовлю PDF…',libX:'Не загрузилась библиотека Excel.',libP:'Не загрузилась библиотека PDF.',
+ dlNo:'Скачивание файлов недоступно в этом окне',dlOk:'Файл готов',dlDecl:'Отменено',dlHost:'Откройте в браузере, чтобы сохранить файл',dlErr:'Не удалось сохранить файл',
+ mapPts:n=>`Точек с GPS: ${n}. Нажмите точку, чтобы открыть запись.`,mapNote:'Схема без подложки: картографические плитки в этом окне не загружаются. В карточке записи есть кнопка «Открыть в Google Maps».',mapNone:'Нет точек с координатами',m:'м',
+ linkMuf:'Входит в муфту',linkRoe:'ROE этой муфты',expBtn:'⬇ Отчёт',expH:'Скачать отчёт PDF / Excel',back:'← Назад',del:'Удалить',edit:'Изменить',gmaps:'Открыть в Google Maps',noPh:'Фото нет.',
+ kv:{date:'Дата',place:'Место',addr:'Адрес',nums:'Номера',r:'Шкаф',q:'Кварты',ag:'Сварок (AG)',agAuto:' (по 4 на кварту)',cables:'Кабели',cass:'Кассеты',conn:'Соединения',st:'Статус',flags:'Особенности',notes:'Заметки',who:'Кто делал',gps:'GPS',noGps:'нет'},
+ newRec:'Новая запись',editRec:'Изменить запись',f:{date:'Дата',city:'Город',place:'Место установки',addr:'Адрес',nums:'Номера (кварты/ROE)',numsPh:'26:29 или 43:48-51:53',r:'Шкаф R',q:'Кварт (Q)',ag:'Сварок (AG)',agNote:q=>'Если поле пустое, считаю по 4 сварки на кварту'+(q?': '+q*4:'')+'.',cabM:'Кабелей к ROE',cabA:'Кабелей вошло',cass:'Кассет',conn:'Соединений',photos:'Фото',phNote:'GPS берётся из самого снимка. Если у фото нет GPS, вставьте координаты ниже.',coords:'Координаты GPS',coordsPh:'45.0703, 7.6869 или ссылка Google Maps',st:'Статус',flags:'Особенности',notes:'Заметки',notesPh:'что переделать, сколько волокон, проблемы…',who:'Кто делал',whoPh:'Имя'},
+ shot:'📷 Снять',gal:'Из галереи',rm:'Убрать',gpsY:'GPS есть',gpsN:'Без GPS',save:'Сохранить',saving:'Сохраняю…',saved:'Сохранено',full:'Хранилище заполнено',saveErr:'Не сохранилось, попробуйте ещё раз',
+ askDel:'Удалить эту запись? Фото останутся в хранилище.',deleted:'Удалено',delErr:'Не удалось удалить',
+ noAssets:'Загрузка фото недоступна: откройте как владелец страницы',upl:(i,n)=>`Загружаю фото ${i} из ${n}…`,uplErr:'Фото не загрузилось',phDone:n=>n?`Готово. ${n} фото без GPS: проверьте координаты`:'Фото добавлены, GPS есть',notLoaded:'Журнал пока не загрузился, проверьте связь',lost:'Связь с хранилищем потеряна'
+},
+it:{
+ T:{ROE:'ROE',MUFOLA:'Muffola',ARMADIO:'Armadio',OTHER:'Altro'},
+ P:{P:'P — pozzetto',DENT:'D — dentro edificio',MURO:'Muro',COLON:'Colonnina',PALO:'Palo'},
+ PS:{P:'Pozzetto',DENT:'Dentro',MURO:'Muro',COLON:'Colonnina',PALO:'Palo'},
+ S:{done:'Fatto (F)',wip:'In corso',nog:'Non giuntato',redo:'Da rifare'},
+ hint:{spilata:'cavo ad anello, prosegue'},
+ slot:{ROE:{before:'Prima',out:'Esterno (etichetta R / Q)',in:'Interno: pannello adattatori',cass:'Interno: cassetta giunzioni'},MUFOLA:{in:'Interno',cass:'Cassette',pozz:'Chiusa nel pozzetto'},ARMADIO:{before:'Prima: cavi entrati',cass:'Cassette',after:'Dopo'},extra:'Foto extra'},
+ tab:{list:'Registro',tree:'Armadi',report:'Rapporto',map:'Mappa'},ttl:{list:'Registro',tree:'Armadi',report:'Rapporto mensile',map:'Mappa punti'},
+ add:'+ Lavoro',cancel:'Annulla',yes:'Sì',offline:'Archivio non disponibile: i lavori restano solo in questo browser e senza foto.',
+ search:'Indirizzo, numero ROE/quartina, R10, nota…',allT:'Tutti i tipi',allR:'Tutti gli armadi',allS:'Qualsiasi stato',month:'Mese',
+ count:(a,b)=>`${a} di ${b} lavori`,atR:(r,n,q)=>` · R${r}: ROE ${n}, quartine ${q}`,noFound:'Nessun risultato. Prova un numero (es. 41) o R10.',emptyJ:'Registro vuoto. Premi «+ Lavoro» per aggiungere il primo.',
+ cab:'cavi',photo:'foto',redoW:'da rifare',noR:'Senza R',noRec:'Ancora nessun lavoro.',
+ treeNote:'Armadio → muffole → ROE. Una ROE va sotto la muffola se i numeri si sovrappongono (es. muffola 36:43 e ROE 41:43).',
+ treeSum:(n,q,a,m,c)=>`ROE ${n} · quartine ${q} · AG ${a} · muffole ${m} · armadio ${c}`,orphan:'ROE senza muffola trovata',
+ fileLang:'Lingua file',roeQ:k=>k?`ROE da ${k} Q`:'ROE senza Q',qIn:'quartine nelle ROE',agAll:'giunzioni (AG) totali',mufN:'muffole',armN:'armadi',redoN:'da rifare',nogN:'non giuntate',
+ byQ:'ROE per numero di quartine',mufH:'Muffole',armH:'Armadi',none:'Nessuno.',noMonth:'Nessun lavoro in questo mese.',
+ th:{date:'Data',place:'Posa',nums:'Numeri',cables:'Cavi',conn:'Giunz.',feat:'Particolarità'},
+ mkX:'Preparo Excel…',mkP:'Preparo PDF…',libX:'Libreria Excel non caricata.',libP:'Libreria PDF non caricata.',
+ dlNo:'Download non disponibile in questa finestra',dlOk:'File pronto',dlDecl:'Annullato',dlHost:'Apri nel browser per salvare il file',dlErr:'Impossibile salvare il file',
+ mapPts:n=>`Punti con GPS: ${n}. Tocca un punto per aprire il lavoro.`,mapNote:'Schema senza sfondo: le mappe non si caricano in questa finestra. Nella scheda del lavoro c\'è «Apri in Google Maps».',mapNone:'Nessun punto con coordinate',m:'m',
+ linkMuf:'Collegata alla muffola',linkRoe:'ROE di questa muffola',expBtn:'⬇ Rapporto',expH:'Scarica rapporto PDF / Excel',back:'← Indietro',del:'Elimina',edit:'Modifica',gmaps:'Apri in Google Maps',noPh:'Nessuna foto.',
+ kv:{date:'Data',place:'Posa',addr:'Indirizzo',nums:'Numeri',r:'Armadio',q:'Quartine',ag:'Giunzioni (AG)',agAuto:' (4 per quartina)',cables:'Cavi',cass:'Cassette',conn:'Giunzioni',st:'Stato',flags:'Particolarità',notes:'Note',who:'Tecnico',gps:'GPS',noGps:'no'},
+ newRec:'Nuovo lavoro',editRec:'Modifica lavoro',f:{date:'Data',city:'Città',place:'Posa',addr:'Indirizzo',nums:'Numeri (quartine/ROE)',numsPh:'26:29 o 43:48-51:53',r:'Armadio R',q:'Quartine (Q)',ag:'Giunzioni (AG)',agNote:q=>'Se vuoto, conto 4 giunzioni per quartina'+(q?': '+q*4:'')+'.',cabM:'Cavi verso ROE',cabA:'Cavi entrati',cass:'Cassette',conn:'Giunzioni',photos:'Foto',phNote:'Il GPS viene letto dalla foto. Se manca, inserisci le coordinate sotto.',coords:'Coordinate GPS',coordsPh:'45.0703, 7.6869 o link Google Maps',st:'Stato',flags:'Particolarità',notes:'Note',notesPh:'cosa rifare, fibre, problemi…',who:'Tecnico',whoPh:'Nome'},
+ shot:'📷 Scatta',gal:'Dalla galleria',rm:'Rimuovi',gpsY:'GPS ok',gpsN:'Senza GPS',save:'Salva',saving:'Salvo…',saved:'Salvato',full:'Archivio pieno',saveErr:'Non salvato, riprova',
+ askDel:'Eliminare questo lavoro? Le foto restano in archivio.',deleted:'Eliminato',delErr:'Impossibile eliminare',
+ noAssets:'Caricamento foto non disponibile: apri come proprietario',upl:(i,n)=>`Carico foto ${i} di ${n}…`,uplErr:'Foto non caricata',phDone:n=>n?`Fatto. ${n} foto senza GPS: controlla le coordinate`:'Foto aggiunte, GPS ok',notLoaded:'Registro non ancora caricato, controlla la connessione',lost:'Connessione all\'archivio persa'
+},
+en:{
+ T:{ROE:'ROE',MUFOLA:'Splice closure',ARMADIO:'Cabinet',OTHER:'Other'},
+ P:{P:'P — manhole (pozzetto)',DENT:'D — inside building',MURO:'Wall (muro)',COLON:'Street pillar (colonnina)',PALO:'Pole (palo)'},
+ PS:{P:'Manhole',DENT:'Inside',MURO:'Wall',COLON:'Pillar',PALO:'Pole'},
+ S:{done:'Done (F)',wip:'In progress',nog:'Assembled, not spliced',redo:'Redo'},
+ hint:{spilata:'looped cable, continues on'},
+ slot:{ROE:{before:'Before',out:'Outside (R / Q label)',in:'Inside: adapter panel',cass:'Inside: splice tray'},MUFOLA:{in:'Inside',cass:'Splice trays',pozz:'Closed in manhole'},ARMADIO:{before:'Before: incoming cables',cass:'Splice trays',after:'After'},extra:'Extra photo'},
+ tab:{list:'Log',tree:'Cabinets',report:'Report',map:'Map'},ttl:{list:'Log',tree:'Cabinets',report:'Monthly report',map:'Points map'},
+ add:'+ Job',cancel:'Cancel',yes:'Yes',offline:'Storage unavailable: jobs are kept only in this browser and without photos.',
+ search:'Address, ROE/quartina number, R10, note…',allT:'All types',allR:'All cabinets',allS:'Any status',month:'Month',
+ count:(a,b)=>`${a} of ${b} jobs`,atR:(r,n,q)=>` · R${r}: ROE ${n}, quartine ${q}`,noFound:'Nothing found. Try a number (e.g. 41) or R10.',emptyJ:'Log is empty. Tap «+ Job» to add the first one.',
+ cab:'cables',photo:'photos',redoW:'redo',noR:'No R',noRec:'No jobs yet.',
+ treeNote:'Cabinet → closures → ROE. A ROE goes under a closure when their numbers overlap (e.g. closure 36:43 and ROE 41:43).',
+ treeSum:(n,q,a,m,c)=>`ROE ${n} · quartine ${q} · AG ${a} · closures ${m} · cabinet ${c}`,orphan:'ROE with no matching closure',
+ fileLang:'File language',roeQ:k=>k?`ROE with ${k} Q`:'ROE without Q',qIn:'quartine in ROE',agAll:'splices (AG) total',mufN:'closures',armN:'cabinets',redoN:'to redo',nogN:'not spliced',
+ byQ:'ROE by number of quartine',mufH:'Splice closures',armH:'Cabinets',none:'None.',noMonth:'No jobs this month.',
+ th:{date:'Date',place:'Place',nums:'Numbers',cables:'Cables',conn:'Splices',feat:'Notes'},
+ mkX:'Building Excel…',mkP:'Building PDF…',libX:'Excel library did not load.',libP:'PDF library did not load.',
+ dlNo:'Downloads are not available in this window',dlOk:'File ready',dlDecl:'Cancelled',dlHost:'Open in a browser to save the file',dlErr:'Could not save the file',
+ mapPts:n=>`Points with GPS: ${n}. Tap a point to open the job.`,mapNote:'Schematic without a basemap: map tiles do not load in this window. Each job has an «Open in Google Maps» button.',mapNone:'No points with coordinates',m:'m',
+ linkMuf:'Connected to closure',linkRoe:'ROE on this closure',expBtn:'⬇ Report',expH:'Download report PDF / Excel',back:'← Back',del:'Delete',edit:'Edit',gmaps:'Open in Google Maps',noPh:'No photos.',
+ kv:{date:'Date',place:'Place',addr:'Address',nums:'Numbers',r:'Cabinet',q:'Quartine',ag:'Splices (AG)',agAuto:' (4 per quartina)',cables:'Cables',cass:'Trays',conn:'Splices',st:'Status',flags:'Features',notes:'Notes',who:'Technician',gps:'GPS',noGps:'none'},
+ newRec:'New job',editRec:'Edit job',f:{date:'Date',city:'City',place:'Placement',addr:'Address',nums:'Numbers (quartine/ROE)',numsPh:'26:29 or 43:48-51:53',r:'Cabinet R',q:'Quartine (Q)',ag:'Splices (AG)',agNote:q=>'If empty, I count 4 splices per quartina'+(q?': '+q*4:'')+'.',cabM:'Cables to ROE',cabA:'Incoming cables',cass:'Trays',conn:'Splices',photos:'Photos',phNote:'GPS is read from the photo itself. If a photo has none, paste coordinates below.',coords:'GPS coordinates',coordsPh:'45.0703, 7.6869 or a Google Maps link',st:'Status',flags:'Features',notes:'Notes',notesPh:'what to redo, fibres, problems…',who:'Technician',whoPh:'Name'},
+ shot:'📷 Take',gal:'From gallery',rm:'Remove',gpsY:'GPS ok',gpsN:'No GPS',save:'Save',saving:'Saving…',saved:'Saved',full:'Storage is full',saveErr:'Not saved, try again',
+ askDel:'Delete this job? Photos stay in storage.',deleted:'Deleted',delErr:'Could not delete',
+ noAssets:'Photo upload unavailable: open as the page owner',upl:(i,n)=>`Uploading photo ${i} of ${n}…`,uplErr:'Photo did not upload',phDone:n=>n?`Done. ${n} photos without GPS: check coordinates`:'Photos added, GPS ok',notLoaded:'Log not loaded yet, check the connection',lost:'Lost connection to storage'
+}};
+
+const X={
+ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
+ offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
+ acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
+ inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
+ mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
+it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
+ offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
+ acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
+ inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
+ mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
+en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
+ offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
+ acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
+ inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
+ mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
+for(const k of Object.keys(X)){I18N[k].tab.set=X[k].tab;I18N[k].ttl.set=X[k].ttl;I18N[k].x=X[k];
+ I18N[k].noAssets=I18N[k].uplErr;I18N[k].dlNo='';}
+
+const PLACE_SHORT={P:'P',DENT:'D',MURO:'MURO',COLON:'COLON',PALO:'PALO'};
+const FLAGS=['spilata','refare cavo','2 volte','problema cavo'];
+const SLOTS={ROE:['before','out','in','cass'],MUFOLA:['in','cass','pozz'],ARMADIO:['before','cass','after'],OTHER:[]};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y.slice(2)};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let UI=LS('ui')||'ru';if(!I18N[UI])UI='ru';
+let t=I18N[UI];
+const slotLabel=(type,s)=>s==='extra'?t.slot.extra:(t.slot[type]||{})[s]||s;
+const toast=x=>{const e=$('#toast');e.textContent=x;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+const ask=x=>new Promise(r=>{$('#dlgT').textContent=x;$('#dlg').hidden=false;$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;r(true)};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true;r(false)}});
+
+/* номера: "26:29", "43:48-51:53", "39,40,41:43" */
+function nums(s){const out=new Set();String(s||'').split(/[\s,;\-–]+/).forEach(x=>{const m=x.match(/^(\d+)(?::(\d+))?$/);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(b<a)[a,b]=[b,a];if(b-a>400)b=a+400;for(let i=a;i<=b;i++)out.add(i)});return out}
+const ag=r=>(+r.ag||0)||(+r.q||0)*4;
+const rKey=r=>String(r.r||'').replace(/^\s*R\s*/i,'').trim();
+
+let cabDocs={};let db=null,assets=null,downloads=null,recs=[],ready=false,offline=false;
+const st={q:'',type:'',r:'',status:'',month:'',repMonth:today().slice(0,7),lang:LS('lang')||'it',mapR:''};
+
+function applyUI(){document.documentElement.lang=UI;$('#ui').value=UI;$('#add').textContent=t.add;$('#exp').textContent=t.expBtn;$('#dlgNo').textContent=t.cancel;$('#dlgYes').textContent=t.yes;document.querySelectorAll('.tabs a').forEach(a=>a.querySelector('span').textContent=t.tab[a.dataset.v])}
+/* ---------- views ---------- */
+const view=$('#view');
+const curView=()=>{const v=(location.hash||'#list').slice(1);return ['list','tree','report','map','set'].includes(v)?v:'list'};
+function route(){const name=curView();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===name));$('#ttl').textContent=t.ttl[name];render(name)}
+function render(name=curView()){
+ if(!ready)return;
+ const S=window.SBX?SBX.status():{pending:0,online:true,member:true};const banner=!S.member?`<div class="banner">${esc(t.x.notMem)}</div>`:S.pending?`<div class="banner">${esc(S.online?t.x.pendQ(S.pending):t.x.offQ(S.pending))}</div>`:'';
+ if(name==='tree')view.innerHTML=banner+tree();
+ else if(name==='report')view.innerHTML=banner+report();
+ else if(name==='map'){view.innerHTML=banner+mapView();drawMap()}
+ else if(name==='set')view.innerHTML=banner+settingsView();
+ else view.innerHTML=banner+list();
+}
+const allR=()=>[...new Set(recs.map(rKey).filter(Boolean))].sort((a,b)=>(+a||1e9)-(+b||1e9)||a.localeCompare(b));
+function filtered(){
+ const q=st.q.trim().toLowerCase();const qn=/^\d+$/.test(q)?+q:null;const qr=q.match(/^r\s*(\d+)$/);
+ return recs.filter(r=>{
+  if(st.type&&r.type!==st.type)return false;
+  if(st.r&&rKey(r)!==st.r)return false;
+  if(st.status&&r.status!==st.status)return false;
+  if(st.month&&!(r.date||'').startsWith(st.month))return false;
+  if(!q)return true;
+  if(qr)return rKey(r)===qr[1];
+  if(qn!==null&&(nums(r.nums).has(qn)||rKey(r)===q))return true;
+  const names=Object.values(I18N).map(L=>L.T[r.type]).join(' ');
+  return [r.address,r.city,r.notes,r.who,r.type,names,r.nums,(r.flags||[]).join(' '),'r'+rKey(r)].join(' ').toLowerCase().includes(q);
+ }).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+}
+function entry(r){
+ const ph=(r.photos||[]).length;
+ const bits=[r.address,r.q?r.q+' Q':'',ag(r)?ag(r)+' AG':'',r.cables?r.cables+' '+t.cab:'',ph?t.photo+' '+ph:'',(r.flags||[]).join(', ')].filter(Boolean).join(' · ');
+ return `<div class="entry t-${esc(r.type)}" data-open="${esc(r.id)}" role="button" tabindex="0">
+  <div class="d">${esc(fmtD(r.date))}<small>${esc(r.city||'')}</small></div>
+  <div><div class="m"><span class="tag">${esc(t.T[r.type]||r.type)}</span> ${esc(PLACE_SHORT[r.place]||'')} ${r.nums?'№ '+esc(r.nums):''}</div>
+   <div class="s">${esc(bits)}</div>
+   <div class="st ${esc(r.status)}">${esc(t.S[r.status]||'')}</div></div>
+  <div class="r">${rKey(r)?'R'+esc(rKey(r)):''}</div></div>`;
+}
+const opt=(o,v,all)=>`<option value="">${esc(all)}</option>`+Object.entries(o).map(([k,x])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(x)}</option>`).join('');
+function list(){
+ const rs=filtered();
+ const roeN=rs.filter(r=>r.type==='ROE');
+ return `<div class="row"><input class="search" id="q" type="search" placeholder="${esc(t.search)}" value="${esc(st.q)}"></div>
+ <div class="row" style="margin:10px 0">
+  <select id="fType" aria-label="${esc(t.allT)}">${opt(t.T,st.type,t.allT)}</select>
+  <select id="fR" aria-label="${esc(t.allR)}">${opt(Object.fromEntries(allR().map(k=>[k,'R'+k])),st.r,t.allR)}</select>
+  <select id="fSt" aria-label="${esc(t.allS)}">${opt(t.S,st.status,t.allS)}</select>
+  <input class="in" id="fM" type="month" value="${esc(st.month)}" aria-label="${esc(t.month)}">
+ </div>
+ <p class="note">${esc(t.count(rs.length,recs.length)+(st.r?t.atR(st.r,roeN.length,roeN.reduce((s,r)=>s+(+r.q||0),0)):''))}</p>
+ ${rs.length?rs.map(entry).join(''):`<div class="empty">${esc(recs.length?t.noFound:t.emptyJ)}</div>`}`;
+}
+function tree(){
+ const keys=allR();const none=recs.filter(r=>!rKey(r)&&r.type!=='OTHER');
+ if(!recs.length)return `<div class="empty">${esc(t.noRec)}</div>`;
+ const node=(r,lv)=>`<div class="node t-${esc(r.type)}" style="--lv:${lv}" data-open="${esc(r.id)}" role="button" tabindex="0"><span class="tag">${esc(t.T[r.type])}</span><span>${r.nums?'№ '+esc(r.nums):''} ${esc(r.address||'')}</span><span class="x">${r.q?esc(r.q)+' Q · ':''}${esc(fmtD(r.date))}${r.status==='redo'?' · <b style="color:var(--redo)">'+esc(t.redoW)+'</b>':''}</span></div>`;
+ const block=(k,rs)=>{
+  const arm=rs.filter(r=>r.type==='ARMADIO'),muf=rs.filter(r=>r.type==='MUFOLA'),roe=rs.filter(r=>r.type==='ROE');
+  const used=new Set();
+  const mufHtml=muf.map(m=>{const ns=nums(m.nums);const kids=roe.filter(r=>{for(const n of nums(r.nums))if(ns.has(n))return true;return false});kids.forEach(c=>used.add(c.id));return node(m,1)+kids.map(c=>node(c,2)).join('')}).join('');
+  const rest=roe.filter(r=>!used.has(r.id));
+  const q=roe.reduce((s,r)=>s+(+r.q||0),0),a=rs.reduce((s,r)=>s+ag(r),0);
+  return `<details class="cab"${keys.length<4?' open':''}><summary><span class="rn">${k?'R'+esc(k):esc(t.noR)}</span><span class="sum">${esc(t.treeSum(roe.length,q,a,muf.length,arm.length))}</span></summary>
+   ${k?docsBlock(k):''}${arm.map(x=>node(x,0)).join('')}${mufHtml}${rest.length?`<div class="node" style="--lv:1;cursor:default"><span class="note">${esc(t.orphan)}</span></div>`+rest.map(c=>node(c,2)).join(''):''}</details>`;
+ };
+ return `<p class="note">${esc(t.treeNote)}</p>`+keys.map(k=>block(k,recs.filter(r=>rKey(r)===k&&r.type!=='OTHER'))).join('')+(none.length?block('',none):'');
+}
+/* ---------- report ---------- */
+function monthData(m){
+ const rs=recs.filter(r=>(r.date||'').startsWith(m)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const roe=rs.filter(r=>r.type==='ROE'),muf=rs.filter(r=>r.type==='MUFOLA'),arm=rs.filter(r=>r.type==='ARMADIO');
+ const byQ={};roe.forEach(r=>{const k=+r.q||0;byQ[k]=(byQ[k]||0)+1});
+ const sum=a=>a.reduce((s,r)=>s+ag(r),0);
+ return {rs,roe,muf,arm,byQ,qSum:roe.reduce((s,r)=>s+(+r.q||0),0),agSum:sum(rs),agRoe:sum(roe),agMuf:sum(muf),agArm:sum(arm),redo:rs.filter(r=>r.status==='redo'),nog:rs.filter(r=>r.status==='nog'),oth:rs.filter(r=>r.type==='OTHER')};
+}
+function report(){
+ const d=monthData(st.repMonth);
+ const qRows=Object.keys(d.byQ).map(Number).sort((a,b)=>a-b).map(k=>`<tr><td>${esc(t.roeQ(k))}</td><td class="n">${d.byQ[k]}</td></tr>`).join('');
+ const det=(rs,cols)=>rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(t.th.date)}</th><th>${esc(t.th.place)}</th><th>${esc(t.th.nums)}</th><th>R</th>${cols.map(c=>`<th class="n">${esc(c[0])}</th>`).join('')}<th>${esc(t.th.feat)}</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(fmtD(r.date))}</td><td>${esc([PLACE_SHORT[r.place],r.address].filter(Boolean).join(' · '))}</td><td>${esc(r.nums)}</td><td>${rKey(r)?'R'+esc(rKey(r)):''}</td>${cols.map(c=>`<td class="n">${esc(c[1](r))}</td>`).join('')}<td>${esc([...(r.flags||[]),r.notes].filter(Boolean).join('; '))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="note">${esc(t.none)}</p>`;
+ const Q=['Q',r=>r.q||''],A=['AG',r=>ag(r)||''];
+ return `<div class="exp"><h3>${esc(t.expH)}</h3>
+  <div class="g2"><label>${esc(t.month)}<input class="in" type="month" id="repM" value="${esc(st.repMonth)}"></label>
+  <label>${esc(t.fileLang)}<select id="lang">${[['it','Italiano'],['en','English'],['ru','Русский']].map(([l,n])=>`<option value="${l}"${st.lang===l?' selected':''}>${n}</option>`).join('')}</select></label></div>
+  <div class="g2"><button class="btn pri big" id="pdf">⬇ PDF</button><button class="btn pri big" id="xls">⬇ Excel</button></div>
+  <p class="note" id="dlNote">${downloads?'':esc(t.dlNo)}</p></div>
+ <div class="kpis"><div class="kpi" style="--c:var(--roe)"><b>${d.roe.length}</b><span>ROE</span></div><div class="kpi"><b>${d.qSum}</b><span>${esc(t.qIn)}</span></div><div class="kpi"><b>${d.agSum}</b><span>${esc(t.agAll)}</span></div><div class="kpi" style="--c:var(--muf)"><b>${d.muf.length}</b><span>${esc(t.mufN)}</span></div><div class="kpi" style="--c:var(--arm)"><b>${d.arm.length}</b><span>${esc(t.armN)}</span></div>${d.redo.length?`<div class="kpi" style="--c:var(--redo)"><b>${d.redo.length}</b><span>${esc(t.redoN)}</span></div>`:''}${d.nog.length?`<div class="kpi" style="--c:var(--muf)"><b>${d.nog.length}</b><span>${esc(t.nogN)}</span></div>`:''}</div>
+ ${d.rs.length?`<h3>${esc(t.byQ)}</h3><table style="margin:8px 0 22px"><tbody>${qRows}</tbody></table>
+ <h3>ROE</h3>${det(d.roe,[Q,A])}
+ <h3 style="margin-top:22px">${esc(t.mufH)}</h3>${det(d.muf,[[t.th.cables,r=>r.cables||''],Q,A])}
+ <h3 style="margin-top:22px">${esc(t.armH)}</h3>${det(d.arm,[[t.th.cables,r=>r.cables||''],[t.th.conn,r=>r.conn||''],Q,A])}
+ ${d.oth.length?`<h3 style="margin-top:22px">${esc(t.T.OTHER)}</h3><table><tbody>${d.oth.map(r=>`<tr><td style="white-space:nowrap">${esc(fmtD(r.date))}</td><td>${esc([r.city,rKey(r)?'R'+rKey(r):'',r.notes].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table>`:''}`:`<div class="empty">${esc(t.noMonth)}</div>`}
+`;
+}
+const L={
+ it:{title:'Rapporto lavori',month:'Mese',who:'Tecnico',sum:'Riepilogo',cnt:'Quantità',tot:'Totale',quart:'Quartine',ag:'Giunzioni (AG)',muf:'Muffole',arm:'Armadi',roe:'ROE',redo:'Da rifare',nog:'Non giuntate',date:'Data',city:'Città',type:'Tipo',place:'Posa',numbers:'Numeri',r:'Armadio',cables:'Cavi',conn:'Giunzioni',status:'Stato',notes:'Note',addr:'Indirizzo',gps:'GPS',det:'Dettaglio lavori',file:'rapporto'},
+ en:{title:'Work report',month:'Month',who:'Technician',sum:'Summary',cnt:'Qty',tot:'Total',quart:'Quartine',ag:'Splices (AG)',muf:'Splice closures',arm:'Cabinets',roe:'ROE',redo:'To redo',nog:'Not spliced',date:'Date',city:'City',type:'Type',place:'Placement',numbers:'Numbers',r:'Cabinet',cables:'Cables',conn:'Splices',status:'Status',notes:'Notes',addr:'Address',gps:'GPS',det:'Job list',file:'report'},
+ ru:{title:'Отчёт о работах',month:'Месяц',who:'Монтажник',sum:'Итого',cnt:'Кол-во',tot:'Всего',quart:'Кварты',ag:'Сварки (AG)',muf:'Муфты',arm:'Шкафы',roe:'ROE',redo:'Переделать',nog:'Не сварено',date:'Дата',city:'Город',type:'Тип',place:'Место',numbers:'Номера',r:'Шкаф',cables:'Кабели',conn:'Соединения',status:'Статус',notes:'Заметки',addr:'Адрес',gps:'GPS',det:'Список работ',file:'otchet'}
+};
+const stripF=s=>String(s).replace(/\s*\(F\)$/,'');
+function exportRows(d,x,lg){const I=I18N[lg];return d.rs.map(r=>[fmtD(r.date),r.city||'',I.T[r.type]||r.type,I.PS[r.place]||'',r.address||'',r.nums||'',rKey(r)?'R'+rKey(r):'',r.q||'',ag(r)||'',r.cables||'',r.conn||'',stripF(I.S[r.status]||''),[...(r.flags||[]),r.notes].filter(Boolean).join('; '),r.lat?(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6):''])}
+function exportHead(x){return[x.date,x.city,x.type,x.place,x.addr,x.numbers,x.r,'Q','AG',x.cables,x.conn,x.status,x.notes,x.gps]}
+function summaryRows(d,x,lg){const I=I18N[lg];const rows=Object.keys(d.byQ).map(Number).sort((a,b)=>a-b).map(k=>[I.roeQ(k),d.byQ[k]]);return[...rows,[x.roe+' — '+x.tot,d.roe.length],[x.quart,d.qSum],[x.ag+' — ROE',d.agRoe],[x.muf,d.muf.length],[x.ag+' — '+x.muf,d.agMuf],[x.arm,d.arm.length],[x.ag+' — '+x.arm,d.agArm],[x.ag+' — '+x.tot,d.agSum],[x.nog,d.nog.length],[x.redo,d.redo.length]]}
+const loaded={};
+function loadLib(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete loaded[src];no(new Error('lib'))};document.head.appendChild(s)}))}
+async function save(filename,data){
+ if(!downloads){toast(t.dlNo);return}
+ try{await downloads.save({filename,data});toast(t.dlOk)}catch(e){toast(e&&e.code==='declined'?t.dlDecl:e&&e.code==='host_unavailable'?t.dlHost:t.dlErr)}
+}
+async function doXls(){
+ const lg=st.lang,x=L[lg],d=monthData(st.repMonth);
+ $('#dlNote').textContent=t.mkX;
+ try{await loadLib('lib/xlsx.mini.min.js')}catch(e){$('#dlNote').textContent=t.libX;return}
+ const wb=XLSX.utils.book_new();
+ const s1=XLSX.utils.aoa_to_sheet([[x.title+' — '+st.repMonth],[x.who,LS('who')||''],[],[x.sum,x.cnt],...summaryRows(d,x,lg)]);s1['!cols']=[{wch:34},{wch:12}];
+ XLSX.utils.book_append_sheet(wb,s1,x.sum.slice(0,31));
+ const s2=XLSX.utils.aoa_to_sheet([exportHead(x),...exportRows(d,x,lg)]);s2['!cols']=[8,10,12,10,24,14,8,5,5,6,8,10,30,22].map(w=>({wch:w}));
+ XLSX.utils.book_append_sheet(wb,s2,x.det.slice(0,31));
+ const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+ $('#dlNote').textContent='';
+ await save(`${x.file}-${st.repMonth}.xlsx`,new Uint8Array(buf));
+}
+async function doPdf(){
+ const lg=st.lang,x=L[lg],d=monthData(st.repMonth);
+ $('#dlNote').textContent=t.mkP;
+ try{await loadLib('lib/pdfmake.min.js');await loadLib('lib/vfs_fonts.js')}catch(e){$('#dlNote').textContent=t.libP;return}
+ const head=exportHead(x).slice(0,13);
+ const body=exportRows(d,x,lg).map(r=>r.slice(0,13).map(String));
+ const def={pageOrientation:'landscape',pageSize:'A4',pageMargins:[28,32,28,32],defaultStyle:{font:'Roboto',fontSize:8},
+  content:[{text:x.title,fontSize:18,bold:true},{text:`${x.month}: ${st.repMonth}    ${x.who}: ${LS('who')||''}`,margin:[0,2,0,12]},
+   {text:x.sum,fontSize:12,bold:true,margin:[0,0,0,4]},
+   {table:{widths:[200,60],body:[[{text:'',bold:true},{text:x.cnt,bold:true}],...summaryRows(d,x,lg).map(r=>[String(r[0]),{text:String(r[1]),alignment:'right'}])]},layout:'lightHorizontalLines',margin:[0,0,0,14]},
+   {text:x.det,fontSize:12,bold:true,margin:[0,0,0,4]},
+   body.length?{table:{headerRows:1,widths:[34,40,44,40,'*',50,30,18,20,24,34,38,'*'],body:[head.map(h=>({text:h,bold:true})),...body]},layout:'lightHorizontalLines'}:{text:'—'}]};
+ pdfMake.createPdf(def).getBlob(async b=>{$('#dlNote').textContent='';await save(`${x.file}-${st.repMonth}.pdf`,b)});
+}
+/* ---------- map (Leaflet + OpenStreetMap) ---------- */
+function mapView(){
+ const pts=recs.filter(r=>r.lat&&r.lng&&(!st.mapR||rKey(r)===st.mapR));
+ return `<div class="row" style="margin-bottom:10px"><select id="mapR" aria-label="${esc(t.allR)}">${opt(Object.fromEntries(allR().map(k=>[k,'R'+k])),st.mapR,t.allR)}</select><button class="btn" id="mapMe">${esc(t.x.mapMe)}</button><span class="note">${esc(t.mapPts(pts.length))}</span></div>
+ ${mapPlansUI()}
+ <div id="lmap" style="height:calc(100vh - 250px);min-height:320px;border-radius:14px;overflow:hidden"></div>
+ <p class="note">${esc(t.x.mapNote2)}</p>`;
+}
+let LM=null,meMk=null;const mapPos=JSON.parse(LS('mapPos')||'null');
+function drawMap(){
+ const el=$('#lmap');if(!el||!window.L)return;
+ if(LM){LM.remove();LM=null}
+ LM=window.L.map(el,{zoomControl:true});
+ window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(LM);
+ const col={ROE:'#1c64d8',MUFOLA:'#d9480f',ARMADIO:'#2b8a3e',OTHER:'#777'};
+ const pts=recs.filter(r=>r.lat&&r.lng&&(!st.mapR||rKey(r)===st.mapR));
+ const ll=[];
+ pts.forEach(p=>{const m=window.L.circleMarker([+p.lat,+p.lng],{radius:p.type==='ARMADIO'?11:8,color:'#fff',weight:2,fillColor:col[p.type]||'#777',fillOpacity:1}).addTo(LM);
+  m.bindTooltip(esc((t.T[p.type]||p.type)+' '+(p.type==='ARMADIO'?'R'+rKey(p):(p.nums||''))+(rKey(p)&&p.type!=='ARMADIO'?' · R'+rKey(p):'')));
+  m.on('click',()=>detail(p.id));ll.push([+p.lat,+p.lng])});
+ geoPlans().forEach(p=>{ll.push(p.g.A,p.g.B)});
+ if(ll.length)LM.fitBounds(ll,{padding:[30,30],maxZoom:17});else LM.setView(mapPos||[45.63,11.30],mapPos?15:12);
+ LM.on('moveend',()=>{const c=LM.getCenter();LS('mapPos',JSON.stringify([c.lat,c.lng]))});
+ drawPlans();
+}
+function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('nogeo'));navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:true,timeout:20000,maximumAge:30000})})}
+async function mapMe(){toast(t.x.gpsWait);try{const c=await locate();if(!LM)return;if(meMk)meMk.remove();meMk=window.L.circleMarker([c.latitude,c.longitude],{radius:9,color:'#fff',weight:3,fillColor:'#f5c400',fillOpacity:1}).addTo(LM);LM.setView([c.latitude,c.longitude],17)}catch(e){toast(t.x.gpsErr)}}
+async function gpsHere(){toast(t.x.gpsWait);try{const c=await locate();const i=$('#frm')&&$('#frm').elements.coords;if(i)i.value=c.latitude.toFixed(6)+', '+c.longitude.toFixed(6);if(F){F.lat=+c.latitude.toFixed(6);F.lng=+c.longitude.toFixed(6)}toast(t.x.gpsOk(Math.round(c.accuracy)))}catch(e){toast(t.x.gpsErr)}}
+
+/* ---------- cabinet documents: sinottico / planimetria, plan check, plan overlay ---------- */
+const DX={
+ru:{docs:'Документы шкафа',sin:'Синоттико',plan:'Планиметрия',other:'Другое',add:'+ Добавить PDF',none:'нет файла',ver:'версия',hist:'Старые версии',open:'Открыть',onMap:'Привязать к карте',mapped:'✓ на карте',up:'Загружаю документ…',ok:'Документ сохранён',askRm:'Убрать этот документ?',load:'Открываю документ…',loadErr:'Документ не открылся. Первый раз нужен интернет.',page:'Лист',back:'← Назад',
+ chk:'Сверка со схемой',chkBtn:(a,b)=>`Сверка со схемой: ${a} из ${b} ROE`,chkH:v=>`Схема от ${v}`,direct:'Прямо от шкафа',muf:'Муфта',
+ st:{done:'сделано',nog:'не сварено',wip:'в работе',redo:'переделать',no:'нет в журнале',ko:'KO diniego'},extra:'В журнале, но нет на схеме',
+ sum:(a,b,c,d,e)=>`ROE на схеме: ${a}. Сделано: ${b}. Не сварено или в работе: ${c}. Нет в журнале: ${d}. KO: ${e}.`,mufSum:(a,b)=>`Муфт на схеме: ${a}, в журнале: ${b}.`,
+ cal:['1. Нажмите на плане (сверху) узнаваемое место: шкаф, люк, угол дома.','2. Нажмите то же место на карте (снизу) или «Я стою здесь».','3. Вторая точка, подальше от первой: нажмите её на плане.','4. И то же место на карте.','Готово: план лёг на карту. Проверьте и сохраните.'],
+ here:'📍 Я стою здесь',reset:'Сначала',saveGeo:'Сохранить',saved:'Привязка сохранена. План виден во вкладке «Карта».',opacity:'Прозрачность',plans:'Планы на карте',noPlans:'Привяжите планиметрию шкафа к карте: Шкафы → R… → Планиметрия → «Привязать к карте».'},
+it:{docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',other:'Altro',add:'+ Aggiungi PDF',none:'nessun file',ver:'versione',hist:'Versioni precedenti',open:'Apri',onMap:'Posiziona sulla mappa',mapped:'✓ sulla mappa',up:'Carico documento…',ok:'Documento salvato',askRm:'Rimuovere questo documento?',load:'Apro documento…',loadErr:'Documento non aperto. La prima volta serve internet.',page:'Foglio',back:'← Indietro',
+ chk:'Verifica con lo schema',chkBtn:(a,b)=>`Verifica schema: ${a} di ${b} ROE`,chkH:v=>`Schema del ${v}`,direct:'Direttamente dall\'armadio',muf:'Muffola',
+ st:{done:'fatto',nog:'non giuntato',wip:'in corso',redo:'da rifare',no:'non nel registro',ko:'KO diniego'},extra:'Nel registro ma non nello schema',
+ sum:(a,b,c,d,e)=>`ROE nello schema: ${a}. Fatti: ${b}. Non giuntati o in corso: ${c}. Non nel registro: ${d}. KO: ${e}.`,mufSum:(a,b)=>`Muffole nello schema: ${a}, nel registro: ${b}.`,
+ cal:['1. Tocca sulla planimetria (sopra) un punto riconoscibile: armadio, pozzetto, angolo di casa.','2. Tocca lo stesso punto sulla mappa (sotto) o «Sono qui».','3. Secondo punto, lontano dal primo: toccalo sulla planimetria.','4. E lo stesso punto sulla mappa.','Fatto: la planimetria è sulla mappa. Controlla e salva.'],
+ here:'📍 Sono qui',reset:'Ricomincia',saveGeo:'Salva',saved:'Posizione salvata. La planimetria è nella scheda «Mappa».',opacity:'Trasparenza',plans:'Planimetrie sulla mappa',noPlans:'Posiziona una planimetria: Armadi → R… → Planimetria → «Posiziona sulla mappa».'},
+en:{docs:'Cabinet documents',sin:'Sinottico',plan:'Planimetria',other:'Other',add:'+ Add PDF',none:'no file',ver:'version',hist:'Older versions',open:'Open',onMap:'Place on map',mapped:'✓ on map',up:'Uploading document…',ok:'Document saved',askRm:'Remove this document?',load:'Opening document…',loadErr:'Could not open the document. The first time needs internet.',page:'Sheet',back:'← Back',
+ chk:'Check against diagram',chkBtn:(a,b)=>`Diagram check: ${a} of ${b} ROE`,chkH:v=>`Diagram of ${v}`,direct:'Straight from the cabinet',muf:'Closure',
+ st:{done:'done',nog:'not spliced',wip:'in progress',redo:'redo',no:'not in journal',ko:'KO diniego'},extra:'In the journal but not on the diagram',
+ sum:(a,b,c,d,e)=>`ROE on the diagram: ${a}. Done: ${b}. Not spliced or in progress: ${c}. Not in journal: ${d}. KO: ${e}.`,mufSum:(a,b)=>`Closures on the diagram: ${a}, in journal: ${b}.`,
+ cal:['1. Tap a recognisable spot on the plan (top): cabinet, manhole, house corner.','2. Tap the same spot on the map (bottom) or «I am here».','3. A second point, far from the first: tap it on the plan.','4. And the same spot on the map.','Done: the plan sits on the map. Check it and save.'],
+ here:'📍 I am here',reset:'Start over',saveGeo:'Save',saved:'Placement saved. The plan shows in the Map tab.',opacity:'Opacity',plans:'Plans on the map',noPlans:'Place a cabinet plan: Cabinets → R… → Planimetria → «Place on map».'}};
+const dx=()=>DX[UI]||DX.ru;
+function parseDocName(name){
+ const n=String(name||'');const kind=/SINOT/i.test(n)?'sin':/PLANIM/i.test(n)?'plan':'other';
+ const m=n.match(/(\d{1,2})[-_.](\d{1,2})[-_.](\d{2,4})(?!\d)/);let ver='';
+ if(m){const y=m[3].length===2?'20'+m[3]:m[3];ver=y+'-'+pad(+m[2])+'-'+pad(+m[1])}
+ const r=(n.match(/_(\d{1,3})[_ ]/)||[])[1]||'';
+ return {kind,ver,r};
+}
+const docFiles=(k,kind)=>((cabDocs[k]||{}).files||[]).filter(f=>!kind||f.kind===kind).sort((a,b)=>(b.ver||'').localeCompare(a.ver||'')||(b.ts||0)-(a.ts||0));
+function docLine(k,f,main){
+ const D=dx();const geo=f.kind==='plan'&&f.geo&&Object.keys(f.geo).length;
+ return `<div class="dl${main?'':' old'}"><span>${f.type==='application/pdf'?'📄':'🖼'} ${f.ver?esc(D.ver+' '+fmtD(f.ver)):esc(f.name)}</span>
+  <button class="btn sm" data-vdoc="${esc(f.id)}" data-r="${esc(k)}">${esc(D.open)}</button>
+  ${f.kind==='plan'&&main?`<button class="btn sm" data-cal="${esc(f.id)}" data-r="${esc(k)}">${esc(geo?D.mapped:D.onMap)}</button>`:''}
+  <button class="btn sm" data-rmdoc="${esc(f.id)}" data-r="${esc(k)}" aria-label="${esc(t.rm)}">✕</button></div>`;
+}
+function docsBlock(k){
+ const D=dx();const d=cabDocs[k]||{};
+ const row=kind=>{const fs=docFiles(k,kind);if(kind==='other'&&!fs.length)return '';
+  return `<div class="cabdoc"><b>${esc(D[kind])}</b>${fs.length?docLine(k,fs[0],true):`<span class="note">${esc(D.none)}</span>`}
+   ${fs.length>1?`<details><summary class="note">${esc(D.hist)} (${fs.length-1})</summary>${fs.slice(1).map(f=>docLine(k,f,false)).join('')}</details>`:''}</div>`};
+ const pc=d.plan?planCheck(k):null;
+ return `<div class="cabdocs"><div class="note" style="font-weight:600">${esc(D.docs)}</div>${row('sin')}${row('plan')}${row('other')}
+  ${pc?`<button class="btn" data-chk="${esc(k)}">${esc(D.chkBtn(pc.cnt.done,pc.cnt.roe))}</button>`:''}
+  <label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" accept="application/pdf,image/*" multiple data-cabdoc="1" data-r="${esc(k)}" hidden></label></div>`;
+}
+async function saveCab(k,d){d.type='CABDOCS';d.r=k;d.updated=Date.now();cabDocs[k]=d;await db.collection('jobs').doc('cab-'+k).set(d)}
+async function addCabDocs(input){
+ const files=[...input.files];if(!files.length)return;const k=input.dataset.r;const D=dx();
+ const d=JSON.parse(JSON.stringify(cabDocs[k]||{files:[]}));d.files=d.files||[];
+ for(const f of files){toast(D.up);try{const m=parseDocName(f.name);const a=await assets.upload(f,{bucket:'docs'});
+  const nf={id:a.id,kind:m.kind,ver:m.ver,name:f.name,url:a.url,type:f.type||'application/pdf',size:f.size,ts:Date.now()};if(m.kind==='plan'&&d.geoPreset&&!docFiles(k,'plan').some(x=>x.geo))nf.geo=JSON.parse(JSON.stringify(d.geoPreset));d.files.push(nf)}catch(e){toast(t.uplErr)}}
+ await saveCab(k,d);toast(D.ok);render();
+}
+const findDoc=(k,id)=>((cabDocs[k]||{}).files||[]).find(f=>f.id===id);
+/* --- render a PDF page / image to a picture (cached on the phone) --- */
+let pdfjsP=null;const pdfDocs={};
+function pdfjs(){return pdfjsP||(pdfjsP=import(new URL('lib/pdfjs/pdf.min.mjs',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('lib/pdfjs/pdf.worker.min.mjs',location.href).href;return m}))}
+async function getPdf(f){
+ if(pdfDocs[f.id])return pdfDocs[f.id];
+ const blob=await SBX.docBlob(f.id,f.url);const lib=await pdfjs();
+ const doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer()),standardFontDataUrl:new URL('lib/pdfjs/standard_fonts/',location.href).href}).promise;
+ return pdfDocs[f.id]=doc;
+}
+async function pageImage(f,page){
+ const key=`img:${f.id}:${page}`;const hit=await SBX.cacheGet(key);if(hit&&hit.blob)return hit;
+ let out;
+ if(f.type!=='application/pdf'){const blob=await SBX.docBlob(f.id,f.url);const bmp=await createImageBitmap(blob);out={blob,w:bmp.width,h:bmp.height,pages:1}}
+ else{const doc=await getPdf(f);const pg=await doc.getPage(page);const v1=pg.getViewport({scale:1});const sc=Math.min(3000/Math.max(v1.width,v1.height),4);
+  const vp=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:ctx,viewport:vp}).promise;
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));out={blob,w:c.width,h:c.height,pages:doc.numPages};c.width=c.height=0}
+ await SBX.cachePut(key,out);return out;
+}
+const imgURLs={};const imgURL=(key,blob)=>imgURLs[key]||(imgURLs[key]=URL.createObjectURL(blob));
+/* --- document viewer (pinch to zoom) --- */
+let VM=null,CM=null;
+function planMap(el,img){
+ const m=window.L.map(el,{crs:window.L.CRS.Simple,minZoom:-5,maxZoom:3,zoomSnap:.25,attributionControl:false});
+ const b=[[-img.h,0],[0,img.w]];window.L.imageOverlay(imgURL(img.key,img.blob),b).addTo(m);m.fitBounds(b);return m;
+}
+async function openDoc(k,id,page=1){
+ const f=findDoc(k,id);if(!f)return;const D=dx();sheetMode={doc:1};
+ openSheet(`<header class="top"><button class="btn" data-close>${esc(D.back)}</button><h2 style="flex:1;font-size:18px">R${esc(k)} · ${esc(D[f.kind]||'')} ${f.ver?esc(fmtD(f.ver)):''}</h2><span id="pgSel"></span></header>
+  <div id="pv" style="height:calc(100vh - 90px);background:#eee"><p class="empty">${esc(D.load)}</p></div>`);
+ try{const img=await pageImage(f,page);img.key=`${f.id}:${page}`;if(!$('#pv'))return;$('#pv').innerHTML='';if(VM){VM.remove();VM=null}VM=planMap($('#pv'),img);
+  if(img.pages>1)$('#pgSel').innerHTML=`<select id="pgS" data-r="${esc(k)}" data-id="${esc(id)}" aria-label="${esc(D.page)}">${Array.from({length:img.pages},(_,i)=>`<option value="${i+1}"${i+1===page?' selected':''}>${esc(D.page)} ${i+1}</option>`).join('')}</select>`;
+ }catch(e){console.warn(e);if($('#pv'))$('#pv').innerHTML=`<p class="empty">${esc(D.loadErr)}</p>`}
+}
+/* --- placing a plan on the real map: two points --- */
+let CAL=null;
+const PlanLayer=window.L?window.L.Layer.extend({
+ initialize(url,w,h,g,op){this.u=url;this.w=w;this.h=h;this.g=g;this.op=op??.6},
+ onAdd(m){if(!m.getPane('plans')){m.createPane('plans');m.getPane('plans').style.zIndex=350;m.getPane('plans').style.pointerEvents='none'}
+  const i=this.img=document.createElement('img');i.src=this.u;Object.assign(i.style,{position:'absolute',left:0,top:0,width:this.w+'px',height:this.h+'px',maxWidth:'none',transformOrigin:'0 0',opacity:this.op,pointerEvents:'none'});
+  m.getPane('plans').appendChild(i);m.on('zoomend viewreset moveend resize',this.upd,this);m.on('zoomstart',this.hide,this);this.upd()},
+ onRemove(m){this.img.remove();m.off('zoomend viewreset moveend resize',this.upd,this);m.off('zoomstart',this.hide,this)},
+ hide(){this.img.style.display='none'},
+ setOpacity(o){this.op=o;if(this.img)this.img.style.opacity=o},
+ upd(){const m=this._map,g=this.g;if(!m)return;const A=m.latLngToLayerPoint(g.A),B=m.latLngToLayerPoint(g.B);
+  const a={x:g.a[0]*this.w,y:g.a[1]*this.h},b={x:g.b[0]*this.w,y:g.b[1]*this.h};
+  const dx_=b.x-a.x,dy_=b.y-a.y,DXx=B.x-A.x,DYy=B.y-A.y,den=dx_*dx_+dy_*dy_||1;
+  const sr=(DXx*dx_+DYy*dy_)/den,si=(DYy*dx_-DXx*dy_)/den;const cx=A.x-(sr*a.x-si*a.y),cy=A.y-(si*a.x+sr*a.y);
+  this.img.style.transform=`matrix(${sr},${si},${-si},${sr},${cx},${cy})`;this.img.style.display=''}
+}):null;
+function osm(m){window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m)}
+async function openCal(k,id,page=1){
+ const f=findDoc(k,id);if(!f)return;const D=dx();sheetMode={cal:1};
+ const old=f.geo&&f.geo[page];CAL={k,id,page,step:old?4:0,a:old?old.a:null,A:old?old.A:null,b:old?old.b:null,B:old?old.B:null,mk:[],ov:null,img:null};
+ openSheet(`<header class="top"><button class="btn" data-close>${esc(D.back)}</button><h2 style="flex:1;font-size:18px">R${esc(k)} · ${esc(D.plan)}</h2><span id="pgSel"></span></header>
+  <div id="calMsg" class="banner" style="margin:6px 10px"></div>
+  <div id="pv" style="height:calc(50vh - 105px);background:#eee"><p class="empty">${esc(D.load)}</p></div>
+  <div id="cm" style="height:calc(50vh - 105px);border-top:3px solid var(--acc)"></div>
+  <div class="bar"><button class="btn" id="calHere">${esc(D.here)}</button><button class="btn" id="calReset">${esc(D.reset)}</button><button class="btn pri" id="calSave" disabled>${esc(D.saveGeo)}</button></div>`);
+ if(CM){CM.remove();CM=null}CM=window.L.map($('#cm'),{zoomControl:true});osm(CM);
+ const pts=recs.filter(r=>rKey(r)===k&&r.lat&&r.lng);
+ if(old)CM.fitBounds([old.A,old.B],{padding:[40,40]});else if(pts.length)CM.fitBounds(pts.map(p=>[+p.lat,+p.lng]),{padding:[30,30],maxZoom:17});else CM.setView(mapPos||[45.63,11.30],mapPos?16:13);
+ CM.on('click',e=>calMap([e.latlng.lat,e.latlng.lng]));
+ try{const img=await pageImage(f,page);img.key=`${f.id}:${page}`;CAL.img=img;if(!$('#pv'))return;$('#pv').innerHTML='';if(VM){VM.remove();VM=null}VM=planMap($('#pv'),img);
+  if(img.pages>1)$('#pgSel').innerHTML=`<select id="pgC" data-r="${esc(k)}" data-id="${esc(id)}" aria-label="${esc(D.page)}">${Array.from({length:img.pages},(_,i)=>`<option value="${i+1}"${i+1===page?' selected':''}>${esc(D.page)} ${i+1}${f.geo&&f.geo[i+1]?' ✓':''}</option>`).join('')}</select>`;
+  VM.on('click',e=>calPlan([Math.min(1,Math.max(0,e.latlng.lng/img.w)),Math.min(1,Math.max(0,-e.latlng.lat/img.h))]));
+ }catch(e){console.warn(e);if($('#pv'))$('#pv').innerHTML=`<p class="empty">${esc(D.loadErr)}</p>`}
+ calDraw();
+}
+function calPlan(p){if(!CAL||!(CAL.step===0||CAL.step===2))return;if(CAL.step===0)CAL.a=p;else CAL.b=p;CAL.step++;calDraw()}
+function calMap(ll){if(!CAL||!(CAL.step===1||CAL.step===3))return;if(CAL.step===1)CAL.A=ll;else CAL.B=ll;CAL.step++;calDraw()}
+function calDraw(){
+ if(!CAL)return;const D=dx();const m=$('#calMsg');if(m)m.textContent=D.cal[CAL.step];
+ CAL.mk.forEach(x=>x.remove());CAL.mk=[];const L_=window.L;const pin=(c,txt)=>L_.marker(c,{icon:L_.divIcon({className:'calpin',html:txt,iconSize:[26,26],iconAnchor:[13,13]})});
+ if(VM&&CAL.img){const I=CAL.img;if(CAL.a)CAL.mk.push(pin([-CAL.a[1]*I.h,CAL.a[0]*I.w],'1').addTo(VM));if(CAL.b)CAL.mk.push(pin([-CAL.b[1]*I.h,CAL.b[0]*I.w],'2').addTo(VM))}
+ if(CM){if(CAL.A)CAL.mk.push(pin(CAL.A,'1').addTo(CM));if(CAL.B)CAL.mk.push(pin(CAL.B,'2').addTo(CM))}
+ if(CAL.ov){CAL.ov.remove();CAL.ov=null}
+ if(CAL.step===4&&CAL.img&&CM){CAL.ov=new PlanLayer(imgURL(CAL.img.key,CAL.img.blob),CAL.img.w,CAL.img.h,{a:CAL.a,b:CAL.b,A:CAL.A,B:CAL.B},.6).addTo(CM)}
+ const s=$('#calSave');if(s)s.disabled=CAL.step!==4;
+}
+async function calSave(){
+ if(!CAL||CAL.step!==4)return;const {k,id,page}=CAL;const d=JSON.parse(JSON.stringify(cabDocs[k]));const f=d.files.find(x=>x.id===id);
+ f.geo=f.geo||{};f.geo[page]={a:CAL.a,b:CAL.b,A:CAL.A,B:CAL.B};await saveCab(k,d);toast(dx().saved);closeSheet();
+}
+/* --- plans on the Map tab --- */
+let planLayers=[];
+function mapPlansUI(){
+ const D=dx();const list=geoPlans();if(!list.length)return `<p class="note">${esc(D.noPlans)}</p>`;
+ const off=new Set(JSON.parse(LS('plansOff')||'[]'));
+ return `<details class="exp" style="padding:8px 12px"><summary><b>${esc(D.plans)}</b></summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">${list.map(p=>`<label class="btn sm"><input type="checkbox" data-plan="${esc(p.key)}"${off.has(p.key)?'':' checked'}> R${esc(p.k)}${p.pages>1?' · '+esc(D.page)+' '+p.page:''}</label>`).join('')}</div>
+  <label class="note">${esc(D.opacity)} <input type="range" id="planOp" min="0.2" max="1" step="0.05" value="${esc(LS('planOp')||'0.6')}"></label></details>`;
+}
+function geoPlans(){const out=[];for(const k of Object.keys(cabDocs)){const f=docFiles(k,'plan')[0];if(!f||!f.geo)continue;const n=Object.keys(f.geo).length;
+ for(const pg of Object.keys(f.geo))if(!st.mapR||st.mapR===k)out.push({k,f,page:+pg,pages:n,g:f.geo[pg],key:f.id+':'+pg})}return out}
+async function drawPlans(){
+ if(!LM||!PlanLayer)return;planLayers.forEach(l=>l.remove());planLayers=[];const map=LM;
+ const off=new Set(JSON.parse(LS('plansOff')||'[]'));const op=+(LS('planOp')||.6);
+ for(const p of geoPlans()){if(off.has(p.key))continue;try{const img=await pageImage(p.f,p.page);if(LM!==map)return;
+  planLayers.push(new PlanLayer(imgURL(p.key,img.blob),img.w,img.h,p.g,op).addTo(map))}catch(e){console.warn('plan',e)}}
+}
+/* --- plan check: journal vs diagram --- */
+function planCheck(k){
+ const P=(cabDocs[k]||{}).plan;if(!P)return null;
+ const rs=recs.filter(r=>rKey(r)===k);const roeR=rs.filter(r=>r.type==='ROE'),mufR=rs.filter(r=>r.type==='MUFOLA');
+ const used=new Set();
+ const match=(n,list)=>{const A=nums(n);let best=null,bs=0;for(const r of list){const B=nums(r.nums);let i=0;for(const x of A)if(B.has(x))i++;if(!i)continue;const sc=i/(A.size+B.size-i);if(sc>bs){bs=sc;best=r}}return best};
+ const rank={done:4,nog:2,wip:1,redo:3};
+ const item=(raw,list)=>{const ko=/!$/.test(raw);const n=raw.replace(/!$/,'');if(ko)return {n,s:'ko'};
+  const A=nums(n);const hits=list.filter(r=>{for(const x of nums(r.nums))if(A.has(x))return true;return false});hits.forEach(r=>used.add(r.id));
+  const best=match(n,list);const s=hits.length?hits.map(r=>r.status||'done').sort((a,b)=>(rank[b]||0)-(rank[a]||0))[0]:'no';return {n,s,id:best&&best.id,note:(P.notes||{})[n]}};
+ const groups=P.groups.map(g=>({muf:g.muf?item(g.muf,mufR):null,roe:g.roe.map(x=>item(x,roeR))}));
+ const all=groups.flatMap(g=>g.roe);const c=s=>all.filter(x=>x.s===s).length;
+ const extra=[...roeR,...mufR].filter(r=>!used.has(r.id));
+ return {P,groups,extra,cnt:{roe:all.length,done:c('done'),half:c('nog')+c('wip')+c('redo'),no:c('no'),ko:c('ko'),muf:groups.filter(g=>g.muf).length,mufIn:groups.filter(g=>g.muf&&g.muf.s!=='no').length}};
+}
+function openCheck(k){
+ const D=dx();const pc=planCheck(k);if(!pc)return;sheetMode={chk:k};
+ const chip=x=>`<span class="chip c-${x.s}">${esc(D.st[x.s])}</span>`;
+ const row=(x,lv,type)=>`<div class="node t-${type===D.muf?'MUFOLA':'ROE'}${x.id?'':' noj'}" style="--lv:${lv}"${x.id?` data-open="${esc(x.id)}" role="button" tabindex="0"`:''}><span class="tag">${esc(type)}</span><span>№ ${esc(x.n)}${x.note?' · <i>'+esc(x.note)+'</i>':''}</span><span class="x">${chip(x)}</span></div>`;
+ openSheet(`<header class="top"><button class="btn" data-close>${esc(D.back)}</button><h2 style="flex:1;font-size:18px">R${esc(k)} · ${esc(D.chk)}</h2></header>
+ <div class="wrap" style="display:grid;gap:10px">
+  <p class="note">${esc(D.chkH(fmtD(pc.P.ver)))}. ${esc(D.sum(pc.cnt.roe,pc.cnt.done,pc.cnt.half,pc.cnt.no,pc.cnt.ko))} ${esc(D.mufSum(pc.cnt.muf,pc.cnt.mufIn))}</p>
+  ${pc.groups.map(g=>`<div class="cab" style="padding:6px 0">${g.muf?row(g.muf,0,D.muf):`<div class="note" style="font-weight:600">${esc(D.direct)}</div>`}${g.roe.map(x=>row(x,1,'ROE')).join('')}</div>`).join('')}
+  ${pc.extra.length?`<h3>${esc(D.extra)}</h3>${pc.extra.map(r=>`<div class="node t-${esc(r.type)}" data-open="${esc(r.id)}" role="button" tabindex="0"><span class="tag">${esc(t.T[r.type])}</span><span>№ ${esc(r.nums||'—')}</span><span class="x">${esc(fmtD(r.date))}</span></div>`).join('')}`:''}
+ </div>`);
+}
+/* --- events --- */
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches('input[type=file][data-cabdoc]'))return addCabDocs(el);
+ if(el.id==='pgS')return openDoc(el.dataset.r,el.dataset.id,+el.value);
+ if(el.id==='pgC')return openCal(el.dataset.r,el.dataset.id,+el.value);
+ if(el.dataset.plan!==undefined){const off=new Set(JSON.parse(LS('plansOff')||'[]'));el.checked?off.delete(el.dataset.plan):off.add(el.dataset.plan);LS('plansOff',JSON.stringify([...off]));drawPlans()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='planOp'){LS('planOp',e.target.value);planLayers.forEach(l=>l.setOpacity(+e.target.value))}});
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-rmdoc],[data-vdoc],[data-cal],[data-chk],#calHere,#calReset,#calSave');if(!el)return;e.preventDefault();
+ if(el.dataset.vdoc)return openDoc(el.dataset.r,el.dataset.vdoc);
+ if(el.dataset.cal)return openCal(el.dataset.r,el.dataset.cal);
+ if(el.dataset.chk)return openCheck(el.dataset.chk);
+ if(el.id==='calSave')return calSave();
+ if(el.id==='calReset'){if(CAL){CAL.step=0;CAL.a=CAL.A=CAL.b=CAL.B=null;calDraw()}return}
+ if(el.id==='calHere'){if(!CAL||!(CAL.step===1||CAL.step===3))return;toast(t.x.gpsWait);try{const c=await locate();CM.setView([c.latitude,c.longitude],18);calMap([+c.latitude.toFixed(7),+c.longitude.toFixed(7)]);toast(t.x.gpsOk(Math.round(c.accuracy)))}catch(err){toast(t.x.gpsErr)}return}
+ if(el.dataset.rmdoc){if(!await ask(dx().askRm))return;const k=el.dataset.r;const d=JSON.parse(JSON.stringify(cabDocs[k]));d.files=d.files.filter(f=>f.id!==el.dataset.rmdoc);await saveCab(k,d);render()}
+});
+
+/* ---------- settings ---------- */
+function settingsView(){
+ const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;
+ return `<div class="exp"><h3>${esc(X.acc)}</h3><dl class="kv"><dt>${esc(X.who2)}</dt><dd>${esc(S.email||'—')}</dd><dt>${esc(X.online)}</dt><dd>${esc(S.online?X.yes2:X.no2)}</dd><dt>${esc(X.pend)}</dt><dd>${S.pending||0}</dd></dl>
+  <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
+ ${hasOld?'':`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`}
+ <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
+ <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>`;
+}
+async function doImport(){
+ const b=$('#impOld');if(b)b.disabled=true;
+ try{const r=await fetch('import.json',{cache:'no-store'});const all=await r.json();
+  let np=0;for(const c of all.filter(x=>x.type==='CABDOCS')){const cur=cabDocs[c.r];if(cur&&(!cur.plan||(c.geoPreset&&!cur.geoPreset))){const d=JSON.parse(JSON.stringify(cur));d.plan=d.plan||c.plan;if(c.geoPreset){d.geoPreset=c.geoPreset;const pf=(d.files||[]).filter(x=>x.kind==='plan').sort((x,y)=>(y.ver||'').localeCompare(x.ver||''))[0];if(pf&&!pf.geo)pf.geo=JSON.parse(JSON.stringify(c.geoPreset))}await saveCab(c.r,d);np++}}
+  const list=all.filter(x=>x.type!=='CABDOCS'||!cabDocs[x.r]);const n=(await SBX.importJSON(list))+np;toast(n?t.x.impDone(n):t.x.impNone)}catch(e){toast(t.x.impErr)}
+ render();
+}
+async function backupJSON(){await save(`journal-backup-${today()}.json`,new TextEncoder().encode(JSON.stringify(recs,null,1)))}
+async function backupXls(){
+ const lg=UI,x=L[lg]||L.it;try{await loadLib('lib/xlsx.mini.min.js')}catch(e){toast(t.libX);return}
+ const rs=[...recs].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const ws=XLSX.utils.aoa_to_sheet([exportHead(x),...exportRows({rs},x,lg)]);ws['!cols']=[8,10,12,10,24,14,8,5,5,6,8,10,30,22].map(w=>({wch:w}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Journal');
+ await save(`journal-all-${today()}.xlsx`,new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'})));
+}
+document.addEventListener('click',async e=>{const el=e.target.closest('#gpsHere,#mapMe,#syncNow,#logout,#impOld,#bakJ,#bakX');if(!el)return;
+ if(el.id==='gpsHere')return gpsHere();
+ if(el.id==='mapMe')return mapMe();
+ if(el.id==='syncNow'){toast(t.x.pendQ(SBX.status().pending));await SBX.sync();toast(t.x.synced);return render()}
+ if(el.id==='logout'){if(await ask(t.x.askOut))SBX.signOut();return}
+ if(el.id==='impOld')return doImport();
+ if(el.id==='bakJ')return backupJSON();
+ if(el.id==='bakX')return backupXls();
+});
+window.addEventListener('sb-status',()=>{if(sheet&&sheet.hidden&&ready&&curView()!=='map')render()});
+/* ---------- detail ---------- */
+const sheet=$('#sheet');
+let sheetMode=null;
+function openSheet(html){sheet.innerHTML=html;sheet.hidden=false;sheet.scrollTop=0;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;sheet.innerHTML='';sheetMode=null;document.body.style.overflow=''}
+const gmaps=(a,o)=>`https://www.google.com/maps?q=${(+a).toFixed(6)},${(+o).toFixed(6)}`;
+function detail(id){
+ const r=recs.find(x=>x.id===id);if(!r)return;sheetMode={d:id};
+ const K=t.kv;
+ const kv=[[K.date,fmtD(r.date)+(r.city?' · '+r.city:'')],[K.place,t.P[r.place]],[K.addr,r.address],[K.nums,r.nums],[K.r,rKey(r)?'R'+rKey(r):''],[K.q,r.q?r.q+' Q':''],[K.ag,ag(r)?ag(r)+(r.ag?'':K.agAuto):''],[K.cables,r.cables],[K.cass,r.cassettes],[K.conn,r.conn],[K.st,t.S[r.status]],[K.flags,(r.flags||[]).join(', ')],[K.notes,r.notes],[K.who,r.who],[K.gps,r.lat?(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6):K.noGps]].filter(x=>x[1]);
+ const ov=(x,y)=>{const A=nums(x.nums);for(const n of nums(y.nums))if(A.has(n))return true;return false};
+ const links=r.type==='ROE'?recs.filter(m=>m.type==='MUFOLA'&&rKey(m)===rKey(r)&&rKey(r)&&ov(m,r)):r.type==='MUFOLA'?recs.filter(x=>x.type==='ROE'&&rKey(x)===rKey(r)&&rKey(r)&&ov(r,x)):[];
+ const linkHtml=links.length?`<div><b style="font-size:15px">${esc(r.type==='ROE'?t.linkMuf:t.linkRoe)}</b>${links.map(x=>`<div class="node t-${esc(x.type)}" data-open="${esc(x.id)}" role="button" tabindex="0"><span class="tag">${esc(t.T[x.type])}</span><span>№ ${esc(x.nums)} ${esc(x.address||'')}</span><span class="x">${esc(fmtD(x.date))}</span></div>`).join('')}</div>`:'';
+ openSheet(`<header class="top"><button class="btn" data-close>${esc(t.back)}</button><h2 style="flex:1" class="t-${esc(r.type)}"><span class="tag">${esc(t.T[r.type])}</span> ${esc(r.nums||'')}</h2></header>
+ <div class="wrap" style="display:grid;gap:18px">
+ ${(r.photos||[]).length?`<div class="gal">${r.photos.map(p=>`<figure><img src="${esc(p.url)}" alt="${esc(slotLabel(r.type,p.slot))}" loading="lazy"><figcaption>${esc(slotLabel(r.type,p.slot))}${p.lat?' · GPS':''}</figcaption></figure>`).join('')}</div>`:`<p class="note">${esc(t.noPh)}</p>`}
+ <dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+ ${linkHtml}
+ ${r.lat?`<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${gmaps(r.lat,r.lng)}" target="_blank" rel="noopener">${esc(t.gmaps)}</a>`:''}
+ </div><div class="bar"><button class="btn dang" data-del="${esc(r.id)}">${esc(t.del)}</button><button class="btn pri" data-edit="${esc(r.id)}">${esc(t.edit)}</button></div>`);
+}
+/* ---------- form ---------- */
+let F=null;
+function form(id){
+ const src=id?recs.find(x=>x.id===id):null;
+ F=src?JSON.parse(JSON.stringify(src)):{type:LS('lastType')||'ROE',date:today(),city:LS('city')||'',place:'',nums:'',r:LS('lastR')||'',q:'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:'',address:'',who:LS('who')||'',lat:'',lng:'',photos:[]};
+ drawForm(!!src);
+}
+function drawForm(isEdit){
+ sheetMode={f:isEdit};
+ const f=F,Fx=t.f;
+ const segT=Object.entries(t.T).map(([k,x])=>`<button type="button" class="t-${k}${f.type===k?' on':''}" data-ft="${k}">${esc(x)}</button>`).join('');
+ const segP=Object.keys(PLACE_SHORT).map(k=>`<button type="button"${f.place===k?' class="on"':''} data-fp="${k}">${esc(t.P[k])}</button>`).join('');
+ const segS=Object.entries(t.S).map(([k,x])=>`<button type="button"${f.status===k?' class="on"':''} data-fs="${k}">${esc(x)}</button>`).join('');
+ const segF=FLAGS.map(x=>`<button type="button"${(f.flags||[]).includes(x)?' class="on"':''} data-ff="${esc(x)}">${esc(x)}${t.hint[x]?' <small>('+esc(t.hint[x])+')</small>':''}</button>`).join('');
+ const phCard=slot=>{const ps=f.photos.filter(p=>p.slot===slot);return `<div class="ph"><b>${esc(slotLabel(f.type,slot))}</b>${ps.map(p=>`<img src="${esc(p.url)}" alt=""><span class="gps ${p.lat?'ok':'no'}">${esc(p.lat?t.gpsY:t.gpsN)}</span><button type="button" class="btn sm" data-rmph="${esc(p.id)}">${esc(t.rm)}</button>`).join('')}
+  <label class="btn sm">${esc(t.shot)}<input type="file" accept="image/*" capture="environment" data-slot="${slot}"></label><label class="btn sm">${esc(t.gal)}<input type="file" accept="image/*" multiple data-slot="${slot}"></label></div>`};
+ openSheet(`<header class="top"><button class="btn" data-close>✕</button><h2 style="flex:1">${esc(isEdit?t.editRec:t.newRec)}</h2></header>
+ <form class="wrap f" id="frm" onsubmit="return false">
+  <div class="seg types">${segT}</div>
+  <div class="g2"><label>${esc(Fx.date)}<input class="in" type="date" name="date" value="${esc(f.date)}"></label><label>${esc(Fx.city)}<input class="in" name="city" value="${esc(f.city)}" placeholder="Valdagno"></label></div>
+  <div><b style="font-size:15px">${esc(Fx.place)}</b><div class="seg" style="margin-top:4px">${segP}</div></div>
+  <label>${esc(Fx.addr)}<input class="in" name="address" value="${esc(f.address)}" placeholder="Via Roma 12"></label>
+  <div class="g3"><label>${esc(Fx.nums)}<input class="in" name="nums" value="${esc(f.nums)}" placeholder="${esc(Fx.numsPh)}"></label><label>${esc(Fx.r)}<input class="in" name="r" value="${esc(f.r)}" placeholder="28" inputmode="numeric"></label><label>${esc(Fx.q)}<input class="in" name="q" value="${esc(f.q)}" inputmode="numeric" placeholder="${f.type==='ROE'&&f.nums?nums(f.nums).size:''}"></label></div>
+  <label>${esc(Fx.ag)}<input class="in" name="ag" value="${esc(f.ag)}" inputmode="numeric" placeholder="${f.q?(+f.q)*4:''}"></label>
+  <p class="note" id="agNote">${esc(Fx.agNote(+f.q||0))}</p>
+  ${f.type!=='ROE'?`<div class="g3"><label>${esc(f.type==='MUFOLA'?Fx.cabM:Fx.cabA)}<input class="in" name="cables" value="${esc(f.cables)}" inputmode="numeric"></label><label>${esc(Fx.cass)}<input class="in" name="cassettes" value="${esc(f.cassettes)}" inputmode="numeric"></label>${f.type==='ARMADIO'?`<label>${esc(Fx.conn)}<input class="in" name="conn" value="${esc(f.conn)}" inputmode="numeric"></label>`:''}</div>`:''}
+  <div><b style="font-size:15px">${esc(Fx.photos)}</b><p class="note" style="margin:2px 0 8px">${esc(Fx.phNote)}</p><div class="photos">${SLOTS[f.type].map(phCard).join('')}${phCard('extra')}</div></div>
+  <div><label>${esc(Fx.coords)}<input class="in" name="coords" value="${f.lat?esc((+f.lat).toFixed(6)+', '+(+f.lng).toFixed(6)):''}" placeholder="${esc(Fx.coordsPh)}"></label><button type="button" class="btn" id="gpsHere" style="margin-top:6px;width:100%">${esc(t.x.gpsBtn)}</button></div>
+  <div><b style="font-size:15px">${esc(Fx.st)}</b><div class="seg" style="margin-top:4px">${segS}</div></div>
+  <div><b style="font-size:15px">${esc(Fx.flags)}</b><div class="seg" style="margin-top:4px">${segF}</div></div>
+  <label>${esc(Fx.notes)}<textarea class="in" name="notes" placeholder="${esc(Fx.notesPh)}">${esc(f.notes)}</textarea></label>
+  <label>${esc(Fx.who)}<input class="in" name="who" value="${esc(f.who)}" placeholder="${esc(Fx.whoPh)}"></label>
+ </form><div class="bar"><button class="btn" data-close>${esc(t.cancel)}</button><button class="btn pri" id="saveRec">${esc(t.save)}</button></div>`);
+}
+function readForm(){const fm=$('#frm');if(!fm)return;for(const el of fm.elements){if(el.name&&el.name!=='coords')F[el.name]=el.value.trim()}
+ const c=fm.elements.coords.value.trim();const m=c.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/);if(m){F.lat=+m[1];F.lng=+m[2]}else if(!c){F.lat='';F.lng=''}}
+async function saveRec(){
+ readForm();const f=F;
+ if(f.type==='ROE'&&!f.q&&f.nums){f.q=String(nums(f.nums).size)}
+ if(!f.lat){const p=f.photos.find(p=>p.lat);if(p){f.lat=p.lat;f.lng=p.lng}}
+ f.r=rKey(f);f.updated=Date.now();
+ LS('who',f.who);LS('city',f.city);LS('lastType',f.type);LS('lastR',f.r);
+ const btn=$('#saveRec');btn.disabled=true;btn.textContent=t.saving;
+ try{
+  if(!f.id){f.id='j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);f.created=Date.now()}
+  const {id,...body}=f;
+  if(db){await db.collection('jobs').doc(id).set(body)}else{const i=recs.findIndex(r=>r.id===id);if(i>=0)recs[i]=f;else recs.push(f);LS('jobs',JSON.stringify(recs))}
+  closeSheet();toast(t.saved);render();
+ }catch(e){btn.disabled=false;btn.textContent=t.save;toast(e&&e.code==='quota_exceeded'?t.full:t.saveErr)}
+}
+/* ---------- photos: EXIF GPS + resize + upload ---------- */
+function exifGPS(buf){
+ try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let o=2;
+  while(o<v.byteLength-4){const mk=v.getUint16(o),len=v.getUint16(o+2);if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const tb=o+10,le=v.getUint16(tb)===0x4949;
+    const u16=p=>v.getUint16(tb+p,le),u32=p=>v.getUint32(tb+p,le);
+    const ifd=p=>{const n=u16(p),e={};for(let i=0;i<n;i++){const q=p+2+i*12;e[u16(q)]={type:u16(q+2),cnt:u32(q+4),off:q+8}}return e};
+    const i0=ifd(u32(4));if(!i0[0x8825])return null;const g=ifd(u32(i0[0x8825].off));
+    const rat=e=>{const p=u32(e.off);const r=k=>u32(p+k*8)/(u32(p+k*8+4)||1);return r(0)+r(1)/60+r(2)/3600};
+    const ref=e=>String.fromCharCode(v.getUint8(tb+e.off));
+    if(!g[2]||!g[4])return null;let la=rat(g[2]),lo=rat(g[4]);if(g[1]&&ref(g[1])==='S')la=-la;if(g[3]&&ref(g[3])==='W')lo=-lo;
+    return (la||lo)?{lat:+la.toFixed(6),lng:+lo.toFixed(6)}:null}
+   if((mk&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}
+ return null;
+}
+async function shrink(file){
+ let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
+ const w=bmp.width,h=bmp.height,s=Math.min(1,1600/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));
+}
+async function addPhotos(input){
+ const files=[...input.files];const slot=input.dataset.slot;if(!files.length)return;
+ if(!assets){toast(t.noAssets);return}
+ readForm();let n=0,noGps=0;
+ for(const file of files){toast(t.upl(++n,files.length));
+  try{const gps=exifGPS(await file.arrayBuffer());const blob=await shrink(file);const a=await assets.upload(blob);
+   F.photos.push({slot,id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts:Date.now()});
+   if(gps&&!F.lat){F.lat=gps.lat;F.lng=gps.lng}if(!gps)noGps++;
+  }catch(e){toast(t.uplErr)}}
+ drawForm(!!recs.find(r=>r.id===F.id));
+ toast(t.phDone(noGps));
+}
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-open],[data-close],[data-edit],[data-del],[data-ft],[data-fp],[data-fs],[data-ff],[data-rmph],#add,#saveRec,#pdf,#xls');if(!el)return;
+ if(el.id==='add')return form();
+ if(el.id==='saveRec')return saveRec();
+ if(el.id==='pdf')return doPdf();
+ if(el.id==='xls')return doXls();
+ if(el.dataset.open)return detail(el.dataset.open);
+ if('close' in el.dataset)return closeSheet();
+ if(el.dataset.edit)return form(el.dataset.edit);
+ if(el.dataset.del){if(!await ask(t.askDel))return;const id=el.dataset.del;try{if(db)await db.collection('jobs').doc(id).delete();else{recs=recs.filter(r=>r.id!==id);LS('jobs',JSON.stringify(recs))}closeSheet();render();toast(t.deleted)}catch(err){toast(t.delErr)}return}
+ readForm();
+ if(el.dataset.ft){F.type=el.dataset.ft}
+ if(el.dataset.fp){F.place=F.place===el.dataset.fp?'':el.dataset.fp}
+ if(el.dataset.fs){F.status=el.dataset.fs}
+ if(el.dataset.ff){const s=new Set(F.flags||[]);s.has(el.dataset.ff)?s.delete(el.dataset.ff):s.add(el.dataset.ff);F.flags=[...s]}
+ if(el.dataset.rmph){F.photos=F.photos.filter(p=>p.id!==el.dataset.rmph)}
+ const y=sheet.scrollTop;drawForm(!!recs.find(r=>r.id===F.id));sheet.scrollTop=y;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const el=e.target.closest('[data-open]');if(el)detail(el.dataset.open)}if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches('input[type=file][data-slot]'))return addPhotos(el);
+ if(el.id==='ui'){UI=el.value;t=I18N[UI];LS('ui',UI);applyUI();route();
+  if(sheetMode&&sheetMode.d)detail(sheetMode.d);else if(sheetMode&&'f' in sheetMode){readForm();const y=sheet.scrollTop;drawForm(sheetMode.f);sheet.scrollTop=y}return}
+ if(el.id==='fType'){st.type=el.value;render()}if(el.id==='fR'){st.r=el.value;render()}if(el.id==='fSt'){st.status=el.value;render()}if(el.id==='fM'){st.month=el.value;render()}
+ if(el.id==='repM'){st.repMonth=el.value||today().slice(0,7);render()}if(el.id==='lang'){st.lang=el.value;LS('lang',el.value)}
+ if(el.id==='mapR'){st.mapR=el.value;render()}
+});
+let qT;document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{st.q=el.value;const pos=el.selectionStart;render();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}} ,200)}
+ if(el.name==='q'&&F&&$('#frm')){const q=+el.value||0;$('#frm').elements.ag.placeholder=q?q*4:'';$('#agNote').textContent=t.f.agNote(q)}
+});
+window.addEventListener('hashchange',route);
+/* ---------- start ---------- */
+function useLocal(){offline=true;try{recs=JSON.parse(LS('jobs')||'[]')}catch(e){recs=[]}ready=true;route()}
+applyUI();route();
+(async()=>{
+ const cl=window.claude;
+ if(!cl||!cl.use){useLocal();return}
+ const [d,a,dl]=await Promise.all([cl.use('db'),cl.use('assets'),cl.use('downloads')].map(p=>p.catch(()=>null)));
+ db=d;assets=a;downloads=dl;
+ if(!db){useLocal();return}
+ const timer=setTimeout(()=>{if(!ready){ready=true;route();toast(t.notLoaded)}},10000);
+ db.collection('jobs').onSnapshot(s=>{const all=s.docs.map(x=>({id:x.id,...x.data()}));cabDocs={};all.filter(x=>x.type==='CABDOCS').forEach(x=>cabDocs[x.r]=x);recs=all.filter(x=>x.type!=='CABDOCS');if(!s.metadata.fromCache)clearTimeout(timer);ready=true;if(sheet.hidden)render()},err=>{clearTimeout(timer);if(!recs.length)useLocal();else toast(t.lost)});
+})();
+}
