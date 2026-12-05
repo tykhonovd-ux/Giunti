@@ -54,7 +54,7 @@ function loginScreen(msg){
   el.querySelector('form').onsubmit=async e=>{
    e.preventDefault();const f=e.target;const m=el.querySelector('#lgMsg');m.textContent=T.wait;
    try{const {data,error}=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});
-    if(error){m.textContent=/fetch|network/i.test(error.message)?T.net:T.bad;return}
+    if(error){const em=String(error.message||'');m.textContent=(/fetch|network/i.test(em)?T.net:/api key/i.test(em)?'Invalid API key: '+T.cfg:/not confirmed/i.test(em)?'Email not confirmed':T.bad)+' ['+em+']';return}
     user=data.user;el.hidden=true;resolve(user)}catch(err){m.textContent=T.net}
   };
  });
