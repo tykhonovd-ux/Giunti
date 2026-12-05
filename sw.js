@@ -1,5 +1,5 @@
 /* Офлайн: оболочка приложения хранится на телефоне. Данные идут через backend.js. */
-const V='giunti-v3';
+const V='giunti-v4';
 const SHELL=['./','index.html','app.js','backend.js','config.js','manifest.webmanifest','lib/supabase.js','lib/leaflet.js','lib/leaflet.css','icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='giunti-tiles'&&k!=='giunti-photos').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

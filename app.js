@@ -495,12 +495,119 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-rmd
  if(el.dataset.rmdoc){if(!await ask(dx().askRm))return;const k=el.dataset.r;const d=JSON.parse(JSON.stringify(cabDocs[k]));d.files=d.files.filter(f=>f.id!==el.dataset.rmdoc);await saveCab(k,d);render()}
 });
 
+/* ---------- bulk photo sorting: many photos → journal records by date, time and GPS ---------- */
+const BX={
+ru:{btn:'📷 Разобрать фото из галереи',ttl:'Разбор фото',pick:'Выбрать фото',note:'Выберите сразу много фото: приложение разложит их по объектам по времени съёмки и GPS, а вы подтвердите, к какой записи журнала относится каждая группа.',
+ tip:'iPhone: Safari убирает GPS у фото, выбранных из «Фото». Чтобы координаты сохранились: в «Фото» выделите снимки → Поделиться → «Параметры» → включите «Геопозиция» → «Сохранить в Файлы». Потом здесь нажмите «Выбрать фото» → «Обзор» и выберите файлы.',
+ read:(i,n)=>`Читаю фото ${i} из ${n}…`,groups:n=>`Найдено групп (объектов): ${n}. Проверьте, к какой записи относится каждая.`,photos:n=>`${n} фото`,noGps:'без GPS',noDate:'без даты',
+ skip:'— не привязывать —',none:'Нет записей за этот день',go:'Привязать выбранное',up:(i,n)=>`Загружаю ${i} из ${n}…`,done:(a,b)=>`Готово: привязано фото ${a}, к записям: ${b}.`,dup:'уже привязано',date:'Дата',nw:'новая запись:',fromPh:'Создано из фото: допишите номера и шкаф',split:'Отделить это и следующие фото в новую группу',splitNote:'✂ отделяет фото, если в одну группу попали два объекта рядом.'},
+it:{btn:'📷 Smista foto dalla galleria',ttl:'Smistamento foto',pick:'Scegli foto',note:'Scegli molte foto insieme: l\'app le raggruppa per oggetto in base a ora e GPS, tu confermi a quale lavoro appartiene ogni gruppo.',
+ tip:'iPhone: Safari toglie il GPS alle foto scelte da «Foto». Per tenerlo: in Foto seleziona → Condividi → «Opzioni» → attiva «Posizione» → «Salva su File». Poi qui «Scegli foto» → «Sfoglia» e scegli i file.',
+ read:(i,n)=>`Leggo foto ${i} di ${n}…`,groups:n=>`Gruppi trovati: ${n}. Controlla a quale lavoro appartiene ognuno.`,photos:n=>`${n} foto`,noGps:'senza GPS',noDate:'senza data',
+ skip:'— non collegare —',none:'Nessun lavoro in questo giorno',go:'Collega selezionati',up:(i,n)=>`Carico ${i} di ${n}…`,done:(a,b)=>`Fatto: foto collegate ${a}, lavori: ${b}.`,dup:'già collegata',date:'Data',nw:'nuovo lavoro:',fromPh:'Creato dalle foto: aggiungi numeri e armadio',split:'Separa questa e le foto successive in un nuovo gruppo',splitNote:'✂ separa le foto se in un gruppo sono finiti due oggetti vicini.'},
+en:{btn:'📷 Sort photos from the gallery',ttl:'Photo sorting',pick:'Choose photos',note:'Pick many photos at once: the app groups them by object using time and GPS, and you confirm which journal job each group belongs to.',
+ tip:'iPhone: Safari removes GPS from photos picked in Photos. To keep it: in Photos select → Share → «Options» → turn on «Location» → «Save to Files». Then here tap «Choose photos» → «Browse» and pick the files.',
+ read:(i,n)=>`Reading photo ${i} of ${n}…`,groups:n=>`Groups found: ${n}. Check which job each belongs to.`,photos:n=>`${n} photos`,noGps:'no GPS',noDate:'no date',
+ skip:'— do not link —',none:'No jobs on this day',go:'Link selected',up:(i,n)=>`Uploading ${i} of ${n}…`,done:(a,b)=>`Done: ${a} photos linked to ${b} jobs.`,dup:'already linked',date:'Date',nw:'new job:',fromPh:'Created from photos: add numbers and cabinet',split:'Move this and later photos to a new group',splitNote:'✂ splits photos when two nearby objects landed in one group.'}};
+const bx=()=>BX[UI]||BX.ru;
+function exifInfo(buf){
+ const out={};
+ try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return out;let o=2;
+  while(o<v.byteLength-4){const mk=v.getUint16(o),len=v.getUint16(o+2);
+   if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const tb=o+10,le=v.getUint16(tb)===0x4949;
+    const u16=p=>v.getUint16(tb+p,le),u32=p=>v.getUint32(tb+p,le);
+    const ifd=p=>{const n=u16(p),e={};for(let i=0;i<n;i++){const q=p+2+i*12;e[u16(q)]={type:u16(q+2),cnt:u32(q+4),off:q+8}}return e};
+    const str=e=>{const p=e.cnt>4?u32(e.off):e.off;let s='';for(let i=0;i<e.cnt-1;i++)s+=String.fromCharCode(v.getUint8(tb+p+i));return s};
+    const i0=ifd(u32(4));let dt='';
+    if(i0[0x8769]){const ex=ifd(u32(i0[0x8769].off));if(ex[0x9003])dt=str(ex[0x9003])}
+    if(!dt&&i0[0x0132])dt=str(i0[0x0132]);
+    const m=dt.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);if(m)out.ts=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime();
+    if(i0[0x8825]){const g=ifd(u32(i0[0x8825].off));
+     const rat=e=>{const p=u32(e.off);const r=k=>u32(p+k*8)/(u32(p+k*8+4)||1);return r(0)+r(1)/60+r(2)/3600};
+     const ref=e=>String.fromCharCode(v.getUint8(tb+e.off));
+     if(g[2]&&g[4]){let la=rat(g[2]),lo=rat(g[4]);if(g[1]&&ref(g[1])==='S')la=-la;if(g[3]&&ref(g[3])==='W')lo=-lo;if(la||lo){out.lat=+la.toFixed(6);out.lng=+lo.toFixed(6)}}}
+    return out}
+   if((mk&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}
+ return out;
+}
+const distM=(a,b)=>{const k=Math.cos(a.lat*Math.PI/180)*111320;return Math.hypot((a.lng-b.lng)*k,(a.lat-b.lat)*111132)};
+const dayOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+let BULK=null;
+function openBulk(){
+ const B=bx();sheetMode={bulk:1};BULK={items:[],groups:[]};
+ openSheet(`<header class="top"><button class="btn" data-close>${esc(dx().back)}</button><h2 style="flex:1;font-size:20px">${esc(B.ttl)}</h2></header>
+ <div class="wrap" style="display:grid;gap:12px"><p class="note">${esc(B.note)}</p><p class="note"><b>${esc(B.tip)}</b></p>
+  <label class="btn pri big">${esc(B.pick)}<input type="file" accept="image/*" multiple id="bulkIn" hidden></label>
+  <div id="bulkOut"></div></div>
+ <div class="bar"><button class="btn" data-close>${esc(t.cancel)}</button><button class="btn pri" id="bulkGo" disabled>${esc(B.go)}</button></div>`);
+}
+async function thumb(file){try{const b=await createImageBitmap(file,{resizeWidth:140,resizeQuality:'low',imageOrientation:'from-image'});const c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);b.close&&b.close();return await new Promise(ok=>c.toBlob(x=>ok(URL.createObjectURL(x)),'image/jpeg',.7))}catch(e){return ''}}
+async function bulkRead(input){
+ const files=[...input.files];if(!files.length)return;const B=bx();const out=$('#bulkOut');
+ const items=[];let i=0;
+ for(const f of files){i++;if(out)out.innerHTML=`<p class="note">${esc(B.read(i,files.length))}</p>`;
+  const info=exifInfo(await f.slice(0,262144).arrayBuffer());
+  items.push({f,ts:info.ts||null,lat:info.lat,lng:info.lng,src:f.name+'|'+(info.ts||f.size),th:await thumb(f)})}
+ // groups: same day + within 25 m (any time: before/after can be an hour apart); photos without GPS join the group nearest in time (≤20 min)
+ const dated=items.filter(x=>x.ts).sort((a,b)=>a.ts-b.ts),undated=items.filter(x=>!x.ts);
+ const groups=[];const cen=g=>{const n=g.items.filter(x=>x.lat);g.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null};
+ for(const it of dated.filter(x=>x.lat)){const g=groups.find(g=>dayOf(g.items[0].ts)===dayOf(it.ts)&&g.c&&distM(it,g.c)<25);if(g){g.items.push(it);cen(g)}else groups.push({items:[it],c:{lat:it.lat,lng:it.lng}})}
+ for(const it of dated.filter(x=>!x.lat)){let best=null,bd=20*60000;for(const g of groups)for(const x of g.items){const d=Math.abs(x.ts-it.ts);if(d<bd&&dayOf(x.ts)===dayOf(it.ts)){bd=d;best=g}}
+  if(best)best.items.push(it);else groups.push({items:[it],c:null})}
+ groups.forEach(g=>g.items.sort((a,b)=>a.ts-b.ts));groups.sort((a,b)=>a.items[0].ts-b.items[0].ts);
+ if(undated.length)groups.push({items:undated,c:null,nodate:true});
+ groups.forEach(g=>{g.day=g.nodate?'':dayOf(g.items[0].ts)});
+ // default guess: same day; nearest record with GPS; otherwise the day's records in journal order
+ const byDay={};groups.forEach(g=>{if(g.day)(byDay[g.day]=byDay[g.day]||[]).push(g)});
+ for(const [day,gs] of Object.entries(byDay)){const rs=recs.filter(r=>r.date===day&&r.type!=='OTHER').sort((a,b)=>(a.created||0)-(b.created||0));const used=new Set();
+  for(const g of gs){if(!g.c)continue;let best=null,bd=80;for(const r of rs){if(!r.lat||used.has(r.id))continue;const d=distM(g.c,{lat:+r.lat,lng:+r.lng});if(d<bd){bd=d;best=r}}if(best){g.rec=best.id;used.add(best.id)}}
+  const free=rs.filter(r=>!used.has(r.id));for(const g of gs){if(!g.rec&&free.length)g.rec=free.shift().id}}
+ BULK={items,groups};bulkDraw();
+}
+function recLabel(r){return `${t.T[r.type]||r.type} ${r.nums?'№ '+r.nums:''} ${rKey(r)?'R'+rKey(r):''} ${r.address||''}`.replace(/\s+/g,' ').trim()}
+function bulkDraw(){
+ const B=bx();const out=$('#bulkOut');if(!out||!BULK)return;
+ out.innerHTML=`<p class="note">${esc(B.groups(BULK.groups.length))} ${esc(B.splitNote)}</p>`+BULK.groups.map((g,gi)=>{
+  const rs=recs.filter(r=>r.date===g.day).sort((a,b)=>(a.created||0)-(b.created||0));const gps=g.items.some(x=>x.lat);
+  return `<div class="exp" style="padding:10px 12px;display:grid;gap:8px">
+   <div style="display:flex;gap:4px;overflow-x:auto">${g.items.map((x,xi)=>`<figure style="margin:0;text-align:center">${x.th?`<img src="${esc(x.th)}" alt="" style="height:64px;border-radius:6px">`:'<div style="width:48px;height:64px;background:#ddd;border-radius:6px"></div>'}<figcaption class="note" style="font-size:11px">${x.ts?hm(x.ts):''}${xi?` <button class="btn sm" data-bsplit="${gi}:${xi}" title="${esc(B.split)}">✂</button>`:''}</figcaption></figure>`).join('')}</div>
+   <div class="note">${esc(g.nodate?B.noDate:fmtD(g.day)+' · '+hm(g.items[0].ts)+(g.items.length>1?'–'+hm(g.items[g.items.length-1].ts):''))} · ${esc(B.photos(g.items.length))} · ${gps?'GPS':esc(B.noGps)}${g.c?` · <a href="${gmaps(g.c.lat,g.c.lng)}" target="_blank" rel="noopener">🗺</a>`:''}</div>
+   <div class="g2"><label>${esc(B.date)}<input class="in" type="date" data-bday="${gi}" value="${esc(g.day)}"></label>
+   <label>&nbsp;<select data-brec="${gi}"><option value="">${esc(rs.length?B.skip:B.none)}</option>${rs.map(r=>`<option value="${esc(r.id)}"${g.rec===r.id?' selected':''}>${esc(recLabel(r))}</option>`).join('')}${['ROE','MUFOLA','ARMADIO'].map(ty=>`<option value="new:${ty}"${g.rec==='new:'+ty?' selected':''}>+ ${esc(B.nw)} ${esc(t.T[ty])}</option>`).join('')}</select></label></div></div>`}).join('');
+ const go=$('#bulkGo');if(go)go.disabled=!BULK.groups.some(g=>g.rec);
+}
+async function bulkGo(){
+ const B=bx();if(!BULK)return;const todo=BULK.groups.filter(g=>g.rec);const total=todo.reduce((s,g)=>s+g.items.length,0);
+ const go=$('#bulkGo');if(go)go.disabled=true;let n=0,ok=0;const touched=new Set();
+ for(const g of todo){let r0=recs.find(r=>r.id===g.rec);
+  if(!r0&&String(g.rec).startsWith('new:')){const ty=g.rec.slice(4);r0={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:ty,date:g.day||today(),city:LS('city')||'',place:'',nums:'',r:'',q:'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:B.fromPh,address:'',who:LS('who')||'',lat:'',lng:'',photos:[],created:Date.now()}}
+  if(!r0)continue;const r=JSON.parse(JSON.stringify(r0));r.photos=r.photos||[];
+  const have=new Set(r.photos.map(p=>p.src).filter(Boolean));const slots=SLOTS[r.type]||[];const fresh=g.items.filter(x=>!have.has(x.src));
+  const bySlot=fresh.length===slots.length&&!r.photos.length;
+  for(const [k,x] of fresh.entries()){toast(B.up(++n,total));
+   try{const a=await assets.upload(await shrink(x.f));r.photos.push({slot:bySlot?slots[k]:'extra',id:a.id,url:a.url,lat:x.lat||'',lng:x.lng||'',ts:x.ts||Date.now(),src:x.src});ok++}catch(e){toast(t.uplErr)}}
+  if(!r.lat&&g.c){r.lat=+g.c.lat.toFixed(6);r.lng=+g.c.lng.toFixed(6)}
+  r.updated=Date.now();const {id,...body}=r;await db.collection('jobs').doc(id).set(body);touched.add(id)}
+ toast(B.done(ok,touched.size));BULK=null;closeSheet();render();
+}
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='bulkIn')return bulkRead(el);
+ if(el.dataset.brec!==undefined&&BULK){BULK.groups[+el.dataset.brec].rec=el.value;const go=$('#bulkGo');if(go)go.disabled=!BULK.groups.some(g=>g.rec)}
+ if(el.dataset.bday!==undefined&&BULK){const g=BULK.groups[+el.dataset.bday];g.day=el.value;g.rec='';bulkDraw()}
+});
+document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulkGo,[data-bsplit]');if(!el)return;
+ if(el.dataset.bsplit&&BULK){const [gi,xi]=el.dataset.bsplit.split(':').map(Number);const g=BULK.groups[gi];const rest=g.items.splice(xi);const ng={items:rest,day:g.day,nodate:g.nodate,rec:''};
+  for(const h of [g,ng]){const n=h.items.filter(x=>x.lat);h.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null}
+  BULK.groups.splice(gi+1,0,ng);const y=sheet.scrollTop;bulkDraw();sheet.scrollTop=y;return}if(el.id==='bulkOpen')return openBulk();if(el.id==='bulkGo')return bulkGo()});
+
 /* ---------- settings ---------- */
 function settingsView(){
  const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;
  return `<div class="exp"><h3>${esc(X.acc)}</h3><dl class="kv"><dt>${esc(X.who2)}</dt><dd>${esc(S.email||'—')}</dd><dt>${esc(X.online)}</dt><dd>${esc(S.online?X.yes2:X.no2)}</dd><dt>${esc(X.pend)}</dt><dd>${S.pending||0}</dd></dl>
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
  ${hasOld?'':`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`}
+ <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>`;
 }
