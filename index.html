@@ -146,8 +146,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script src="config.js"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/leaflet.js"></script>
-<script src="backend.js"></script>
-<script src="app.js"></script>
-<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script src="backend.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script>
+if('serviceWorker' in navigator){
+ let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()})}).catch(()=>{}));
+}
+</script>
 </body>
 </html>

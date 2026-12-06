@@ -609,7 +609,8 @@ function settingsView(){
  ${hasOld?'':`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
- <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>`;
+ <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
+ <p class="note" style="text-align:center">Giunti · v6 (06.12.2026)</p>`;
 }
 async function doImport(){
  const b=$('#impOld');if(b)b.disabled=true;
