@@ -86,21 +86,21 @@ const X={
 ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
  offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
  acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
- imp:'Перенести старый журнал (187 записей) и схемы R12, R28',impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
  bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
  inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
  mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
 it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
  offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
  acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
- imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
  bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
  inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
  mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
 en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
  offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
  acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
- imp:'Import the old journal (187 jobs) and diagrams R12, R28',impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
  bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
  inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
  mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
@@ -603,21 +603,24 @@ document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulk
 
 /* ---------- settings ---------- */
 function settingsView(){
- const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;
+ const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;if(impAll===null)checkImp();const impNew=impCount();
  return `<div class="exp"><h3>${esc(X.acc)}</h3><dl class="kv"><dt>${esc(X.who2)}</dt><dd>${esc(S.email||'—')}</dd><dt>${esc(X.online)}</dt><dd>${esc(S.online?X.yes2:X.no2)}</dd><dt>${esc(X.pend)}</dt><dd>${S.pending||0}</dd></dl>
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
- ${hasOld?'':`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`}
+ ${!hasOld?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`:impNew?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.impNew(impNew))}</button></div>`:''}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v6 (06.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v7 (10.12.2026)</p>`;
 }
+let impAll=null;
+async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
+function impCount(){const have=Object.fromEntries(recs.map(x=>[x.id,x]));return (impAll||[]).filter(x=>!have[x.id]||(x.fix&&Object.keys(x.fix).some(k=>have[x.id][k]!==x.fix[k]))).length}
 async function doImport(){
  const b=$('#impOld');if(b)b.disabled=true;
  try{const r=await fetch('import.json',{cache:'no-store'});const all=await r.json();
   let np=0;for(const c of all.filter(x=>x.type==='CABDOCS')){const cur=cabDocs[c.r];if(cur&&(!cur.plan||(c.geoPreset&&!cur.geoPreset))){const d=JSON.parse(JSON.stringify(cur));d.plan=d.plan||c.plan;if(c.geoPreset){d.geoPreset=c.geoPreset;const pf=(d.files||[]).filter(x=>x.kind==='plan').sort((x,y)=>(y.ver||'').localeCompare(x.ver||''))[0];if(pf&&!pf.geo)pf.geo=JSON.parse(JSON.stringify(c.geoPreset))}await saveCab(c.r,d);np++}}
   const list=all.filter(x=>x.type!=='CABDOCS'||!cabDocs[x.r]);const n=(await SBX.importJSON(list))+np;toast(n?t.x.impDone(n):t.x.impNone)}catch(e){toast(t.x.impErr)}
- render();
+ impAll=null;render();
 }
 async function backupJSON(){await save(`journal-backup-${today()}.json`,new TextEncoder().encode(JSON.stringify(recs,null,1)))}
 async function backupXls(){

@@ -162,7 +162,7 @@ window.SBX={
  status:()=>({online:navigator.onLine,pending:outbox.length,email:user&&user.email,member,configured:!!sb}),
  signOut:async()=>{try{await sb.auth.signOut()}catch(e){}localStorage.removeItem('sb_user');localStorage.removeItem('sb_cache');location.reload()},
  sync:refresh,
- importJSON:async list=>{const have=merged();let n=0;for(const r of list){if(!r.id||have[r.id])continue;const {id,...doc}=r;outbox.push({op:'set',id,doc});n++}saveLocal();emit(true);await flush();return n},
+ importJSON:async list=>{const have=merged();let n=0;for(const r of list){if(!r.id)continue;const {id,fix,...doc}=r;if(have[id]){if(fix&&Object.keys(fix).some(k=>have[id][k]!==fix[k])){outbox.push({op:'set',id,doc:{...have[id],...fix,updated:Date.now()}});n++}continue}outbox.push({op:'set',id,doc});n++}saveLocal();emit(true);await flush();return n},
  dump:()=>merged(),
  // документ из закрытой папки docs: сначала с телефона, потом с сервера (и сохраняем на телефоне)
  docBlob:async(id,url)=>{
