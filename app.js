@@ -634,9 +634,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulk
 /* ---------- settings ---------- */
 /* ---------- Google Drive: копии фото в несколько папок ---------- */
 const GX={
- ru:{h:'Копии фото на Google Диск',off:'Вход через Google ещё не настроен в приложении (нужен Client ID в config.js).',add:'+ Добавить папку',none:'Папок пока нет',all:'вся работа',city:'Город',rs:'Шкафы R',rsPh:'например 12, 28',since:'С даты',link:'Подключить на этом телефоне',linked:'Подключено здесь',del:'Убрать',wait:n=>`ждут: ${n}`,done:n=>`скопировано: ${n}`,note:'Каждая папка получает копии фото по своему правилу: пустые поля = вся работа. Свою папку добавьте и подключите сами. Папку инженера добавляет один человек, остальные нажимают «Подключить на этом телефоне». Приложение видит только выбранные папки, а не весь Диск.',confirm:'Подтвердите эту папку',other:'Выбрана другая папка',err:'Google Диск: ошибка',by:'добавил',askDel:'Убрать эту папку из списка? Уже скопированные фото останутся на Диске.'},
- it:{h:'Copie foto su Google Drive',off:'Accesso Google non ancora configurato (serve Client ID in config.js).',add:'+ Aggiungi cartella',none:'Nessuna cartella',all:'tutto il lavoro',city:'Città',rs:'Armadi R',rsPh:'es. 12, 28',since:'Dal',link:'Collega su questo telefono',linked:'Collegata qui',del:'Rimuovi',wait:n=>`da copiare: ${n}`,done:n=>`copiate: ${n}`,note:'Ogni cartella riceve le foto secondo la sua regola: campi vuoti = tutto il lavoro. La cartella dell\'ingegnere la aggiunge una persona, gli altri premono «Collega su questo telefono». L\'app vede solo le cartelle scelte.',confirm:'Conferma questa cartella',other:'Hai scelto un\'altra cartella',err:'Google Drive: errore',by:'da',askDel:'Rimuovere questa cartella? Le foto già copiate restano su Drive.'},
- en:{h:'Photo copies on Google Drive',off:'Google sign-in is not configured yet (Client ID needed in config.js).',add:'+ Add folder',none:'No folders yet',all:'all work',city:'City',rs:'Cabinets R',rsPh:'e.g. 12, 28',since:'From',link:'Connect on this phone',linked:'Connected here',del:'Remove',wait:n=>`waiting: ${n}`,done:n=>`copied: ${n}`,note:'Each folder gets photo copies by its own rule: empty fields = all work. One person adds the engineer\'s folder, others tap «Connect on this phone». The app only sees the chosen folders.',confirm:'Confirm this folder',other:'You picked a different folder',err:'Google Drive error',by:'by',askDel:'Remove this folder from the list? Photos already copied stay on Drive.'}
+ ru:{h:'Копии фото на Google Диск',run:'Скопировать сейчас',started:'Копирую…',res:(n,h)=>`Последний запуск ${h}: скопировано ${n}`,off:'Вход через Google ещё не настроен в приложении (нужен Client ID в config.js).',add:'+ Добавить папку',none:'Папок пока нет',all:'вся работа',city:'Город',rs:'Шкафы R',rsPh:'например 12, 28',since:'С даты',link:'Подключить на этом телефоне',linked:'Подключено здесь',del:'Убрать',wait:n=>`ждут: ${n}`,done:n=>`скопировано: ${n}`,note:'Каждая папка получает копии фото по своему правилу: пустые поля = вся работа. Свою папку добавьте и подключите сами. Папку инженера добавляет один человек, остальные нажимают «Подключить на этом телефоне». Приложение видит только выбранные папки, а не весь Диск.',confirm:'Подтвердите эту папку',other:'Выбрана другая папка',err:'Google Диск: ошибка',by:'добавил',askDel:'Убрать эту папку из списка? Уже скопированные фото останутся на Диске.'},
+ it:{h:'Copie foto su Google Drive',run:'Copia ora',started:'Copio…',res:(n,h)=>`Ultimo avvio ${h}: copiate ${n}`,off:'Accesso Google non ancora configurato (serve Client ID in config.js).',add:'+ Aggiungi cartella',none:'Nessuna cartella',all:'tutto il lavoro',city:'Città',rs:'Armadi R',rsPh:'es. 12, 28',since:'Dal',link:'Collega su questo telefono',linked:'Collegata qui',del:'Rimuovi',wait:n=>`da copiare: ${n}`,done:n=>`copiate: ${n}`,note:'Ogni cartella riceve le foto secondo la sua regola: campi vuoti = tutto il lavoro. La cartella dell\'ingegnere la aggiunge una persona, gli altri premono «Collega su questo telefono». L\'app vede solo le cartelle scelte.',confirm:'Conferma questa cartella',other:'Hai scelto un\'altra cartella',err:'Google Drive: errore',by:'da',askDel:'Rimuovere questa cartella? Le foto già copiate restano su Drive.'},
+ en:{h:'Photo copies on Google Drive',run:'Copy now',started:'Copying…',res:(n,h)=>`Last run ${h}: copied ${n}`,off:'Google sign-in is not configured yet (Client ID needed in config.js).',add:'+ Add folder',none:'No folders yet',all:'all work',city:'City',rs:'Cabinets R',rsPh:'e.g. 12, 28',since:'From',link:'Connect on this phone',linked:'Connected here',del:'Remove',wait:n=>`waiting: ${n}`,done:n=>`copied: ${n}`,note:'Each folder gets photo copies by its own rule: empty fields = all work. One person adds the engineer\'s folder, others tap «Connect on this phone». The app only sees the chosen folders.',confirm:'Confirm this folder',other:'You picked a different folder',err:'Google Drive error',by:'by',askDel:'Remove this folder from the list? Photos already copied stay on Drive.'}
 };
 const gx=()=>GX[UI]||GX.ru;
 const GCFG=()=>window.APP_CONFIG&&APP_CONFIG.GOOGLE_CLIENT_ID?APP_CONFIG:null;
@@ -662,6 +662,7 @@ function gMatch(d,r){
 }
 const gHas=(p,id)=>p.drive&&typeof p.drive==='object'&&p.drive[id];
 function gPending(d){const out=[];for(const r of recs){if(!r.photos||!gMatch(d,r))continue;r.photos.forEach((p,k)=>{if(!gHas(p,d.id)&&/^(https?:|imp\/)/.test(String(p.url)))out.push([r,p,k])})}return out}
+function gInboxWait(d){if(d.city||gRs(d).length)return 0;return ((inbox&&inbox.photos)||[]).filter(p=>!gHas(p,d.id)&&/^https?:/.test(String(p.url))&&(!d.since||new Date(p.ts).toISOString().slice(0,10)>=d.since)).length}
 function gDone(d){let n=0;for(const r of recs)for(const p of (r.photos||[]))if(gHas(p,d.id))n++;return n}
 function gLoad(){return Promise.all([loadLib('https://accounts.google.com/gsi/client'),loadLib('https://apis.google.com/js/api.js')])}
 async function gToken(prompt){
@@ -755,7 +756,7 @@ async function gSync(){
    if(ch){await db.collection('jobs').doc(r.id).set(doc);Object.assign(r,doc)}}
   G.err='';
  }catch(e){G.err=String(e.message||e);console.warn('gdrive',e)}
- finally{try{await flushMarks();if(n)await gSaveCfg()}catch(e){}G.busy=false;if(location.hash==='#set')render()}
+ finally{try{await flushMarks();if(n)await gSaveCfg()}catch(e){}G.busy=false;G.last=gx().res(n,new Date().toTimeString().slice(0,5));if(location.hash==='#set')render()}
 }
 function driveBlock(){
  const g=gx();if(!GCFG())return `<div class="exp"><h3>${esc(g.h)}</h3><p class="note">${esc(g.off)}</p></div>`;
@@ -763,14 +764,15 @@ function driveBlock(){
  const rows=gDests().map(d=>{const on=L.includes(d.id);return `<div class="gd" data-gd="${esc(d.id)}" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0">
   <b>📁 ${esc(d.name)}</b> <span class="note">${d.by?esc(g.by)+' '+esc(d.by):''}</span>
   <div class="g3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0"><label class="note">${esc(g.city)}<input class="in" data-gf="city" value="${esc(d.city||'')}" placeholder="${esc(g.all)}"></label><label class="note">${esc(g.rs)}<input class="in" data-gf="rs" value="${esc(d.rs||'')}" placeholder="${esc(g.rsPh)}"></label><label class="note">${esc(g.since)}<input class="in" type="date" data-gf="since" value="${esc(d.since||'')}"></label></div>
-  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${on?`<span class="note">✓ ${esc(g.linked)}</span>`:`<button class="btn pri" data-glink="${esc(d.id)}">${esc(g.link)}</button>`}<span class="note">${esc(g.done(gDone(d)))}${on?' · '+esc(g.wait(gPending(d).length)):''}${on&&G.busy?' …':''}</span><button class="btn dang" data-gdel="${esc(d.id)}" style="margin-left:auto">${esc(g.del)}</button></div></div>`}).join('');
+  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${on?`<span class="note">✓ ${esc(g.linked)}</span>`:`<button class="btn pri" data-glink="${esc(d.id)}">${esc(g.link)}</button>`}<span class="note">${esc(g.done(gDone(d)))}${on?' · '+esc(g.wait(gPending(d).length+gInboxWait(d))):''}${on&&G.busy?' …':''}</span>${on?`<button class="btn" data-grun="1">${esc(g.run)}</button>`:''}<button class="btn dang" data-gdel="${esc(d.id)}" style="margin-left:auto">${esc(g.del)}</button></div></div>`}).join('');
  return `<div class="exp"><h3>${esc(g.h)}</h3>${rows||`<p class="note">${esc(g.none)}</p>`}
-  ${G.err?`<p class="note" style="color:var(--redo)">${esc(g.err)}: ${esc(G.err)}</p>`:''}
+  ${G.err?`<p class="note" style="color:var(--redo)">${esc(g.err)}: ${esc(G.err)}</p>`:''}${G.last?`<p class="note">${esc(G.last)}</p>`:''}
   <button class="btn pri" id="gAdd" style="margin-top:6px">${esc(g.add)}</button><p class="note">${esc(g.note)}</p></div>`;
 }
 document.addEventListener('click',async e=>{
- const el=e.target.closest('#gAdd,[data-glink],[data-gdel],#syncNow,#saveRec');if(!el||!GCFG())return;
+ const el=e.target.closest('#gAdd,[data-glink],[data-gdel],[data-grun],#syncNow,#saveRec');if(!el||!GCFG())return;
  if(el.id==='gAdd')return gAdd();
+ if(el.dataset.grun){G.err='';G.last='';try{if(!gOk())await gToken('');}catch(err){G.err=String(err.message||err);render();return}G.last=gx().started;render();await gSync();return}
  if(el.dataset.glink)return gLink(el.dataset.glink);
  if(el.dataset.gdel){if(!await ask(gx().askDel))return;gCfg.dests=gDests().filter(d=>d.id!==el.dataset.gdel);gSetLinked(gLinked().filter(x=>x!==el.dataset.gdel));await gSaveCfg();render();return}
  // сохранение записи или «Синхронизировать»: по нажатию браузер разрешает тихо обновить вход Google
@@ -790,7 +792,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v23 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v24 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
