@@ -768,7 +768,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v16 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v17 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -909,8 +909,8 @@ async function revGeo(lat,lng){
 }
 function stampLines(f,slot,gps,addr,ts){
  const d=new Date(ts),tz=-d.getTimezoneOffset(),tzs=`GMT${tz>=0?'+':'-'}${pad(Math.floor(Math.abs(tz)/60))}:${pad(Math.abs(tz)%60)}`;
- const head=[rKey(f)?'R'+rKey(f):'',f.type==='OTHER'?'':(t.T[f.type]||f.type),f.nums,slot?slotLabel(f.type,slot):''].filter(Boolean).join(' · ')||'Giunti';
- return [head,addr||f.address||f.city||'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString(UI==='en'?'en-GB':UI==='it'?'it-IT':'ru-RU',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs].filter(Boolean);
+ const I=I18N.it,sl=slot?(slot==='extra'?I.slot.extra:(I.slot[f.type]||{})[slot]||''):'';const head=[rKey(f)?'R'+rKey(f):'',f.type==='OTHER'?'':(I.T[f.type]||f.type),f.nums,sl].filter(Boolean).join(' · ')||'Giunti';
+ return [head,addr||f.address||f.city||'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs].filter(Boolean);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function toGallery(blob,name){
