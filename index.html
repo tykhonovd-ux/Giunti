@@ -127,6 +127,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 #login{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto}
 .leaflet-container{font:inherit}
 .top{padding-top:max(10px,env(safe-area-inset-top))}
+.nb{font-size:13px;width:100%}.nb .nt{min-width:9em;font-size:12px;color:var(--mute)}.nb td,.nb th{padding:4px 5px;vertical-align:top}.nb tr.day td{border-top:2px solid var(--line2,#888)}.nb tfoot td{border-top:2px solid currentColor}.nb .tag{display:inline-block;padding:1px 7px;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-weight:700;font-size:11px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -146,8 +147,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script src="config.js"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/leaflet.js"></script>
-<script src="backend.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="backend.js?v=8"></script>
+<script src="app.js?v=8"></script>
 <script>
 if('serviceWorker' in navigator){
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});

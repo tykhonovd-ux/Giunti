@@ -16,7 +16,7 @@ ru:{
  treeSum:(n,q,a,m,c)=>`ROE ${n} · кварт ${q} · AG ${a} · муфт ${m} · шкаф ${c}`,orphan:'ROE без найденной муфты',
  fileLang:'Язык файла',roeQ:k=>k?`ROE на ${k} Q`:'ROE без числа кварт',qIn:'кварт в ROE',agAll:'сварок (AG) всего',mufN:'муфт',armN:'шкафов',redoN:'переделать',nogN:'не сварено',
  byQ:'ROE по числу кварт',mufH:'Муфты',armH:'Шкафы',none:'Нет.',noMonth:'За этот месяц записей нет.',
- th:{date:'Дата',place:'Место',nums:'Номера',cables:'Кабели',conn:'Соедин.',feat:'Особенности'},
+ th:{type:'Работа',st:'Статус',tot:'Итого за месяц',sum:'Итоги',date:'Дата',place:'Место',nums:'Номера',cables:'Кабели',conn:'Соедин.',feat:'Особенности'},
  mkX:'Готовлю Excel…',mkP:'Готовлю PDF…',libX:'Не загрузилась библиотека Excel.',libP:'Не загрузилась библиотека PDF.',
  dlNo:'Скачивание файлов недоступно в этом окне',dlOk:'Файл готов',dlDecl:'Отменено',dlHost:'Откройте в браузере, чтобы сохранить файл',dlErr:'Не удалось сохранить файл',
  mapPts:n=>`Точек с GPS: ${n}. Нажмите точку, чтобы открыть запись.`,mapNote:'Схема без подложки: картографические плитки в этом окне не загружаются. В карточке записи есть кнопка «Открыть в Google Maps».',mapNone:'Нет точек с координатами',m:'м',
@@ -43,7 +43,7 @@ it:{
  treeSum:(n,q,a,m,c)=>`ROE ${n} · quartine ${q} · AG ${a} · muffole ${m} · armadio ${c}`,orphan:'ROE senza muffola trovata',
  fileLang:'Lingua file',roeQ:k=>k?`ROE da ${k} Q`:'ROE senza Q',qIn:'quartine nelle ROE',agAll:'giunzioni (AG) totali',mufN:'muffole',armN:'armadi',redoN:'da rifare',nogN:'non giuntate',
  byQ:'ROE per numero di quartine',mufH:'Muffole',armH:'Armadi',none:'Nessuno.',noMonth:'Nessun lavoro in questo mese.',
- th:{date:'Data',place:'Posa',nums:'Numeri',cables:'Cavi',conn:'Giunz.',feat:'Particolarità'},
+ th:{type:'Lavoro',st:'Stato',tot:'Totale mese',sum:'Riepilogo',date:'Data',place:'Posa',nums:'Numeri',cables:'Cavi',conn:'Giunz.',feat:'Particolarità'},
  mkX:'Preparo Excel…',mkP:'Preparo PDF…',libX:'Libreria Excel non caricata.',libP:'Libreria PDF non caricata.',
  dlNo:'Download non disponibile in questa finestra',dlOk:'File pronto',dlDecl:'Annullato',dlHost:'Apri nel browser per salvare il file',dlErr:'Impossibile salvare il file',
  mapPts:n=>`Punti con GPS: ${n}. Tocca un punto per aprire il lavoro.`,mapNote:'Schema senza sfondo: le mappe non si caricano in questa finestra. Nella scheda del lavoro c\'è «Apri in Google Maps».',mapNone:'Nessun punto con coordinate',m:'m',
@@ -70,7 +70,7 @@ en:{
  treeSum:(n,q,a,m,c)=>`ROE ${n} · quartine ${q} · AG ${a} · closures ${m} · cabinet ${c}`,orphan:'ROE with no matching closure',
  fileLang:'File language',roeQ:k=>k?`ROE with ${k} Q`:'ROE without Q',qIn:'quartine in ROE',agAll:'splices (AG) total',mufN:'closures',armN:'cabinets',redoN:'to redo',nogN:'not spliced',
  byQ:'ROE by number of quartine',mufH:'Splice closures',armH:'Cabinets',none:'None.',noMonth:'No jobs this month.',
- th:{date:'Date',place:'Place',nums:'Numbers',cables:'Cables',conn:'Splices',feat:'Notes'},
+ th:{type:'Job',st:'Status',tot:'Month total',sum:'Summary',date:'Date',place:'Place',nums:'Numbers',cables:'Cables',conn:'Splices',feat:'Notes'},
  mkX:'Building Excel…',mkP:'Building PDF…',libX:'Excel library did not load.',libP:'PDF library did not load.',
  dlNo:'Downloads are not available in this window',dlOk:'File ready',dlDecl:'Cancelled',dlHost:'Open in a browser to save the file',dlErr:'Could not save the file',
  mapPts:n=>`Points with GPS: ${n}. Tap a point to open the job.`,mapNote:'Schematic without a basemap: map tiles do not load in this window. Each job has an «Open in Google Maps» button.',mapNone:'No points with coordinates',m:'m',
@@ -209,19 +209,20 @@ function monthData(m){
 function report(){
  const d=monthData(st.repMonth);
  const qRows=Object.keys(d.byQ).map(Number).sort((a,b)=>a-b).map(k=>`<tr><td>${esc(t.roeQ(k))}</td><td class="n">${d.byQ[k]}</td></tr>`).join('');
- const det=(rs,cols)=>rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(t.th.date)}</th><th>${esc(t.th.place)}</th><th>${esc(t.th.nums)}</th><th>R</th>${cols.map(c=>`<th class="n">${esc(c[0])}</th>`).join('')}<th>${esc(t.th.feat)}</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(fmtD(r.date))}</td><td>${esc([PLACE_SHORT[r.place],r.address].filter(Boolean).join(' · '))}</td><td>${esc(r.nums)}</td><td>${rKey(r)?'R'+esc(rKey(r)):''}</td>${cols.map(c=>`<td class="n">${esc(c[1](r))}</td>`).join('')}<td>${esc([...(r.flags||[]),r.notes].filter(Boolean).join('; '))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="note">${esc(t.none)}</p>`;
- const Q=['Q',r=>r.q||''],A=['AG',r=>ag(r)||''];
+ let prev='';
+ const rows=d.rs.map((r,i)=>{const day=r.date!==prev;prev=r.date;const tot=r.type!=='OTHER';
+  return `<tr class="${day&&i?'day':''}" data-open="${esc(r.id)}" style="cursor:pointer"><td style="white-space:nowrap"><b>${day?esc(fmtD(r.date).slice(0,5)):''}</b></td><td style="white-space:nowrap"><span class="tag" style="--c:var(--${r.type==='ROE'?'roe':r.type==='MUFOLA'?'muf':r.type==='ARMADIO'?'arm':'mute'})">${esc(r.type==='MUFOLA'?'MUF':r.type==='ARMADIO'?'ARM':r.type==='OTHER'?'—':'ROE')}</span> ${esc(PLACE_SHORT[r.place]||'')}</td><td>${esc(r.nums||'')}</td><td>${rKey(r)?esc(rKey(r)):''}</td><td class="n">${tot&&r.q?esc(r.q):''}</td><td class="n">${tot&&ag(r)?ag(r):''}</td><td class="n">${esc(r.cables||'')}</td><td>${r.status&&r.status!=='done'?esc(stripF(t.S[r.status]||r.status)):'F'}</td><td class="nt">${esc([...(r.flags||[]),cleanN(r.notes)].filter(Boolean).join('; '))}</td></tr>`}).join('');
+ const table=`<div class="scroll"><table class="nb"><thead><tr><th>${esc(t.th.date)}</th><th>${esc(t.th.type||'')}</th><th>${esc(t.th.nums)}</th><th>R</th><th class="n">Q</th><th class="n">AG</th><th class="n">Cav</th><th>St</th><th>${esc(t.th.feat)}</th></tr></thead><tbody>${rows}</tbody>
+  <tfoot><tr><td colspan="4"><b>${esc(t.th.tot||'')}</b></td><td class="n"><b>${d.qSum}</b></td><td class="n"><b>${d.agSum}</b></td><td colspan="3"></td></tr></tfoot></table></div>`;
  return `<div class="exp"><h3>${esc(t.expH)}</h3>
   <div class="g2"><label>${esc(t.month)}<input class="in" type="month" id="repM" value="${esc(st.repMonth)}"></label>
   <label>${esc(t.fileLang)}<select id="lang">${[['it','Italiano'],['en','English'],['ru','Русский']].map(([l,n])=>`<option value="${l}"${st.lang===l?' selected':''}>${n}</option>`).join('')}</select></label></div>
   <div class="g2"><button class="btn pri big" id="pdf">⬇ PDF</button><button class="btn pri big" id="xls">⬇ Excel</button></div>
   <p class="note" id="dlNote">${downloads?'':esc(t.dlNo)}</p></div>
+ ${d.rs.length?`${table}
+ <h3 style="margin-top:22px">${esc(t.th.sum||'')}</h3>
  <div class="kpis"><div class="kpi" style="--c:var(--roe)"><b>${d.roe.length}</b><span>ROE</span></div><div class="kpi"><b>${d.qSum}</b><span>${esc(t.qIn)}</span></div><div class="kpi"><b>${d.agSum}</b><span>${esc(t.agAll)}</span></div><div class="kpi" style="--c:var(--muf)"><b>${d.muf.length}</b><span>${esc(t.mufN)}</span></div><div class="kpi" style="--c:var(--arm)"><b>${d.arm.length}</b><span>${esc(t.armN)}</span></div>${d.redo.length?`<div class="kpi" style="--c:var(--redo)"><b>${d.redo.length}</b><span>${esc(t.redoN)}</span></div>`:''}${d.nog.length?`<div class="kpi" style="--c:var(--muf)"><b>${d.nog.length}</b><span>${esc(t.nogN)}</span></div>`:''}</div>
- ${d.rs.length?`<h3>${esc(t.byQ)}</h3><table style="margin:8px 0 22px"><tbody>${qRows}</tbody></table>
- <h3>ROE</h3>${det(d.roe,[Q,A])}
- <h3 style="margin-top:22px">${esc(t.mufH)}</h3>${det(d.muf,[[t.th.cables,r=>r.cables||''],Q,A])}
- <h3 style="margin-top:22px">${esc(t.armH)}</h3>${det(d.arm,[[t.th.cables,r=>r.cables||''],[t.th.conn,r=>r.conn||''],Q,A])}
- ${d.oth.length?`<h3 style="margin-top:22px">${esc(t.T.OTHER)}</h3><table><tbody>${d.oth.map(r=>`<tr><td style="white-space:nowrap">${esc(fmtD(r.date))}</td><td>${esc([r.city,rKey(r)?'R'+rKey(r):'',r.notes].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table>`:''}`:`<div class="empty">${esc(t.noMonth)}</div>`}
+ <h3>${esc(t.byQ)}</h3><table style="margin:8px 0 22px"><tbody>${qRows}</tbody></table>`:`<div class="empty">${esc(t.noMonth)}</div>`}
 `;
 }
 const L={
@@ -230,6 +231,9 @@ const L={
  ru:{title:'Отчёт о работах',month:'Месяц',who:'Монтажник',sum:'Итого',cnt:'Кол-во',tot:'Всего',quart:'Кварты',ag:'Сварки (AG)',muf:'Муфты',arm:'Шкафы',roe:'ROE',redo:'Переделать',nog:'Не сварено',date:'Дата',city:'Город',type:'Тип',place:'Место',numbers:'Номера',r:'Шкаф',cables:'Кабели',conn:'Соединения',status:'Статус',notes:'Заметки',addr:'Адрес',gps:'GPS',det:'Список работ',file:'otchet'}
 };
 const stripF=s=>String(s).replace(/\s*\(F\)$/,'');
+const cleanN=s=>String(s||'').replace(/^(Из (бумажного )?журнала|По фото[^;.]*)[.;]?\s*/,'');
+function nbRows(d,lg){const I=I18N[lg];let prev='';return d.rs.map((r,i)=>{const day=r.date!==prev;prev=r.date;const w=r.type!=='OTHER';return[i+1,day?fmtD(r.date):'',I.T[r.type]||r.type,I.PS[r.place]||'',r.nums||'',rKey(r)?'R'+rKey(r):'',w&&+r.q?+r.q:'',w&&ag(r)?ag(r):'',+r.cables||'',r.status&&r.status!=='done'?stripF(I.S[r.status]||''):'F',[...(r.flags||[]),cleanN(r.notes)].filter(Boolean).join('; '),r.address||'',r.lat?(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6):'',day]})}
+function nbHead(x){return['#',x.date,x.type,x.place,x.numbers,'R','Q','AG',x.cables,x.status,x.notes,x.addr,x.gps]}
 function exportRows(d,x,lg){const I=I18N[lg];return d.rs.map(r=>[fmtD(r.date),r.city||'',I.T[r.type]||r.type,I.PS[r.place]||'',r.address||'',r.nums||'',rKey(r)?'R'+rKey(r):'',r.q||'',ag(r)||'',r.cables||'',r.conn||'',stripF(I.S[r.status]||''),[...(r.flags||[]),r.notes].filter(Boolean).join('; '),r.lat?(+r.lat).toFixed(6)+', '+(+r.lng).toFixed(6):''])}
 function exportHead(x){return[x.date,x.city,x.type,x.place,x.addr,x.numbers,x.r,'Q','AG',x.cables,x.conn,x.status,x.notes,x.gps]}
 function summaryRows(d,x,lg){const I=I18N[lg];const rows=Object.keys(d.byQ).map(Number).sort((a,b)=>a-b).map(k=>[I.roeQ(k),d.byQ[k]]);return[...rows,[x.roe+' — '+x.tot,d.roe.length],[x.quart,d.qSum],[x.ag+' — ROE',d.agRoe],[x.muf,d.muf.length],[x.ag+' — '+x.muf,d.agMuf],[x.arm,d.arm.length],[x.ag+' — '+x.arm,d.agArm],[x.ag+' — '+x.tot,d.agSum],[x.nog,d.nog.length],[x.redo,d.redo.length]]}
@@ -244,10 +248,12 @@ async function doXls(){
  $('#dlNote').textContent=t.mkX;
  try{await loadLib('lib/xlsx.mini.min.js')}catch(e){$('#dlNote').textContent=t.libX;return}
  const wb=XLSX.utils.book_new();
- const s1=XLSX.utils.aoa_to_sheet([[x.title+' — '+st.repMonth],[x.who,LS('who')||''],[],[x.sum,x.cnt],...summaryRows(d,x,lg)]);s1['!cols']=[{wch:34},{wch:12}];
- XLSX.utils.book_append_sheet(wb,s1,x.sum.slice(0,31));
- const s2=XLSX.utils.aoa_to_sheet([exportHead(x),...exportRows(d,x,lg)]);s2['!cols']=[8,10,12,10,24,14,8,5,5,6,8,10,30,22].map(w=>({wch:w}));
- XLSX.utils.book_append_sheet(wb,s2,x.det.slice(0,31));
+ const rows=nbRows(d,lg).map(r=>r.slice(0,13));const n=rows.length;
+ const aoa=[[x.title+' — '+st.repMonth+(LS('who')?'   '+x.who+': '+LS('who'):'')],[],nbHead(x),...rows,['',x.tot,'','','','',d.qSum,d.agSum],[],[],[x.sum,'',x.cnt],...summaryRows(d,x,lg).map(r=>[r[0],'',r[1]])];
+ const s1=XLSX.utils.aoa_to_sheet(aoa);
+ if(n){s1['G'+(n+4)]={t:'n',f:`SUM(G4:G${n+3})`,v:d.qSum};s1['H'+(n+4)]={t:'n',f:`SUM(H4:H${n+3})`,v:d.agSum}}
+ s1['!cols']=[4,9,9,9,14,5,4,5,5,5,34,24,20].map(w=>({wch:w}));
+ XLSX.utils.book_append_sheet(wb,s1,x.det.slice(0,31));
  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
  $('#dlNote').textContent='';
  await save(`${x.file}-${st.repMonth}.xlsx`,new Uint8Array(buf));
@@ -256,14 +262,16 @@ async function doPdf(){
  const lg=st.lang,x=L[lg],d=monthData(st.repMonth);
  $('#dlNote').textContent=t.mkP;
  try{await loadLib('lib/pdfmake.min.js');await loadLib('lib/vfs_fonts.js')}catch(e){$('#dlNote').textContent=t.libP;return}
- const head=exportHead(x).slice(0,13);
- const body=exportRows(d,x,lg).map(r=>r.slice(0,13).map(String));
- const def={pageOrientation:'landscape',pageSize:'A4',pageMargins:[28,32,28,32],defaultStyle:{font:'Roboto',fontSize:8},
-  content:[{text:x.title,fontSize:18,bold:true},{text:`${x.month}: ${st.repMonth}    ${x.who}: ${LS('who')||''}`,margin:[0,2,0,12]},
-   {text:x.sum,fontSize:12,bold:true,margin:[0,0,0,4]},
-   {table:{widths:[200,60],body:[[{text:'',bold:true},{text:x.cnt,bold:true}],...summaryRows(d,x,lg).map(r=>[String(r[0]),{text:String(r[1]),alignment:'right'}])]},layout:'lightHorizontalLines',margin:[0,0,0,14]},
-   {text:x.det,fontSize:12,bold:true,margin:[0,0,0,4]},
-   body.length?{table:{headerRows:1,widths:[34,40,44,40,'*',50,30,18,20,24,34,38,'*'],body:[head.map(h=>({text:h,bold:true})),...body]},layout:'lightHorizontalLines'}:{text:'—'}]};
+ const head=nbHead(x).slice(0,11).map((h,i)=>({text:h,bold:true,alignment:[0,6,7,8].includes(i)?'right':'left'}));
+ const body=nbRows(d,lg).map(r=>{const day=r[13];return r.slice(0,11).map((c,i)=>({text:String(c),alignment:[0,6,7,8].includes(i)?'right':'left',bold:i===1}))});
+ const dayIdx=nbRows(d,lg).map((r,i)=>r[13]&&i?i+1:-1).filter(i=>i>0);
+ const foot=[{text:''},{text:x.tot,bold:true,colSpan:5},{},{},{},{},{text:String(d.qSum),bold:true,alignment:'right'},{text:String(d.agSum),bold:true,alignment:'right'},{text:''},{text:''},{text:''}];
+ const def={pageOrientation:'landscape',pageSize:'A4',pageMargins:[28,32,28,32],defaultStyle:{font:'Roboto',fontSize:9},
+  content:[{text:x.title,fontSize:16,bold:true},{text:`${x.month}: ${st.repMonth}    ${x.who}: ${LS('who')||''}`,margin:[0,2,0,10]},
+   body.length?{table:{headerRows:1,widths:[16,52,50,52,80,30,22,26,28,50,'*'],body:[head,...body,foot]},
+    layout:{hLineWidth:(i,n)=>i===0||i===1||i===n.table.body.length||i===n.table.body.length-1?1:dayIdx.includes(i)?0.8:0.2,vLineWidth:()=>0.2,hLineColor:(i)=>dayIdx.includes(i)?'#444':'#999',vLineColor:()=>'#bbb',paddingTop:()=>3,paddingBottom:()=>3}}:{text:'—'},
+   {text:x.sum,fontSize:12,bold:true,margin:[0,16,0,4]},
+   {table:{widths:[200,60],body:[[{text:'',bold:true},{text:x.cnt,bold:true}],...summaryRows(d,x,lg).map(r=>[String(r[0]),{text:String(r[1]),alignment:'right'}])]},layout:'lightHorizontalLines'}]};
  pdfMake.createPdf(def).getBlob(async b=>{$('#dlNote').textContent='';await save(`${x.file}-${st.repMonth}.pdf`,b)});
 }
 /* ---------- map (Leaflet + OpenStreetMap) ---------- */
@@ -610,7 +618,7 @@ function settingsView(){
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v7 (10.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v8 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
