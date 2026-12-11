@@ -669,9 +669,9 @@ async function gToken(prompt){
  const c=GCFG();if(!c)throw new Error('cfg');await gLoad();
  return new Promise((ok,no)=>{
   const tc=google.accounts.oauth2.initTokenClient({client_id:c.GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.file',
-   callback:r=>{if(r.error){no(new Error(r.error));return}G.tok=r.access_token;G.exp=Date.now()+(r.expires_in-120)*1000;sessionStorage.setItem('g_tok',JSON.stringify({tok:G.tok,exp:G.exp}));ok(G.tok)},
+   callback:r=>{if(r.error){no(new Error(r.error));return}G.tok=r.access_token;G.exp=Date.now()+(r.expires_in-120)*1000;sessionStorage.setItem('g_tok',JSON.stringify({tok:G.tok,exp:G.exp}));LS('g_ok','1');if(!LS('g_hint'))fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+G.tok}}).then(x=>x.json()).then(j=>{if(j.user&&j.user.emailAddress)LS('g_hint',j.user.emailAddress)}).catch(()=>{});ok(G.tok)},
    error_callback:e=>no(new Error(e&&e.type||'popup'))});
-  tc.requestAccessToken({prompt:prompt||''});
+  const hint=LS('g_hint')||'';tc.requestAccessToken(hint?{prompt:prompt||'',login_hint:hint}:{prompt:prompt||''});
  });
 }
 const gOk=()=>G.tok&&G.exp>Date.now();
@@ -770,6 +770,8 @@ function driveBlock(){
   <button class="btn pri" id="gAdd" style="margin-top:6px">${esc(g.add)}</button><p class="note">${esc(g.note)}</p></div>`;
 }
 document.addEventListener('click',async e=>{
+ const tab=e.target.closest('.tabs a');
+ if(tab&&GCFG()&&!gOk()&&LS('g_ok')&&LS('g_hint')&&!G.asking&&gDests().some(d=>gLinked().includes(d.id)&&(gPending(d).length||gInboxWait(d)))){G.asking=1;gToken('').then(()=>setTimeout(gSync,1500)).catch(()=>{}).finally(()=>G.asking=0);return}
  const el=e.target.closest('#gAdd,[data-glink],[data-gdel],[data-grun],#syncNow,#saveRec');if(!el||!GCFG())return;
  if(el.id==='gAdd')return gAdd();
  if(el.dataset.grun){G.err='';G.last='';try{if(!gOk())await gToken('');}catch(err){G.err=String(err.message||err);render();return}G.last=gx().started;render();await gSync();return}
@@ -792,7 +794,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v24 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v25 (12.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
