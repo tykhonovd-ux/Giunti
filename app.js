@@ -86,21 +86,21 @@ const X={
 ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
  offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
  acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
- imp:'Перенести старый журнал (187 записей) и схемы R12, R28',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
  bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
  inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
  mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
 it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
  offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
  acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
- imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
  bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
  inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
  mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
 en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
  offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
  acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
- imp:'Import the old journal (187 jobs) and diagrams R12, R28',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
  bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
  inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
  mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
@@ -560,7 +560,7 @@ async function bulkRead(input){
  // groups: same day + within 25 m (any time: before/after can be an hour apart); photos without GPS join the group nearest in time (≤20 min)
  const dated=items.filter(x=>x.ts).sort((a,b)=>a.ts-b.ts),undated=items.filter(x=>!x.ts);
  const groups=[];const cen=g=>{const n=g.items.filter(x=>x.lat);g.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null};
- for(const it of dated.filter(x=>x.lat)){const g=groups.find(g=>dayOf(g.items[0].ts)===dayOf(it.ts)&&g.c&&distM(it,g.c)<25);if(g){g.items.push(it);cen(g)}else groups.push({items:[it],c:{lat:it.lat,lng:it.lng}})}
+ for(const it of dated.filter(x=>x.lat)){const g=groups.find(g=>dayOf(g.items[0].ts)===dayOf(it.ts)&&((g.c&&distM(it,g.c)<25)||(g.c&&distM(it,g.c)<80&&g.items.some(x=>Math.abs(x.ts-it.ts)<3*60000))));if(g){g.items.push(it);cen(g)}else groups.push({items:[it],c:{lat:it.lat,lng:it.lng}})}
  for(const it of dated.filter(x=>!x.lat)){let best=null,bd=20*60000;for(const g of groups)for(const x of g.items){const d=Math.abs(x.ts-it.ts);if(d<bd&&dayOf(x.ts)===dayOf(it.ts)){bd=d;best=g}}
   if(best)best.items.push(it);else groups.push({items:[it],c:null})}
  groups.forEach(g=>g.items.sort((a,b)=>a.ts-b.ts));groups.sort((a,b)=>a.items[0].ts-b.items[0].ts);
@@ -576,11 +576,11 @@ async function bulkRead(input){
 function recLabel(r){return `${t.T[r.type]||r.type} ${r.nums?'№ '+r.nums:''} ${rKey(r)?'R'+rKey(r):''} ${r.address||''}`.replace(/\s+/g,' ').trim()}
 function bulkDraw(){
  const B=bx();const out=$('#bulkOut');if(!out||!BULK)return;
- out.innerHTML=`<p class="note">${esc(B.groups(BULK.groups.length))} ${esc(B.splitNote)}</p>`+BULK.groups.map((g,gi)=>{
-  const rs=recs.filter(r=>r.date===g.day).sort((a,b)=>(a.created||0)-(b.created||0));const gps=g.items.some(x=>x.lat);
+ out.innerHTML=`<p class="note">${esc(B.groups(BULK.groups.length))} ${esc(B.splitNote)}</p><button class="btn" id="bulkOcr"${BULK.ocrBusy?' disabled':''}>${esc(BULK.ocrBusy||ox().btn)}</button>`+BULK.groups.map((g,gi)=>{
+  const rs=recs.filter(r=>r.date===g.day).sort((a,b)=>(a.created||0)-(b.created||0));const lr=g.lab&&findByLabel(g.lab.r,g.lab.n,g.day);if(lr&&!rs.includes(lr))rs.push(lr);const gps=g.items.some(x=>x.lat);
   return `<div class="exp" style="padding:10px 12px;display:grid;gap:8px">
    <div style="display:flex;gap:4px;overflow-x:auto">${g.items.map((x,xi)=>`<figure style="margin:0;text-align:center">${x.th?`<img src="${esc(x.th)}" alt="" style="height:64px;border-radius:6px">`:'<div style="width:48px;height:64px;background:#ddd;border-radius:6px"></div>'}<figcaption class="note" style="font-size:11px">${x.ts?hm(x.ts):''}${xi?` <button class="btn sm" data-bsplit="${gi}:${xi}" title="${esc(B.split)}">✂</button>`:''}</figcaption></figure>`).join('')}</div>
-   <div class="note">${esc(g.nodate?B.noDate:fmtD(g.day)+' · '+hm(g.items[0].ts)+(g.items.length>1?'–'+hm(g.items[g.items.length-1].ts):''))} · ${esc(B.photos(g.items.length))} · ${gps?'GPS':esc(B.noGps)}${g.c?` · <a href="${gmaps(g.c.lat,g.c.lng)}" target="_blank" rel="noopener">🗺</a>`:''}</div>
+   <div class="note">${esc(g.nodate?B.noDate:fmtD(g.day)+' · '+hm(g.items[0].ts)+(g.items.length>1?'–'+hm(g.items[g.items.length-1].ts):''))} · ${esc(B.photos(g.items.length))} · ${gps?'GPS':esc(B.noGps)}${g.lab?` · 🏷 <b>R${esc(+g.lab.r)} · ${esc(g.lab.n)}</b>`:''}${g.c?` · <a href="${gmaps(g.c.lat,g.c.lng)}" target="_blank" rel="noopener">🗺</a>`:''}</div>
    <div class="g2"><label>${esc(B.date)}<input class="in" type="date" data-bday="${gi}" value="${esc(g.day)}"></label>
    <label>&nbsp;<select data-brec="${gi}"><option value="">${esc(rs.length?B.skip:B.none)}</option>${rs.map(r=>`<option value="${esc(r.id)}"${g.rec===r.id?' selected':''}>${esc(recLabel(r))}</option>`).join('')}${['ROE','MUFOLA','ARMADIO'].map(ty=>`<option value="new:${ty}"${g.rec==='new:'+ty?' selected':''}>+ ${esc(B.nw)} ${esc(t.T[ty])}</option>`).join('')}</select></label></div></div>`}).join('');
  const go=$('#bulkGo');if(go)go.disabled=!BULK.groups.some(g=>g.rec);
@@ -589,7 +589,7 @@ async function bulkGo(){
  const B=bx();if(!BULK)return;const todo=BULK.groups.filter(g=>g.rec);const total=todo.reduce((s,g)=>s+g.items.length,0);
  const go=$('#bulkGo');if(go)go.disabled=true;let n=0,ok=0;const touched=new Set();
  for(const g of todo){let r0=recs.find(r=>r.id===g.rec);
-  if(!r0&&String(g.rec).startsWith('new:')){const ty=g.rec.slice(4);r0={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:ty,date:g.day||today(),city:LS('city')||'',place:'',nums:'',r:'',q:'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:B.fromPh,address:'',who:LS('who')||'',lat:'',lng:'',photos:[],created:Date.now()}}
+  if(!r0&&String(g.rec).startsWith('new:')){const ty=g.rec.slice(4);const L0=ty==='ROE'&&g.lab;r0={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:ty,date:g.day||today(),city:LS('city')||'',place:'',nums:L0?g.lab.n:'',r:L0?String(+g.lab.r):'',q:L0?'1':'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:B.fromPh,address:'',who:LS('who')||'',lat:'',lng:'',photos:[],created:Date.now()}}
   if(!r0)continue;const r=JSON.parse(JSON.stringify(r0));r.photos=r.photos||[];
   const have=new Set(r.photos.map(p=>p.src).filter(Boolean));const slots=SLOTS[r.type]||[];const fresh=g.items.filter(x=>!have.has(x.src));
   const bySlot=fresh.length===slots.length&&!r.photos.length;
@@ -604,6 +604,14 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.brec!==undefined&&BULK){BULK.groups[+el.dataset.brec].rec=el.value;const go=$('#bulkGo');if(go)go.disabled=!BULK.groups.some(g=>g.rec)}
  if(el.dataset.bday!==undefined&&BULK){const g=BULK.groups[+el.dataset.bday];g.day=el.value;g.rec='';bulkDraw()}
 });
+async function bulkOcr(){
+ if(!BULK||BULK.ocrBusy)return;const gs=BULK.groups;let i=0;
+ try{for(const g of gs){BULK.ocrBusy=ox().run(++i,gs.length);bulkDraw();if(g.lab)continue;
+   for(const x of g.items.slice(0,6)){const lab=await readSticker(x.f).catch(()=>null);if(lab){g.lab=lab;break}}
+   if(g.lab){const r=findByLabel(g.lab.r,g.lab.n,g.day);if(r&&(!g.rec||String(g.rec).startsWith('new:')||!numsHas((recs.find(z=>z.id===g.rec)||{}).nums,g.lab.n)))g.rec=r.id;else if(!r&&!g.rec)g.rec='new:ROE'}}}
+ finally{const claimed=new Set(gs.filter(g=>g.lab&&g.rec).map(g=>g.rec));gs.forEach(g=>{if(!g.lab&&claimed.has(g.rec))g.rec=''});BULK.ocrBusy='';const y=sheet.scrollTop;bulkDraw();sheet.scrollTop=y}
+}
+document.addEventListener('click',e=>{if(e.target.closest('#bulkOcr'))bulkOcr()});
 document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulkGo,[data-bsplit]');if(!el)return;
  if(el.dataset.bsplit&&BULK){const [gi,xi]=el.dataset.bsplit.split(':').map(Number);const g=BULK.groups[gi];const rest=g.items.splice(xi);const ng={items:rest,day:g.day,nodate:g.nodate,rec:''};
   for(const h of [g,ng]){const n=h.items.filter(x=>x.lat);h.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null}
@@ -734,6 +742,7 @@ document.addEventListener('click',async e=>{
  if(!gDests().some(d=>gLinked().includes(d.id)))return;
  if(gOk())setTimeout(gSync,4000);else gToken('').then(()=>setTimeout(gSync,4000)).catch(()=>{});
 });
+document.addEventListener('change',e=>{if(e.target.id==='galAuto')LS('galAuto',e.target.checked?'1':'0')});
 document.addEventListener('change',async e=>{const f=e.target.dataset&&e.target.dataset.gf;if(!f)return;const id=e.target.closest('[data-gd]').dataset.gd;const d=gDests().find(x=>x.id===id);if(!d)return;d[f]=e.target.value.trim();await gSaveCfg();render()});
 setInterval(()=>{if(gOk())gSync()},120000);
 function settingsView(){
@@ -742,10 +751,11 @@ function settingsView(){
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
  ${!hasOld?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`:impNew?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.impNew(impNew))}</button></div>`:''}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
+ <div class="exp"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="galAuto"${LS('galAuto')!=='0'?' checked':''}> ${esc(t.x.galAutoL)}</label></div>
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v10 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v11 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -810,7 +820,7 @@ function drawForm(isEdit){
  const segP=Object.keys(PLACE_SHORT).map(k=>`<button type="button"${f.place===k?' class="on"':''} data-fp="${k}">${esc(t.P[k])}</button>`).join('');
  const segS=Object.entries(t.S).map(([k,x])=>`<button type="button"${f.status===k?' class="on"':''} data-fs="${k}">${esc(x)}</button>`).join('');
  const segF=FLAGS.map(x=>`<button type="button"${(f.flags||[]).includes(x)?' class="on"':''} data-ff="${esc(x)}">${esc(x)}${t.hint[x]?' <small>('+esc(t.hint[x])+')</small>':''}</button>`).join('');
- const phCard=slot=>{const ps=f.photos.filter(p=>p.slot===slot);return `<div class="ph"><b>${esc(slotLabel(f.type,slot))}</b>${ps.map(p=>`<img src="${esc(p.url)}" alt=""><span class="gps ${p.lat?'ok':'no'}">${esc(p.lat?t.gpsY:t.gpsN)}</span><button type="button" class="btn sm" data-rmph="${esc(p.id)}">${esc(t.rm)}</button>`).join('')}
+ const phCard=slot=>{const ps=f.photos.filter(p=>p.slot===slot);return `<div class="ph"><b>${esc(slotLabel(f.type,slot))}</b>${ps.map(p=>`<img src="${esc(p.url)}" alt=""><span class="gps ${p.lat?'ok':'no'}">${esc(p.lat?t.gpsY:t.gpsN)}</span><button type="button" class="btn sm" data-phsave="${esc(p.id)}" title="${esc(t.x.galSave)}">⬇</button><button type="button" class="btn sm" data-rmph="${esc(p.id)}">${esc(t.rm)}</button>`).join('')}
   <label class="btn sm">${esc(t.shot)}<input type="file" accept="image/*" capture="environment" data-slot="${slot}"></label><label class="btn sm">${esc(t.gal)}<input type="file" accept="image/*" multiple data-slot="${slot}"></label></div>`};
  openSheet(`<header class="top"><button class="btn" data-close>✕</button><h2 style="flex:1">${esc(isEdit?t.editRec:t.newRec)}</h2></header>
  <form class="wrap f" id="frm" onsubmit="return false">
@@ -860,11 +870,43 @@ function exifGPS(buf){
    if((mk&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}
  return null;
 }
-async function shrink(file){
+async function shrink(file,lines){
  let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
- const w=bmp.width,h=bmp.height,s=Math.min(1,1600/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- return new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));
+ const w=bmp.width,h=bmp.height,s=Math.min(1,(lines?2000:1600)/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+ if(lines&&lines.length)drawStamp(x,c.width,c.height,lines);
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));
 }
+/* плашка как у GPS Map Camera: R/номера/слот, адрес, координаты, дата */
+function drawStamp(x,w,h,lines){
+ const fs=Math.max(15,Math.round(Math.min(w,h)*0.032)),lh=Math.round(fs*1.35),pad=Math.round(fs*0.7);
+ const bh=pad*2+lh*lines.length,by=h-bh-Math.round(fs*0.6),bx=Math.round(fs*0.6),bw=w-bx*2;
+ x.fillStyle='rgba(0,0,0,.55)';if(x.roundRect){x.beginPath();x.roundRect(bx,by,bw,bh,fs*0.6);x.fill()}else x.fillRect(bx,by,bw,bh);
+ x.textBaseline='top';
+ lines.forEach((l,i)=>{x.font=`${i===0?'700 ':'400 '}${i===0?Math.round(fs*1.15):fs}px system-ui,-apple-system,Roboto,sans-serif`;x.fillStyle=i===0?'#f5c400':'#fff';
+  let t=String(l);while(x.measureText(t).width>bw-pad*2&&t.length>4)t=t.slice(0,-2)+'…';x.fillText(t,bx+pad,by+pad+lh*i+(i===0?-Math.round(fs*0.08):0))});
+}
+const addrCache={};
+async function revGeo(lat,lng){
+ const k=(+lat).toFixed(4)+','+(+lng).toFixed(4);if(addrCache[k])return addrCache[k];
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),4000);
+  const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=it&lat=${lat}&lon=${lng}`,{signal:ctl.signal});const j=await r.json();const ad=j.address||{};
+  const s=[[ad.road,ad.house_number].filter(Boolean).join(' '),ad.village||ad.suburb||ad.hamlet,ad.town||ad.city||ad.municipality,ad.postcode].filter(Boolean).join(', ');
+  return addrCache[k]=s||j.display_name||'';
+ }catch(e){return ''}
+}
+function stampLines(f,slot,gps,addr,ts){
+ const d=new Date(ts),tz=-d.getTimezoneOffset(),tzs=`GMT${tz>=0?'+':'-'}${pad(Math.floor(Math.abs(tz)/60))}:${pad(Math.abs(tz)%60)}`;
+ const head=[rKey(f)?'R'+rKey(f):'',f.type==='OTHER'?'':(t.T[f.type]||f.type),f.nums,slot?slotLabel(f.type,slot):''].filter(Boolean).join(' · ')||'Giunti';
+ return [head,addr||f.address||f.city||'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString(UI==='en'?'en-GB':UI==='it'?'it-IT':'ru-RU',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs].filter(Boolean);
+}
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function toGallery(blob,name){
+ const file=new File([blob],name,{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})&&isIOS){try{await navigator.share({files:[file]});return true}catch(e){if(e&&e.name==='AbortError')return false}}
+ const u=URL.createObjectURL(blob);const el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true;
+}
+const phName=(f,p)=>{const n=String(f.nums||'').replace(/[:\/\\]/g,'-').replace(/\s+/g,'');const d=new Date(p.ts||Date.now());
+ return [rKey(f)?'R'+rKey(f):'R-',(f.type==='MUFOLA'?'MUF':f.type==='ARMADIO'?'ARM':f.type==='ROE'?'ROE':'ALTRO')+n,today(),(p.slot==='extra'?'extra':((SLOTN[f.type]||{})[p.slot]||p.slot||'foto')),pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())].join('_')+'.jpg'};
 /* EXIF в сжатое фото: GPS, время съёмки, описание (canvas их теряет) */
 function exifBlock(o){
  const ents={0:[],exif:[],gps:[]};const ascii=s=>{const b=new TextEncoder().encode(String(s));const a=new Uint8Array(b.length+1);a.set(b);return a};
@@ -895,6 +937,45 @@ async function withExif(blob,o){
  }catch(e){return blob}
 }
 const exifDT=ms=>{const d=new Date(ms);return `${d.getFullYear()}:${pad(d.getMonth()+1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+/* ---------- распознавание наклейки ROE «12 / 41» (Tesseract, в телефоне, без сервера) ---------- */
+let ocrW=null;
+async function ocrWorker(){
+ if(ocrW)return ocrW;
+ return ocrW=(async()=>{await loadLib('lib/tess/tesseract.min.js');
+  const w=await Tesseract.createWorker('eng',1,{workerPath:new URL('lib/tess/worker.min.js',location.href).href,corePath:new URL('lib/tess/core',location.href).href,langPath:new URL('lib/tess/lang',location.href).href,gzip:true});
+  await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'11'});return w})().catch(e=>{ocrW=null;throw e});
+}
+async function readSticker(file){
+ const w=await ocrWorker();
+ let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){return null}
+ const s=Math.min(1,1200/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+ const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+ const r=await w.recognize(c,{},{blocks:true});const ws=[];
+ for(const b of r.data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const wd of l.words){const tx=wd.text.trim();if(/^\d{1,3}$/.test(tx)&&wd.confidence>=70)ws.push({t:tx,c:wd.confidence,...wd.bbox})}
+ let best=null;
+ for(const a of ws)for(const b of ws){if(a===b)continue;const ha=a.y1-a.y0,hb=b.y1-b.y0;
+  if(b.y0<=a.y0||Math.abs(a.x0-b.x0)>Math.max(ha,hb)*1.2||b.y0-a.y1>Math.max(ha,hb)*1.2||Math.abs(ha-hb)>Math.max(ha,hb)*0.5)continue;
+  const sc=a.c+b.c;if(!best||sc>best.sc)best={r:a.t,n:b.t,sc}}
+ if(best)return {r:best.r,n:best.n};
+ // второй проход: одна цифра найдена уверенно, ищем вторую строкой ниже или выше
+ const one=ws.filter(w=>w.c>=85).sort((p,q)=>q.c-p.c)[0];if(!one)return null;
+ const h=one.y1-one.y0;
+ const line=async(y0)=>{const cx=Math.max(0,one.x0-h),cw=Math.min(c.width-cx,one.x1-one.x0+2*h),cy=Math.max(0,y0),ch=Math.min(c.height-cy,Math.round(h*1.6));if(cw<4||ch<4)return null;
+  const z=document.createElement('canvas');z.width=cw*3;z.height=ch*3;const zx=z.getContext('2d');zx.fillStyle='#fff';zx.fillRect(0,0,z.width,z.height);zx.drawImage(c,cx,cy,cw,ch,0,0,z.width,z.height);
+  await w.setParameters({tessedit_pageseg_mode:'7'});try{const q=await w.recognize(z);const tx=(q.data.text||'').replace(/\D/g,'');return /^\d{1,3}$/.test(tx)&&q.data.confidence>=60?tx:null}finally{await w.setParameters({tessedit_pageseg_mode:'11'})}};
+ const below=await line(one.y1+Math.round(h*0.05));if(below)return {r:one.t,n:below};
+ const above=await line(one.y0-Math.round(h*1.65));if(above)return {r:above,n:one.t};
+ return null;
+}
+const OX={ru:{found:(r,n)=>`На наклейке: R${r}, № ${n}. Подставить в запись?`,exist:(l,d)=>`Уже есть запись: ${l} от ${d}. Добавить фото туда?`,load:'Читаю наклейку…',btn:'🔎 Распознать наклейки',run:(i,n)=>`Распознаю: ${i} из ${n}`,tag:'наклейка'},
+ it:{found:(r,n)=>`Etichetta: R${r}, n. ${n}. Inserire nel lavoro?`,exist:(l,d)=>`Esiste già: ${l} del ${d}. Aggiungere le foto lì?`,load:'Leggo l\'etichetta…',btn:'🔎 Leggi le etichette',run:(i,n)=>`Lettura: ${i} di ${n}`,tag:'etichetta'},
+ en:{found:(r,n)=>`Label says: R${r}, no. ${n}. Fill it in?`,exist:(l,d)=>`A job already exists: ${l} from ${d}. Add the photos there?`,load:'Reading the label…',btn:'🔎 Read labels',run:(i,n)=>`Reading: ${i} of ${n}`,tag:'label'}};
+const ox=()=>OX[UI]||OX.ru;
+const numsHas=(nums,n)=>String(nums||'').split(/[-,;\s]+/).some(p=>{const m=p.match(/^(\d+)(?::(\d+))?$/);return m&&+n>=+m[1]&&+n<=+(m[2]||m[1])});
+function findByLabel(r,n,day){
+ const c=recs.filter(x=>x.type==='ROE'&&rKey(x)===String(+r)&&numsHas(x.nums,n));
+ return c.find(x=>x.date===day)||c.sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||null;
+}
 async function addPhotos(input){
  const files=[...input.files];const slot=input.dataset.slot;const cam=input.hasAttribute('capture');if(!files.length)return;
  if(!assets){toast(t.noAssets);return}
@@ -906,14 +987,24 @@ async function addPhotos(input){
    if(!gps&&fresh){try{here=here||await locate();gps={lat:+here.latitude.toFixed(6),lng:+here.longitude.toFixed(6)};src='tel'}catch(e){}}
    if(!gps&&F.lat){gps={lat:F.lat,lng:F.lng};src='rec'}
    const ts=info.ts||(fresh?Date.now():file.lastModified||Date.now());
-   let blob=await shrink(file);blob=await withExif(blob,{lat:gps?gps.lat:'',lng:gps?gps.lng:'',dt:exifDT(ts),desc:'Giunti '+[rKey(F)?'R'+rKey(F):'',F.type,F.nums].filter(Boolean).join(' ')});
+   if(n===1&&(slot==='out'||cam)&&(F.type==='ROE'||!F.nums)){try{toast(ox().load);const lab=await readSticker(file);
+     if(lab&&!(rKey(F)===String(+lab.r)&&numsHas(F.nums,lab.n))&&await ask(ox().found(+lab.r,lab.n))){
+      const ex=!recs.find(r=>r.id===F.id)&&findByLabel(lab.r,lab.n,F.date);
+      if(ex&&await ask(ox().exist(recLabel(ex),fmtD(ex.date)))){const keep=F.photos;F=JSON.parse(JSON.stringify(ex));F.photos=[...(F.photos||[]),...keep]}
+      else{F.type='ROE';F.r=String(+lab.r);F.nums=lab.n;if(!F.q)F.q='1'}}}catch(e){console.warn('ocr',e)}}
+   const addr=cam&&gps&&navigator.onLine?await revGeo(gps.lat,gps.lng):'';if(cam&&addr&&!F.address){F.address=addr}
+   let blob=await shrink(file,cam?stampLines(F,slot,gps,addr,ts):null);blob=await withExif(blob,{lat:gps?gps.lat:'',lng:gps?gps.lng:'',dt:exifDT(ts),desc:'Giunti '+[rKey(F)?'R'+rKey(F):'',F.type,F.nums].filter(Boolean).join(' ')});
    const a=await assets.upload(blob);
    F.photos.push({slot,id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',gsrc:src,ts});
+   if(cam&&LS('galAuto')!=='0'){const p0=F.photos[F.photos.length-1];if(!isIOS)toGallery(blob,phName(F,p0));else toast(t.x.galIos)}
    if(gps&&src!=='rec'&&!F.lat){F.lat=gps.lat;F.lng=gps.lng}if(!gps||src==='rec')noGps++;
   }catch(e){console.warn(e);toast(t.uplErr)}}
  drawForm(!!recs.find(r=>r.id===F.id));
  toast(t.phDone(noGps));
 }
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-phsave]');if(!b)return;e.preventDefault();
+ const p=(F&&F.photos||[]).find(x=>x.id===b.dataset.phsave);if(!p)return;
+ try{const blob=await (await fetch(p.url)).blob();await toGallery(blob,phName(F,p))}catch(err){toast(t.uplErr)}});
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-open],[data-close],[data-edit],[data-del],[data-ft],[data-fp],[data-fs],[data-ff],[data-rmph],#add,#saveRec,#pdf,#xls');if(!el)return;
