@@ -86,21 +86,21 @@ const X={
 ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
  offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
  acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
- imp:'Перенести старый журнал (187 записей) и схемы R12, R28',cityAll:'Все города',cityNone:'Город не указан',cabN:n=>`шкафов: ${n}`,galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',qcam:'📷 Фото',qTo:l=>`Фото в запись: ${l}`,qNew:'Новая запись: проверьте номер и шкаф',cityAll:'Все города',cityNone:'Город не указан',cabN:n=>`шкафов: ${n}`,galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
  bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
  inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
  mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
 it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
  offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
  acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
- imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',cityAll:'Tutte le città',cityNone:'Città non indicata',cabN:n=>`armadi: ${n}`,galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',qcam:'📷 Foto',qTo:l=>`Foto nel lavoro: ${l}`,qNew:'Nuovo lavoro: controlla numero e armadio',cityAll:'Tutte le città',cityNone:'Città non indicata',cabN:n=>`armadi: ${n}`,galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
  bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
  inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
  mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
 en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
  offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
  acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
- imp:'Import the old journal (187 jobs) and diagrams R12, R28',cityAll:'All cities',cityNone:'No city',cabN:n=>`cabinets: ${n}`,galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',qcam:'📷 Photo',qTo:l=>`Photo added to: ${l}`,qNew:'New job: check number and cabinet',cityAll:'All cities',cityNone:'No city',cabN:n=>`cabinets: ${n}`,galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
  bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
  inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
  mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
@@ -130,7 +130,7 @@ const rKey=r=>String(r.r||'').replace(/^\s*R\s*/i,'').trim();
 let cabDocs={};let db=null,assets=null,downloads=null,recs=[],ready=false,offline=false;
 const st={q:'',type:'',r:'',status:'',month:'',repMonth:today().slice(0,7),lang:LS('lang')||'it',mapR:''};
 
-function applyUI(){document.documentElement.lang=UI;$('#ui').value=UI;$('#add').textContent=t.add;$('#exp').textContent=t.expBtn;$('#dlgNo').textContent=t.cancel;$('#dlgYes').textContent=t.yes;document.querySelectorAll('.tabs a').forEach(a=>a.querySelector('span').textContent=t.tab[a.dataset.v])}
+function applyUI(){document.documentElement.lang=UI;$('#ui').value=UI;$('#add').textContent=t.add;$('#qcamT').textContent=t.x.qcam;$('#dlgNo').textContent=t.cancel;$('#dlgYes').textContent=t.yes;document.querySelectorAll('.tabs a').forEach(a=>a.querySelector('span').textContent=t.tab[a.dataset.v])}
 /* ---------- views ---------- */
 const view=$('#view');
 const curView=()=>{const v=(location.hash||'#list').slice(1);return ['list','tree','report','map','set'].includes(v)?v:'list'};
@@ -353,14 +353,14 @@ function docsBlock(k){
  const pc=d.plan?planCheck(k):null;
  return `<div class="cabdocs"><div class="note" style="font-weight:600">${esc(D.docs)}</div>${row('sin')}${row('plan')}${row('other')}
   ${pc?`<button class="btn" data-chk="${esc(k)}">${esc(D.chkBtn(pc.cnt.done,pc.cnt.roe))}</button>`:''}
-  <label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" accept="application/pdf,image/*" multiple data-cabdoc="1" data-r="${esc(k)}" hidden></label></div>`;
+  <label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" accept=".pdf,application/pdf" multiple data-cabdoc="1" data-r="${esc(k)}" hidden></label></div>`;
 }
 async function saveCab(k,d){d.type='CABDOCS';d.r=k;d.updated=Date.now();cabDocs[k]=d;await db.collection('jobs').doc('cab-'+k).set(d)}
 async function addCabDocs(input){
  const files=[...input.files];if(!files.length)return;const k=input.dataset.r;const D=dx();
  const d=JSON.parse(JSON.stringify(cabDocs[k]||{files:[]}));d.files=d.files||[];
  for(const f of files){toast(D.up);try{const m=parseDocName(f.name);const a=await assets.upload(f,{bucket:'docs'});
-  const nf={id:a.id,kind:m.kind,ver:m.ver,name:f.name,url:a.url,type:f.type||'application/pdf',size:f.size,ts:Date.now()};if(m.kind==='plan'&&d.geoPreset&&!docFiles(k,'plan').some(x=>x.geo))nf.geo=JSON.parse(JSON.stringify(d.geoPreset));d.files.push(nf)}catch(e){toast(t.uplErr)}}
+  const nf={id:a.id,kind:m.kind,ver:m.ver,name:f.name,url:a.url,type:f.type||'application/pdf',size:f.size,ts:Date.now()};if(m.kind==='plan'&&d.geoPreset&&!docFiles(k,'plan').some(x=>x.geo))nf.geo=JSON.parse(JSON.stringify(d.geoPreset));d.files.push(nf);if(String(a.url).startsWith('pending:'))toast(D.up+' (офлайн, отправлю позже)')}catch(e){console.warn('doc',e);toast(t.uplErr+': '+(e&&e.message||e))}}
  await saveCab(k,d);toast(D.ok);render();
 }
 const findDoc=(k,id)=>((cabDocs[k]||{}).files||[]).find(f=>f.id===id);
@@ -761,7 +761,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v14 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v15 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -982,8 +982,24 @@ function findByLabel(r,n,day){
  const c=recs.filter(x=>x.type==='ROE'&&rKey(x)===String(+r)&&numsHas(x.nums,n));
  return c.find(x=>x.date===day)||c.sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||null;
 }
+/* быстрая съёмка с верхней панели: наклейка/GPS → нужная запись (или новая) → фото в неё */
+async function quickShot(inp){
+ const file=inp.files&&inp.files[0];inp.value='';if(!file)return;
+ toast(ox().load);
+ const [lab,here]=await Promise.all([readSticker(file).catch(()=>null),locate().catch(()=>null)]);
+ let rec=lab?findByLabel(lab.r,lab.n,today()):null;
+ if(!rec&&here){let bd=40;const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  for(const r of recs){if(!r.lat||(r.date||'')<lim||r.type==='OTHER')continue;const d=distM({lat:here.latitude,lng:here.longitude},{lat:+r.lat,lng:+r.lng})-(r.date===today()?15:0);if(d<bd){bd=d;rec=r}}}
+ form(rec?rec.id:undefined);
+ if(!rec&&lab){F.type='ROE';F.r=String(+lab.r);F.nums=lab.n;F.q='1';drawForm(false)}
+ const slots=SLOTS[F.type]||[];const used=new Set((F.photos||[]).map(p=>p.slot));
+ const slot=lab&&!used.has('out')&&slots.includes('out')?'out':(slots.find(s=>!used.has(s))||'extra');
+ toast(rec?t.x.qTo(recLabel(rec)):t.x.qNew);
+ await addPhotos({files:[file],dataset:{slot},cam:true,noOcr:true});
+}
+document.addEventListener('change',e=>{if(e.target.id==='qcamIn')quickShot(e.target)});
 async function addPhotos(input){
- const files=[...input.files];const slot=input.dataset.slot;const cam=input.hasAttribute('capture');if(!files.length)return;
+ const files=[...input.files];const slot=input.dataset.slot;const cam=input.cam!==undefined?input.cam:input.hasAttribute('capture');if(!files.length)return;
  if(!assets){toast(t.noAssets);return}
  readForm();let n=0,noGps=0,here=null;
  for(const file of files){toast(t.upl(++n,files.length));
@@ -993,7 +1009,7 @@ async function addPhotos(input){
    if(!gps&&fresh){try{here=here||await locate();gps={lat:+here.latitude.toFixed(6),lng:+here.longitude.toFixed(6)};src='tel'}catch(e){}}
    if(!gps&&F.lat){gps={lat:F.lat,lng:F.lng};src='rec'}
    const ts=info.ts||(fresh?Date.now():file.lastModified||Date.now());
-   if(n===1&&(slot==='out'||cam)&&(F.type==='ROE'||!F.nums)){try{toast(ox().load);const lab=await readSticker(file);
+   if(!input.noOcr&&n===1&&(slot==='out'||cam)&&(F.type==='ROE'||!F.nums)){try{toast(ox().load);const lab=await readSticker(file);
      if(lab&&!(rKey(F)===String(+lab.r)&&numsHas(F.nums,lab.n))&&await ask(ox().found(+lab.r,lab.n))){
       const ex=!recs.find(r=>r.id===F.id)&&findByLabel(lab.r,lab.n,F.date);
       if(ex&&await ask(ox().exist(recLabel(ex),fmtD(ex.date)))){const keep=F.photos;F=JSON.parse(JSON.stringify(ex));F.photos=[...(F.photos||[]),...keep]}

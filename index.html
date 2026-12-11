@@ -132,7 +132,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><h1 id="ttl">Журнал</h1><select id="ui" aria-label="Язык / Lingua / Language" style="min-height:44px"><option value="ru">RU</option><option value="it">IT</option><option value="en">EN</option></select><a class="btn" id="exp" href="#report" style="display:flex;align-items:center;text-decoration:none"></a><button class="btn pri" id="add">+</button></header>
+<header class="top"><h1 id="ttl">Журнал</h1><select id="ui" aria-label="Язык / Lingua / Language" style="min-height:44px"><option value="ru">RU</option><option value="it">IT</option><option value="en">EN</option></select><label class="btn" id="qcam" style="display:flex;align-items:center;cursor:pointer"><span id="qcamT">📷</span><input type="file" accept="image/*" capture="environment" id="qcamIn" hidden></label><button class="btn pri" id="add">+</button></header>
 <main class="wrap" id="view"><p class="empty">…</p></main>
 <nav class="tabs">
  <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span></span></a>
@@ -147,8 +147,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script src="config.js"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/leaflet.js"></script>
-<script src="backend.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="backend.js?v=15"></script>
+<script src="app.js?v=15"></script>
 <script>
 if('serviceWorker' in navigator){
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});

@@ -142,7 +142,7 @@ const DB={collection:()=>({
 const ASSETS={upload:async(blob,opt)=>{
  const key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);const bucket=opt&&opt.bucket;
  if(bucket==='docs')await putBlob('file:'+key,blob).catch(()=>{});
- if(sb&&navigator.onLine){try{return {id:key,url:await uploadBlob(key,blob,bucket)}}catch(e){console.warn('upload',e)}}
+ if(sb&&navigator.onLine){try{return {id:key,url:await uploadBlob(key,blob,bucket)}}catch(e){console.warn('upload',e);window.SBX_lastErr=String(e&&e.message||e);if(!/fetch|network|Failed/i.test(window.SBX_lastErr))throw e}}
  await putBlob(key,blob);return {id:key,url:'pending:'+key};
 }};
 const DOWNLOADS={save:async({filename,data})=>{
