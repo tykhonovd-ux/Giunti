@@ -745,7 +745,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v9 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v10 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -865,15 +865,52 @@ async function shrink(file){
  const w=bmp.width,h=bmp.height,s=Math.min(1,1600/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));
 }
+/* EXIF в сжатое фото: GPS, время съёмки, описание (canvas их теряет) */
+function exifBlock(o){
+ const ents={0:[],exif:[],gps:[]};const ascii=s=>{const b=new TextEncoder().encode(String(s));const a=new Uint8Array(b.length+1);a.set(b);return a};
+ const rat=v=>{const d=Math.abs(v),D=Math.floor(d),m=Math.floor((d-D)*60),s=Math.round(((d-D)*60-m)*60*1000);return[[D,1],[m,1],[s,1000]]};
+ if(o.desc)ents[0].push([0x010E,2,ascii(o.desc)]);
+ if(o.dt)ents.exif.push([0x9003,2,ascii(o.dt)]);
+ if(o.lat!==''&&o.lat!=null&&!isNaN(+o.lat)){ents.gps.push([0,1,new Uint8Array([2,3,0,0])],[1,2,ascii(+o.lat<0?'S':'N')],[2,5,rat(+o.lat)],[3,2,ascii(+o.lng<0?'W':'E')],[4,5,rat(+o.lng)])}
+ const size=e=>e[1]===5?24:e[2].length;
+ const ifdLen=l=>2+l.length*12+4+l.reduce((s,e)=>s+(size(e)>4?size(e)+(size(e)&1):0),0);
+ const has={exif:ents.exif.length>0,gps:ents.gps.length>0};
+ if(has.exif)ents[0].push([0x8769,4,0]);if(has.gps)ents[0].push([0x8825,4,0]);
+ ents[0].sort((a,b)=>a[0]-b[0]);
+ const off0=8,offE=off0+ifdLen(ents[0]),offG=offE+(has.exif?ifdLen(ents.exif):0);const total=offG+(has.gps?ifdLen(ents.gps):0);
+ const buf=new ArrayBuffer(total),dv=new DataView(buf),u8=new Uint8Array(buf);
+ u8.set([0x49,0x49,42,0]);dv.setUint32(4,8,true);
+ const write=(list,at)=>{dv.setUint16(at,list.length,true);let data=at+2+list.length*12+4;list.forEach((e,i)=>{const p=at+2+i*12;const [tag,type,val]=e;dv.setUint16(p,tag,true);dv.setUint16(p+2,type,true);
+   if(tag===0x8769||tag===0x8825){dv.setUint32(p+4,1,true);dv.setUint32(p+8,tag===0x8769?offE:offG,true);return}
+   if(type===5){dv.setUint32(p+4,3,true);dv.setUint32(p+8,data,true);val.forEach(([n,d],k)=>{dv.setUint32(data+k*8,n,true);dv.setUint32(data+k*8+4,d,true)});data+=24;return}
+   dv.setUint32(p+4,val.length,true);if(val.length<=4)u8.set(val,p+8);else{dv.setUint32(p+8,data,true);u8.set(val,data);data+=val.length+(val.length&1)}});dv.setUint32(at+2+list.length*12,0,true)};
+ write(ents[0],off0);if(has.exif)write(ents.exif,offE);if(has.gps)write(ents.gps,offG);
+ const head=new Uint8Array(10);head.set([0xFF,0xE1]);new DataView(head.buffer).setUint16(2,total+8);head.set([0x45,0x78,0x69,0x66,0,0],4);
+ const out=new Uint8Array(10+total);out.set(head);out.set(u8,10);return out;
+}
+async function withExif(blob,o){
+ try{const b=new Uint8Array(await blob.arrayBuffer());if(b[0]!==0xFF||b[1]!==0xD8)return blob;
+  let i=2;if(b[2]===0xFF&&b[3]===0xE0)i=4+((b[4]<<8)|b[5]);   // убираем JFIF APP0
+  return new Blob([b.subarray(0,2),exifBlock(o),b.subarray(i)],{type:'image/jpeg'});
+ }catch(e){return blob}
+}
+const exifDT=ms=>{const d=new Date(ms);return `${d.getFullYear()}:${pad(d.getMonth()+1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
 async function addPhotos(input){
- const files=[...input.files];const slot=input.dataset.slot;if(!files.length)return;
+ const files=[...input.files];const slot=input.dataset.slot;const cam=input.hasAttribute('capture');if(!files.length)return;
  if(!assets){toast(t.noAssets);return}
- readForm();let n=0,noGps=0;
+ readForm();let n=0,noGps=0,here=null;
  for(const file of files){toast(t.upl(++n,files.length));
-  try{const gps=exifGPS(await file.arrayBuffer());const blob=await shrink(file);const a=await assets.upload(blob);
-   F.photos.push({slot,id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts:Date.now()});
-   if(gps&&!F.lat){F.lat=gps.lat;F.lng=gps.lng}if(!gps)noGps++;
-  }catch(e){toast(t.uplErr)}}
+  try{const buf=await file.arrayBuffer();let gps=exifGPS(buf);const info=exifInfo(buf.slice(0,262144))||{};let src=gps?'exif':'';
+   const fresh=cam||(Date.now()-(file.lastModified||0)<15*60000);
+   // iPhone (Safari) убирает GPS из снимка: берём координаты телефона в момент съёмки
+   if(!gps&&fresh){try{here=here||await locate();gps={lat:+here.latitude.toFixed(6),lng:+here.longitude.toFixed(6)};src='tel'}catch(e){}}
+   if(!gps&&F.lat){gps={lat:F.lat,lng:F.lng};src='rec'}
+   const ts=info.ts||(fresh?Date.now():file.lastModified||Date.now());
+   let blob=await shrink(file);blob=await withExif(blob,{lat:gps?gps.lat:'',lng:gps?gps.lng:'',dt:exifDT(ts),desc:'Giunti '+[rKey(F)?'R'+rKey(F):'',F.type,F.nums].filter(Boolean).join(' ')});
+   const a=await assets.upload(blob);
+   F.photos.push({slot,id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',gsrc:src,ts});
+   if(gps&&src!=='rec'&&!F.lat){F.lat=gps.lat;F.lng=gps.lng}if(!gps||src==='rec')noGps++;
+  }catch(e){console.warn(e);toast(t.uplErr)}}
  drawForm(!!recs.find(r=>r.id===F.id));
  toast(t.phDone(noGps));
 }
