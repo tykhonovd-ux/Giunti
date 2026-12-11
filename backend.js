@@ -120,7 +120,7 @@ async function flush(){
    }
    outbox.shift();saveLocal();
   }
- })().catch(e=>{console.warn('sync',e)}).finally(()=>{flushing=null;emit(false)});
+ })().then(()=>true).catch(e=>{console.warn('sync',e);return false}).then(okRun=>{flushing=null;emit(false);if(okRun&&outbox.length&&sb&&navigator.onLine)setTimeout(flush,300)});
  return flushing;
 }
 async function refresh(){try{await flush();if(await pull())emit(false)}catch(e){console.warn('pull',e);emit(true)}}

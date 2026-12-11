@@ -86,21 +86,21 @@ const X={
 ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
  offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
  acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
- imp:'Перенести старый журнал (187 записей) и схемы R12, R28',qcam:'📷 Фото',qTo:l=>`Фото в запись: ${l}`,qNew:'Новая запись: проверьте номер и шкаф',cityAll:'Все города',cityNone:'Город не указан',cabN:n=>`шкафов: ${n}`,galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',camOk:l=>`Снимок сохранён${l?' · '+l:''}. Разобрать: Ещё → Разобрать фото`,inboxBtn:n=>`📷 Снимки камеры (${n})`,cityAll:'Все города',cityNone:'Город не указан',cabN:n=>`шкафов: ${n}`,galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
  bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
  inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
  mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
 it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
  offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
  acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
- imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',qcam:'📷 Foto',qTo:l=>`Foto nel lavoro: ${l}`,qNew:'Nuovo lavoro: controlla numero e armadio',cityAll:'Tutte le città',cityNone:'Città non indicata',cabN:n=>`armadi: ${n}`,galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',camOk:l=>`Foto salvata${l?' · '+l:''}. Smista: Altro → Smista foto`,inboxBtn:n=>`📷 Foto della fotocamera (${n})`,cityAll:'Tutte le città',cityNone:'Città non indicata',cabN:n=>`armadi: ${n}`,galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
  bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
  inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
  mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
 en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
  offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
  acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
- imp:'Import the old journal (187 jobs) and diagrams R12, R28',qcam:'📷 Photo',qTo:l=>`Photo added to: ${l}`,qNew:'New job: check number and cabinet',cityAll:'All cities',cityNone:'No city',cabN:n=>`cabinets: ${n}`,galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',camOk:l=>`Photo saved${l?' · '+l:''}. Sort: More → Sort photos`,inboxBtn:n=>`📷 Camera shots (${n})`,cityAll:'All cities',cityNone:'No city',cabN:n=>`cabinets: ${n}`,galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
  bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
  inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
  mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
@@ -130,7 +130,7 @@ const rKey=r=>String(r.r||'').replace(/^\s*R\s*/i,'').trim();
 let cabDocs={};let db=null,assets=null,downloads=null,recs=[],ready=false,offline=false;
 const st={q:'',type:'',r:'',status:'',month:'',repMonth:today().slice(0,7),lang:LS('lang')||'it',mapR:''};
 
-function applyUI(){document.documentElement.lang=UI;$('#ui').value=UI;$('#add').textContent=t.add;$('#qcamT').textContent=t.x.qcam;$('#dlgNo').textContent=t.cancel;$('#dlgYes').textContent=t.yes;document.querySelectorAll('.tabs a').forEach(a=>a.querySelector('span').textContent=t.tab[a.dataset.v])}
+function applyUI(){document.documentElement.lang=UI;$('#ui').value=UI;$('#add').textContent=t.add;$('#exp').textContent=t.expBtn;$('#dlgNo').textContent=t.cancel;$('#dlgYes').textContent=t.yes;document.querySelectorAll('.tabs a').forEach(a=>a.querySelector('span').textContent=t.tab[a.dataset.v])}
 /* ---------- views ---------- */
 const view=$('#view');
 const curView=()=>{const v=(location.hash||'#list').slice(1);return ['list','tree','report','map','set'].includes(v)?v:'list'};
@@ -553,6 +553,7 @@ function openBulk(){
  openSheet(`<header class="top"><button class="btn" data-close>${esc(dx().back)}</button><h2 style="flex:1;font-size:20px">${esc(B.ttl)}</h2></header>
  <div class="wrap" style="display:grid;gap:12px"><p class="note">${esc(B.note)}</p><p class="note"><b>${esc(B.tip)}</b></p>
   <label class="btn pri big">${esc(B.pick)}<input type="file" accept="image/*" multiple id="bulkIn" hidden></label>
+  ${inbox&&inbox.photos&&inbox.photos.length?`<button class="btn pri big" id="bulkInbox">${esc(t.x.inboxBtn(inbox.photos.length))}</button>`:''}
   <div id="bulkOut"></div></div>
  <div class="bar"><button class="btn" data-close>${esc(t.cancel)}</button><button class="btn pri" id="bulkGo" disabled>${esc(B.go)}</button></div>`);
 }
@@ -563,6 +564,9 @@ async function bulkRead(input){
  for(const f of files){i++;if(out)out.innerHTML=`<p class="note">${esc(B.read(i,files.length))}</p>`;
   const info=exifInfo(await f.slice(0,262144).arrayBuffer());
   items.push({f,ts:info.ts||null,lat:info.lat,lng:info.lng,src:f.name+'|'+(info.ts||f.size),th:await thumb(f)})}
+ bulkGroup(items);
+}
+function bulkGroup(items){
  // groups: same day + within 25 m (any time: before/after can be an hour apart); photos without GPS join the group nearest in time (≤20 min)
  const dated=items.filter(x=>x.ts).sort((a,b)=>a.ts-b.ts),undated=items.filter(x=>!x.ts);
  const groups=[];const cen=g=>{const n=g.items.filter(x=>x.lat);g.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null};
@@ -577,6 +581,8 @@ async function bulkRead(input){
  for(const [day,gs] of Object.entries(byDay)){const rs=recs.filter(r=>r.date===day&&r.type!=='OTHER').sort((a,b)=>(a.created||0)-(b.created||0));const used=new Set();
   for(const g of gs){if(!g.c)continue;let best=null,bd=80;for(const r of rs){if(!r.lat||used.has(r.id))continue;const d=distM(g.c,{lat:+r.lat,lng:+r.lng});if(d<bd){bd=d;best=r}}if(best){g.rec=best.id;used.add(best.id)}}
   const free=rs.filter(r=>!used.has(r.id));for(const g of gs){if(!g.rec&&free.length)g.rec=free.shift().id}}
+ groups.forEach(g=>{const l=g.items.find(x=>x.lab);if(l&&!g.lab){g.lab=l.lab;const r=findByLabel(l.lab.r,l.lab.n,g.day);g.rec=r?r.id:'new:ROE'}});
+ const claimed=new Set(groups.filter(g=>g.lab&&g.rec).map(g=>g.rec));groups.forEach(g=>{if(!g.lab&&claimed.has(g.rec))g.rec=''});
  BULK={items,groups};bulkDraw();
 }
 function recLabel(r){return `${t.T[r.type]||r.type} ${r.nums?'№ '+r.nums:''} ${rKey(r)?'R'+rKey(r):''} ${r.address||''}`.replace(/\s+/g,' ').trim()}
@@ -593,16 +599,17 @@ function bulkDraw(){
 }
 async function bulkGo(){
  const B=bx();if(!BULK)return;const todo=BULK.groups.filter(g=>g.rec);const total=todo.reduce((s,g)=>s+g.items.length,0);
- const go=$('#bulkGo');if(go)go.disabled=true;let n=0,ok=0;const touched=new Set();
+ const go=$('#bulkGo');if(go)go.disabled=true;let n=0,ok=0;const touched=new Set();const usedIn=new Set();
  for(const g of todo){let r0=recs.find(r=>r.id===g.rec);
   if(!r0&&String(g.rec).startsWith('new:')){const ty=g.rec.slice(4);const L0=ty==='ROE'&&g.lab;r0={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:ty,date:g.day||today(),city:LS('city')||'',place:'',nums:L0?g.lab.n:'',r:L0?String(+g.lab.r):'',q:L0?'1':'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:B.fromPh,address:'',who:LS('who')||'',lat:'',lng:'',photos:[],created:Date.now()}}
   if(!r0)continue;const r=JSON.parse(JSON.stringify(r0));r.photos=r.photos||[];
   const have=new Set(r.photos.map(p=>p.src).filter(Boolean));const slots=SLOTS[r.type]||[];const fresh=g.items.filter(x=>!have.has(x.src));
   const bySlot=fresh.length===slots.length&&!r.photos.length;
   for(const [k,x] of fresh.entries()){toast(B.up(++n,total));
-   try{const a=await assets.upload(await shrink(x.f));r.photos.push({slot:bySlot?slots[k]:'extra',id:a.id,url:a.url,lat:x.lat||'',lng:x.lng||'',ts:x.ts||Date.now(),src:x.src});ok++}catch(e){toast(t.uplErr)}}
+   try{const a=x.p?{id:x.p.id,url:x.p.url}:await assets.upload(await shrink(x.f));r.photos.push({slot:bySlot?slots[k]:'extra',id:a.id,url:a.url,lat:x.lat||'',lng:x.lng||'',ts:x.ts||Date.now(),src:x.src});ok++;if(x.p)usedIn.add(x.p.id)}catch(e){toast(t.uplErr)}}
   if(!r.lat&&g.c){r.lat=+g.c.lat.toFixed(6);r.lng=+g.c.lng.toFixed(6)}
   r.updated=Date.now();const {id,...body}=r;await db.collection('jobs').doc(id).set(body);touched.add(id)}
+ if(usedIn.size&&inbox){const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;cur.photos=(cur.photos||[]).filter(p=>!usedIn.has(p.id));cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);camBadge()}
  toast(B.done(ok,touched.size));BULK=null;closeSheet();render();
 }
 document.addEventListener('change',e=>{const el=e.target;
@@ -613,11 +620,11 @@ document.addEventListener('change',e=>{const el=e.target;
 async function bulkOcr(){
  if(!BULK||BULK.ocrBusy)return;const gs=BULK.groups;let i=0;
  try{for(const g of gs){BULK.ocrBusy=ox().run(++i,gs.length);bulkDraw();if(g.lab)continue;
-   for(const x of g.items.slice(0,6)){const lab=await readSticker(x.f).catch(()=>null);if(lab){g.lab=lab;break}}
+   for(const x of g.items.slice(0,6)){if(!x.f)continue;const lab=await readSticker(x.f).catch(()=>null);if(lab){g.lab=lab;break}}
    if(g.lab){const r=findByLabel(g.lab.r,g.lab.n,g.day);if(r&&(!g.rec||String(g.rec).startsWith('new:')||!numsHas((recs.find(z=>z.id===g.rec)||{}).nums,g.lab.n)))g.rec=r.id;else if(!r&&!g.rec)g.rec='new:ROE'}}}
  finally{const claimed=new Set(gs.filter(g=>g.lab&&g.rec).map(g=>g.rec));gs.forEach(g=>{if(!g.lab&&claimed.has(g.rec))g.rec=''});BULK.ocrBusy='';const y=sheet.scrollTop;bulkDraw();sheet.scrollTop=y}
 }
-document.addEventListener('click',e=>{if(e.target.closest('#bulkOcr'))bulkOcr()});
+document.addEventListener('click',e=>{if(e.target.closest('#bulkOcr'))bulkOcr();if(e.target.closest('#bulkInbox')){const items=((inbox&&inbox.photos)||[]).map(p=>({p,ts:p.ts,lat:p.lat?+p.lat:undefined,lng:p.lng?+p.lng:undefined,src:'inbox:'+p.id,th:p.url,lab:p.lab||null}));bulkGroup(items)}});
 document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulkGo,[data-bsplit]');if(!el)return;
  if(el.dataset.bsplit&&BULK){const [gi,xi]=el.dataset.bsplit.split(':').map(Number);const g=BULK.groups[gi];const rest=g.items.splice(xi);const ng={items:rest,day:g.day,nodate:g.nodate,rec:''};
   for(const h of [g,ng]){const n=h.items.filter(x=>x.lat);h.c=n.length?{lat:n.reduce((s,x)=>s+x.lat,0)/n.length,lng:n.reduce((s,x)=>s+x.lng,0)/n.length}:null}
@@ -761,7 +768,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v15 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v16 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -982,22 +989,28 @@ function findByLabel(r,n,day){
  const c=recs.filter(x=>x.type==='ROE'&&rKey(x)===String(+r)&&numsHas(x.nums,n));
  return c.find(x=>x.date===day)||c.sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||null;
 }
-/* быстрая съёмка с верхней панели: наклейка/GPS → нужная запись (или новая) → фото в неё */
-async function quickShot(inp){
- const file=inp.files&&inp.files[0];inp.value='';if(!file)return;
- toast(ox().load);
- const [lab,here]=await Promise.all([readSticker(file).catch(()=>null),locate().catch(()=>null)]);
- let rec=lab?findByLabel(lab.r,lab.n,today()):null;
- if(!rec&&here){let bd=40;const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
-  for(const r of recs){if(!r.lat||(r.date||'')<lim||r.type==='OTHER')continue;const d=distM({lat:here.latitude,lng:here.longitude},{lat:+r.lat,lng:+r.lng})-(r.date===today()?15:0);if(d<bd){bd=d;rec=r}}}
- form(rec?rec.id:undefined);
- if(!rec&&lab){F.type='ROE';F.r=String(+lab.r);F.nums=lab.n;F.q='1';drawForm(false)}
- const slots=SLOTS[F.type]||[];const used=new Set((F.photos||[]).map(p=>p.slot));
- const slot=lab&&!used.has('out')&&slots.includes('out')?'out':(slots.find(s=>!used.has(s))||'extra');
- toast(rec?t.x.qTo(recLabel(rec)):t.x.qNew);
- await addPhotos({files:[file],dataset:{slot},cam:true,noOcr:true});
+/* камера на нижней панели: только снимаем (плашка, GPS, наклейка как подсказка), разбор потом в «Разобрать фото» */
+let inbox=null;const inboxId=()=>'inbox-'+String((window.SBX&&SBX.status().email)||'local').replace(/[^a-z0-9]/gi,'_');
+let camQ=Promise.resolve(),camBusy=0;
+function camBadge(){const el=$('#camN');if(!el)return;const n=((inbox&&inbox.photos)||[]).length+camBusy;el.hidden=!n;el.textContent=n}
+async function camShot(file){
+ camBusy++;camBadge();
+ try{const buf=await file.arrayBuffer();let gps=exifGPS(buf);
+  if(!gps){try{const h=await locate();gps={lat:+h.latitude.toFixed(6),lng:+h.longitude.toFixed(6)}}catch(e){}}
+  const lab=await Promise.race([readSticker(file).catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),25000))]);
+  const addr=gps&&navigator.onLine?await revGeo(gps.lat,gps.lng):'';const ts=Date.now();
+  const f0={r:lab?String(+lab.r):'',type:lab?'ROE':'OTHER',nums:lab?lab.n:'',address:''};
+  let blob=await shrink(file,stampLines(f0,'',gps,addr,ts));blob=await withExif(blob,{lat:gps?gps.lat:'',lng:gps?gps.lng:'',dt:exifDT(ts),desc:'Giunti'+(lab?` R${+lab.r} ROE ${lab.n}`:'')});
+  if(LS('galAuto')!=='0'&&!isIOS)toGallery(blob,phName(f0,{slot:'extra',ts}));
+  const a=await assets.upload(blob);
+  const cur=JSON.parse(JSON.stringify(inbox||{photos:[]}));delete cur.id;cur.type='INBOX';cur.photos=cur.photos||[];
+  cur.photos.push({id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts,addr,lab:lab||null,slot:'extra'});cur.updated=Date.now();
+  inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);
+  toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''));
+ }catch(e){console.warn('cam',e);toast(t.uplErr)}finally{camBusy--;camBadge()}
 }
-document.addEventListener('change',e=>{if(e.target.id==='qcamIn')quickShot(e.target)});
+document.addEventListener('change',e=>{if(e.target.id!=='camIn')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(!assets||!db){toast(t.noAssets);return}camQ=camQ.then(()=>camShot(f))});
 async function addPhotos(input){
  const files=[...input.files];const slot=input.dataset.slot;const cam=input.cam!==undefined?input.cam:input.hasAttribute('capture');if(!files.length)return;
  if(!assets){toast(t.noAssets);return}
@@ -1070,6 +1083,6 @@ applyUI();route();
  db=d;assets=a;downloads=dl;
  if(!db){useLocal();return}
  const timer=setTimeout(()=>{if(!ready){ready=true;route();toast(t.notLoaded)}},10000);
- db.collection('jobs').onSnapshot(s=>{const all=s.docs.map(x=>({id:x.id,...x.data()}));cabDocs={};all.filter(x=>x.type==='CABDOCS').forEach(x=>cabDocs[x.r]=x);gCfg=all.find(x=>x.id==='cfg-drive')||null;recs=all.filter(x=>x.type!=='CABDOCS'&&x.type!=='CONFIG');if(gOk())setTimeout(gSync,3000);if(!s.metadata.fromCache)clearTimeout(timer);ready=true;if(sheet.hidden)render()},err=>{clearTimeout(timer);if(!recs.length)useLocal();else toast(t.lost)});
+ db.collection('jobs').onSnapshot(s=>{const all=s.docs.map(x=>({id:x.id,...x.data()}));cabDocs={};all.filter(x=>x.type==='CABDOCS').forEach(x=>cabDocs[x.r]=x);gCfg=all.find(x=>x.id==='cfg-drive')||null;inbox=all.find(x=>x.id===inboxId())||null;camBadge();recs=all.filter(x=>x.type!=='CABDOCS'&&x.type!=='CONFIG'&&x.type!=='INBOX');if(gOk())setTimeout(gSync,3000);if(!s.metadata.fromCache)clearTimeout(timer);ready=true;if(sheet.hidden)render()},err=>{clearTimeout(timer);if(!recs.length)useLocal();else toast(t.lost)});
 })();
 }

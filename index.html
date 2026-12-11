@@ -41,6 +41,7 @@ button{cursor:pointer}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;gap:2px}
 .tabs a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
 .tabs svg{width:22px;height:22px}
+.tabs .cam{display:flex;align-items:center;justify-content:center;cursor:pointer}.tabs .cam b{position:relative;width:68px;height:68px;margin-top:-26px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.3);border:4px solid var(--bg)}.tabs .cam b:active{transform:scale(.94)}.tabs .cam i{position:absolute;top:-4px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--redo);color:#fff;font:700 12px/22px system-ui;font-style:normal}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .search{flex:1 1 220px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 select,.in{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
@@ -132,12 +133,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><h1 id="ttl">Журнал</h1><select id="ui" aria-label="Язык / Lingua / Language" style="min-height:44px"><option value="ru">RU</option><option value="it">IT</option><option value="en">EN</option></select><label class="btn" id="qcam" style="display:flex;align-items:center;cursor:pointer"><span id="qcamT">📷</span><input type="file" accept="image/*" capture="environment" id="qcamIn" hidden></label><button class="btn pri" id="add">+</button></header>
+<header class="top"><h1 id="ttl">Журнал</h1><select id="ui" aria-label="Язык / Lingua / Language" style="min-height:44px"><option value="ru">RU</option><option value="it">IT</option><option value="en">EN</option></select><a class="btn" id="exp" href="#report" style="display:flex;align-items:center;text-decoration:none"></a><button class="btn pri" id="add">+</button></header>
 <main class="wrap" id="view"><p class="empty">…</p></main>
 <nav class="tabs">
  <a href="#list" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span></span></a>
  <a href="#tree" data-v="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5"/><rect x="3" y="16" width="6" height="5"/><rect x="15" y="16" width="6" height="5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span></span></a>
- <a href="#report" data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a>
+ <label class="cam" title="Фото"><b>📷<i id="camN" hidden></i></b><input type="file" accept="image/*" capture="environment" id="camIn" hidden></label>
  <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></a>
  <a href="#set" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span></span></a>
 </nav>
@@ -147,8 +148,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <script src="config.js"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/leaflet.js"></script>
-<script src="backend.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="backend.js?v=16"></script>
+<script src="app.js?v=16"></script>
 <script>
 if('serviceWorker' in navigator){
  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
