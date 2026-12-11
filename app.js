@@ -86,21 +86,21 @@ const X={
 ru:{tab:'Ещё',ttl:'Настройки',gpsBtn:'📍 Мои координаты',gpsWait:'Ищу GPS…',gpsErr:'GPS недоступен: разрешите доступ к геолокации',gpsOk:a=>`Координаты записаны (точность ±${a} м)`,
  offQ:n=>`Нет связи. Записей ждут отправки: ${n}. Отправятся сами, когда появится интернет.`,pendQ:n=>`Отправляю на сервер: ${n}…`,notMem:'Ваш адрес не в списке участников: база не открывается. Проверьте таблицу members в Supabase.',
  acc:'Аккаунт',who2:'Вы вошли как',sync:'Синхронизировать сейчас',synced:'Синхронизировано',pend:'Ждут отправки',online:'Связь',yes2:'есть',no2:'нет',logout:'Выйти',askOut:'Выйти из аккаунта? Неотправленные записи останутся на этом телефоне.',
- imp:'Перенести старый журнал (187 записей) и схемы R12, R28',galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
+ imp:'Перенести старый журнал (187 записей) и схемы R12, R28',cityAll:'Все города',cityNone:'Город не указан',cabN:n=>`шкафов: ${n}`,galAutoL:'Снимки камеры приложения сразу сохранять в галерею (на iPhone — кнопкой ⬇ на фото)',galIos:'Нажмите ⬇ на фото, чтобы сохранить его в Фото',galSave:'Сохранить в галерею',impNew:n=>`Добавить новые записи из журнала (${n})`,impDone:n=>`Перенесено записей: ${n}`,impNone:'Старый журнал уже в базе',impErr:'Не удалось загрузить файл импорта',
  bak:'Резервная копия',bakJ:'⬇ Вся база (JSON)',bakX:'⬇ Вся база (Excel)',bakNote:'Файл со всеми записями. Сохраните его в Google Диск или отправьте себе на почту.',
  inst:'Установить на телефон',instNote:'iPhone: в Safari нажмите «Поделиться» → «На экран Домой». Android: в Chrome меню ⋮ → «Установить приложение».',
  mapMe:'Где я',mapNone2:'Нет точек с координатами для этого шкафа',mapOpen:'Открыть запись',mapNote2:'Цвет точки: синий ROE, оранжевый муфта, зелёный шкаф.',docs:'Документы шкафа',sin:'Синоттико (схема разварки)',plan:'Планиметрия (план на карте)',addDoc:'+ Добавить файл',noDoc:'нет файла',docUp:'Загружаю документ…',docOk:'Документ сохранён',askRmDoc:'Убрать этот документ?'},
 it:{tab:'Altro',ttl:'Impostazioni',gpsBtn:'📍 La mia posizione',gpsWait:'Cerco GPS…',gpsErr:'GPS non disponibile: consenti la posizione',gpsOk:a=>`Coordinate salvate (precisione ±${a} m)`,
  offQ:n=>`Senza rete. Lavori in attesa di invio: ${n}. Partiranno da soli appena c'è internet.`,pendQ:n=>`Invio al server: ${n}…`,notMem:'Il tuo indirizzo non è tra i membri: il database non si apre. Controlla la tabella members in Supabase.',
  acc:'Account',who2:'Accesso come',sync:'Sincronizza ora',synced:'Sincronizzato',pend:'In attesa di invio',online:'Rete',yes2:'sì',no2:'no',logout:'Esci',askOut:'Uscire dall\'account? I lavori non inviati restano su questo telefono.',
- imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
+ imp:'Importa il vecchio registro (187 lavori) e schemi R12, R28',cityAll:'Tutte le città',cityNone:'Città non indicata',cabN:n=>`armadi: ${n}`,galAutoL:'Salva subito in galleria le foto della fotocamera dell\'app (su iPhone col tasto ⬇)',galIos:'Premi ⬇ sulla foto per salvarla in Foto',galSave:'Salva in galleria',impNew:n=>`Aggiungi nuovi lavori dal registro (${n})`,impDone:n=>`Lavori importati: ${n}`,impNone:'Il vecchio registro è già nel database',impErr:'File di import non caricato',
  bak:'Copia di sicurezza',bakJ:'⬇ Tutto il database (JSON)',bakX:'⬇ Tutto il database (Excel)',bakNote:'File con tutti i lavori. Salvalo su Google Drive o mandalo per email.',
  inst:'Installa sul telefono',instNote:'iPhone: in Safari tocca «Condividi» → «Aggiungi alla schermata Home». Android: in Chrome menu ⋮ → «Installa app».',
  mapMe:'Dove sono',mapNone2:'Nessun punto con coordinate per questo armadio',mapOpen:'Apri lavoro',mapNote2:'Colore: blu ROE, arancione muffola, verde armadio.',docs:'Documenti armadio',sin:'Sinottico',plan:'Planimetria',addDoc:'+ Aggiungi file',noDoc:'nessun file',docUp:'Carico documento…',docOk:'Documento salvato',askRmDoc:'Rimuovere questo documento?'},
 en:{tab:'More',ttl:'Settings',gpsBtn:'📍 My location',gpsWait:'Finding GPS…',gpsErr:'GPS unavailable: allow location access',gpsOk:a=>`Coordinates saved (±${a} m)`,
  offQ:n=>`Offline. Jobs waiting to upload: ${n}. They will go out when internet is back.`,pendQ:n=>`Uploading: ${n}…`,notMem:'Your address is not on the members list, so the database will not open. Check the members table in Supabase.',
  acc:'Account',who2:'Signed in as',sync:'Sync now',synced:'Synced',pend:'Waiting to upload',online:'Network',yes2:'yes',no2:'no',logout:'Sign out',askOut:'Sign out? Jobs not yet uploaded stay on this phone.',
- imp:'Import the old journal (187 jobs) and diagrams R12, R28',galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
+ imp:'Import the old journal (187 jobs) and diagrams R12, R28',cityAll:'All cities',cityNone:'No city',cabN:n=>`cabinets: ${n}`,galAutoL:'Save app camera shots to the gallery right away (on iPhone with the ⬇ button)',galIos:'Tap ⬇ on the photo to save it to Photos',galSave:'Save to gallery',impNew:n=>`Add new jobs from the journal (${n})`,impDone:n=>`Jobs imported: ${n}`,impNone:'The old journal is already in the database',impErr:'Could not load the import file',
  bak:'Backup',bakJ:'⬇ Whole database (JSON)',bakX:'⬇ Whole database (Excel)',bakNote:'A file with every job. Save it to Google Drive or email it to yourself.',
  inst:'Install on the phone',instNote:'iPhone: in Safari tap Share → Add to Home Screen. Android: in Chrome menu ⋮ → Install app.',
  mapMe:'Where am I',mapNone2:'No points with coordinates for this cabinet',mapOpen:'Open job',mapNote2:'Colour: blue ROE, orange closure, green cabinet.',docs:'Cabinet documents',sin:'Sinottico (splice diagram)',plan:'Planimetria (site plan)',addDoc:'+ Add file',noDoc:'no file',docUp:'Uploading document…',docOk:'Document saved',askRmDoc:'Remove this document?'}};
@@ -185,8 +185,13 @@ function list(){
  ${rs.length?rs.map(entry).join(''):`<div class="empty">${esc(recs.length?t.noFound:t.emptyJ)}</div>`}`;
 }
 function tree(){
- const keys=allR();const none=recs.filter(r=>!rKey(r)&&r.type!=='OTHER');
  if(!recs.length)return `<div class="empty">${esc(t.noRec)}</div>`;
+ // город шкафа = самый частый город в его записях (у многих старых записей город пустой)
+ const cc={};for(const r of recs){const k=rKey(r),c=String(r.city||'').trim();if(!k||!c)continue;const n=c[0].toUpperCase()+c.slice(1).toLowerCase();(cc[k]=cc[k]||{})[n]=(cc[k][n]||0)+1}
+ const cityOf=k=>{const m=cc[k];return m?Object.keys(m).sort((x,y)=>m[y]-m[x])[0]:''};
+ const cities=[...new Set(allR().map(cityOf).filter(Boolean))].sort();const fc=LS('treeCity')||'';
+ const keys=allR().filter(k=>!fc||(fc==='-'?!cityOf(k):cityOf(k)===fc));const none=fc?[]:recs.filter(r=>!rKey(r)&&r.type!=='OTHER');
+ const csel=`<div class="row" style="margin-bottom:10px"><select id="treeCity" aria-label="${esc(t.x.cityAll)}"><option value="">${esc(t.x.cityAll)}</option>${cities.map(c=>`<option${fc===c?' selected':''}>${esc(c)}</option>`).join('')}<option value="-"${fc==='-'?' selected':''}>${esc(t.x.cityNone)}</option></select><span class="note">${esc(t.x.cabN(keys.length))}</span></div>`;
  const node=(r,lv)=>`<div class="node t-${esc(r.type)}" style="--lv:${lv}" data-open="${esc(r.id)}" role="button" tabindex="0"><span class="tag">${esc(t.T[r.type])}</span><span>${r.nums?'№ '+esc(r.nums):''} ${esc(r.address||'')}</span><span class="x">${r.q?esc(r.q)+' Q · ':''}${esc(fmtD(r.date))}${r.status==='redo'?' · <b style="color:var(--redo)">'+esc(t.redoW)+'</b>':''}</span></div>`;
  const block=(k,rs)=>{
   const arm=rs.filter(r=>r.type==='ARMADIO'),muf=rs.filter(r=>r.type==='MUFOLA'),roe=rs.filter(r=>r.type==='ROE');
@@ -197,7 +202,7 @@ function tree(){
   return `<details class="cab"${keys.length<4?' open':''}><summary><span class="rn">${k?'R'+esc(k):esc(t.noR)}</span><span class="sum">${esc(t.treeSum(roe.length,q,a,muf.length,arm.length))}</span></summary>
    ${k?docsBlock(k):''}${arm.map(x=>node(x,0)).join('')}${mufHtml}${rest.length?`<div class="node" style="--lv:1;cursor:default"><span class="note">${esc(t.orphan)}</span></div>`+rest.map(c=>node(c,2)).join(''):''}</details>`;
  };
- return `<p class="note">${esc(t.treeNote)}</p>`+keys.map(k=>block(k,recs.filter(r=>rKey(r)===k&&r.type!=='OTHER'))).join('')+(none.length?block('',none):'');
+ return csel+`<p class="note">${esc(t.treeNote)}</p>`+keys.map(k=>block(k,recs.filter(r=>rKey(r)===k&&r.type!=='OTHER'))).join('')+(none.length?block('',none):'');
 }
 /* ---------- report ---------- */
 function monthData(m){
@@ -743,7 +748,7 @@ document.addEventListener('click',async e=>{
  if(!gDests().some(d=>gLinked().includes(d.id)))return;
  if(gOk())setTimeout(gSync,4000);else gToken('').then(()=>setTimeout(gSync,4000)).catch(()=>{});
 });
-document.addEventListener('change',e=>{if(e.target.id==='galAuto')LS('galAuto',e.target.checked?'1':'0')});
+document.addEventListener('change',e=>{if(e.target.id==='treeCity'){LS('treeCity',e.target.value);render();return}if(e.target.id==='galAuto')LS('galAuto',e.target.checked?'1':'0')});
 document.addEventListener('change',async e=>{const f=e.target.dataset&&e.target.dataset.gf;if(!f)return;const id=e.target.closest('[data-gd]').dataset.gd;const d=gDests().find(x=>x.id===id);if(!d)return;d[f]=e.target.value.trim();await gSaveCfg();render()});
 setInterval(()=>{if(gOk())gSync()},120000);
 function settingsView(){
@@ -756,7 +761,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v12 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v13 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}

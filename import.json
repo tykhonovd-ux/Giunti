@@ -4262,7 +4262,7 @@
 "ag": "44",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [
 "refare cavo"
@@ -4281,14 +4281,17 @@
 "type": "ARMADIO",
 "id": "demo03",
 "created": 3,
-"updated": 3
+"updated": 3,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "40",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4305,14 +4308,17 @@
 "type": "ARMADIO",
 "id": "demo04",
 "created": 4,
-"updated": 4
+"updated": 4,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "48",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4329,14 +4335,17 @@
 "nums": "",
 "id": "demo05",
 "created": 5,
-"updated": 5
+"updated": 5,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4353,14 +4362,17 @@
 "type": "ROE",
 "id": "demo06",
 "created": 6,
-"updated": 6
+"updated": 6,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4377,14 +4389,17 @@
 "type": "ROE",
 "id": "demo07",
 "created": 7,
-"updated": 7
+"updated": 7,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "20",
 "cables": "3",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4401,14 +4416,17 @@
 "type": "MUFOLA",
 "id": "demo08",
 "created": 8,
-"updated": 8
+"updated": 8,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4425,14 +4443,17 @@
 "type": "ROE",
 "id": "demo09",
 "created": 9,
-"updated": 9
+"updated": 9,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4449,14 +4470,17 @@
 "type": "ROE",
 "id": "demo10",
 "created": 10,
-"updated": 10
+"updated": 10,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "",
 "ag": "",
 "cables": "",
 "cassettes": "",
-"city": "",
+"city": "Valdagno",
 "conn": "",
 "flags": [],
 "lat": "",
@@ -4473,7 +4497,10 @@
 "type": "ROE",
 "id": "demo11",
 "created": 11,
-"updated": 11
+"updated": 11,
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "address": "Via Aldo Moro, Belfiore",
@@ -4788,7 +4815,7 @@
 "spilata"
 ],
 "notes": "Из журнала. 2 cav, 6 Q = 24 ag",
-"city": "",
+"city": "Valdagno",
 "q": "6",
 "address": "",
 "who": "Дмитрий",
@@ -4799,7 +4826,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n01"
+"id": "j2-n01",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-09",
@@ -4814,7 +4844,7 @@
 "spilata"
 ],
 "notes": "Из журнала. 2 cav, 7 Q = 28 ag",
-"city": "",
+"city": "Valdagno",
 "q": "7",
 "address": "",
 "who": "Дмитрий",
@@ -4825,7 +4855,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n02"
+"id": "j2-n02",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-10",
@@ -4838,7 +4871,7 @@
 "cables": "3",
 "flags": [],
 "notes": "Из журнала. sistemato, 3 cavi, 69 Q",
-"city": "",
+"city": "Valdagno",
 "q": "",
 "address": "",
 "who": "Дмитрий",
@@ -4849,7 +4882,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n03"
+"id": "j2-n03",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-11",
@@ -4862,7 +4898,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. aggiuntare 22 Q, ag = 88",
-"city": "",
+"city": "Valdagno",
 "q": "22",
 "address": "",
 "who": "Дмитрий",
@@ -4873,7 +4909,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n04"
+"id": "j2-n04",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-12",
@@ -4886,7 +4925,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -4897,7 +4936,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n05"
+"id": "j2-n05",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-12",
@@ -4910,7 +4952,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -4921,7 +4963,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n06"
+"id": "j2-n06",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-12",
@@ -4934,7 +4979,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -4945,7 +4990,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n07"
+"id": "j2-n07",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-13",
@@ -4958,7 +5006,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -4969,7 +5017,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n08"
+"id": "j2-n08",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-13",
@@ -4982,7 +5033,7 @@
 "cables": "2",
 "flags": [],
 "notes": "Из журнала. 2 cavi, ag = 24",
-"city": "",
+"city": "Valdagno",
 "q": "",
 "address": "",
 "who": "Дмитрий",
@@ -4993,7 +5044,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n09"
+"id": "j2-n09",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-13",
@@ -5006,7 +5060,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5017,7 +5071,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n10"
+"id": "j2-n10",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-14",
@@ -5030,7 +5087,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала. PTE",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5041,7 +5098,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n11"
+"id": "j2-n11",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-16",
@@ -5056,7 +5116,7 @@
 "spilata"
 ],
 "notes": "Из журнала. 2 cavi, 5 quartine, ag = 20",
-"city": "",
+"city": "Valdagno",
 "q": "5",
 "address": "",
 "who": "Дмитрий",
@@ -5067,7 +5127,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n12"
+"id": "j2-n12",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-16",
@@ -5080,7 +5143,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -5091,7 +5154,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n13"
+"id": "j2-n13",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-16",
@@ -5104,7 +5170,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5115,7 +5181,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n14"
+"id": "j2-n14",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-17",
@@ -5128,7 +5197,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5139,7 +5208,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n15"
+"id": "j2-n15",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-17",
@@ -5154,7 +5226,7 @@
 "spilata"
 ],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -5165,7 +5237,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n16"
+"id": "j2-n16",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-17",
@@ -5180,7 +5255,7 @@
 "spilata"
 ],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5191,7 +5266,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n17"
+"id": "j2-n17",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-18",
@@ -5206,7 +5284,7 @@
 "spilata"
 ],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5217,7 +5295,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n18"
+"id": "j2-n18",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-18",
@@ -5230,7 +5311,7 @@
 "cables": "2",
 "flags": [],
 "notes": "Из журнала. 2 cavi, terminale, 4 quartine, ag = 16",
-"city": "",
+"city": "Valdagno",
 "q": "4",
 "address": "",
 "who": "Дмитрий",
@@ -5241,7 +5322,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n19"
+"id": "j2-n19",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-18",
@@ -5254,7 +5338,7 @@
 "cables": "1",
 "flags": [],
 "notes": "Из журнала. 1 cavo; 2 quartine; 2 cavi non girati",
-"city": "",
+"city": "Valdagno",
 "q": "2",
 "address": "",
 "who": "Дмитрий",
@@ -5265,7 +5349,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n20"
+"id": "j2-n20",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-20",
@@ -5278,7 +5365,7 @@
 "cables": "1",
 "flags": [],
 "notes": "Из журнала. sistemato, 1 cavo 192, 12 Q, ag = 48",
-"city": "",
+"city": "Valdagno",
 "q": "12",
 "address": "",
 "who": "Дмитрий",
@@ -5289,7 +5376,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n21"
+"id": "j2-n21",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-21",
@@ -5304,7 +5394,7 @@
 "spilata"
 ],
 "notes": "Из журнала. 2 cavi: 44 и 45:47; ag = 32",
-"city": "",
+"city": "Valdagno",
 "q": "8",
 "address": "",
 "who": "Дмитрий",
@@ -5315,7 +5405,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n22"
+"id": "j2-n22",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-30",
@@ -5328,7 +5421,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5339,7 +5432,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n23"
+"id": "j2-n23",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-30",
@@ -5352,7 +5448,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "3",
 "address": "",
 "who": "Дмитрий",
@@ -5363,7 +5459,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n24"
+"id": "j2-n24",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-11-30",
@@ -5376,7 +5475,7 @@
 "cables": "1",
 "flags": [],
 "notes": "Из журнала. 1 cavo",
-"city": "",
+"city": "Valdagno",
 "q": "",
 "address": "",
 "who": "Дмитрий",
@@ -5387,7 +5486,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n25"
+"id": "j2-n25",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-01",
@@ -5400,7 +5502,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5411,7 +5513,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n26"
+"id": "j2-n26",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-01",
@@ -5424,7 +5529,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5435,7 +5540,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n27"
+"id": "j2-n27",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-01",
@@ -5448,7 +5556,7 @@
 "cables": "",
 "flags": [],
 "notes": "Из журнала.",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "",
 "who": "Дмитрий",
@@ -5459,7 +5567,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-n28"
+"id": "j2-n28",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-10",
@@ -5472,7 +5583,7 @@
 "cables": "",
 "flags": [],
 "notes": "По фото 10.12; 02.12 собрано, не сварено (NON AG); 10.12 сварено",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "Via Aldo Moro, Belfiore",
 "who": "Дмитрий",
@@ -5524,7 +5635,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-t01"
+"id": "j2-t01",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-10",
@@ -5537,7 +5651,7 @@
 "cables": "",
 "flags": [],
 "notes": "По фото 10.12",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "Via Amedeo Avogadro, Belfiore",
 "who": "Дмитрий",
@@ -5581,7 +5695,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-t02"
+"id": "j2-t02",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-10",
@@ -5594,7 +5711,7 @@
 "cables": "",
 "flags": [],
 "notes": "По фото 10.12",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "Via Niccolò Copernico, Belfiore",
 "who": "Дмитрий",
@@ -5638,7 +5755,10 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-t03"
+"id": "j2-t03",
+"fix": {
+"city": "Valdagno"
+}
 },
 {
 "date": "2026-12-10",
@@ -5651,7 +5771,7 @@
 "cables": "",
 "flags": [],
 "notes": "По фото 10.12",
-"city": "",
+"city": "Valdagno",
 "q": "1",
 "address": "Via San Lorenzo / Viale Trento, Belfiore",
 "who": "Дмитрий",
@@ -5687,6 +5807,9 @@
 "conn": "",
 "created": 200,
 "updated": 200,
-"id": "j2-t04"
+"id": "j2-t04",
+"fix": {
+"city": "Valdagno"
+}
 }
 ]
