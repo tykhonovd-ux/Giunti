@@ -350,17 +350,18 @@ function docsBlock(k){
  const D=dx();const d=cabDocs[k]||{};
  const row=kind=>{const fs=docFiles(k,kind);if(kind==='other'&&!fs.length)return '';
   return `<div class="cabdoc"><b>${esc(D[kind])}</b>${fs.length?docLine(k,fs[0],true):`<span class="note">${esc(D.none)}</span>`}
-   ${fs.length>1?`<details><summary class="note">${esc(D.hist)} (${fs.length-1})</summary>${fs.slice(1).map(f=>docLine(k,f,false)).join('')}</details>`:''}</div>`};
+   ${fs.length>1?`<details><summary class="note">${esc(D.hist)} (${fs.length-1})</summary>${fs.slice(1).map(f=>docLine(k,f,false)).join('')}</details>`:''}
+   ${kind!=='other'?`<label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" accept=".pdf,application/pdf" multiple data-cabdoc="1" data-kind="${kind}" data-r="${esc(k)}" hidden></label>`:''}</div>`};
  const pc=d.plan?planCheck(k):null;
  return `<div class="cabdocs"><div class="note" style="font-weight:600">${esc(D.docs)}</div>${row('sin')}${row('plan')}${row('other')}
   ${pc?`<button class="btn" data-chk="${esc(k)}">${esc(D.chkBtn(pc.cnt.done,pc.cnt.roe))}</button>`:''}
-  <label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" accept=".pdf,application/pdf" multiple data-cabdoc="1" data-r="${esc(k)}" hidden></label></div>`;
+</div>`;
 }
 async function saveCab(k,d){d.type='CABDOCS';d.r=k;d.updated=Date.now();cabDocs[k]=d;await db.collection('jobs').doc('cab-'+k).set(d)}
 async function addCabDocs(input){
  const files=[...input.files];if(!files.length)return;const k=input.dataset.r;const D=dx();
  const d=JSON.parse(JSON.stringify(cabDocs[k]||{files:[]}));d.files=d.files||[];
- for(const f of files){toast(D.up);try{const m=parseDocName(f.name);const a=await assets.upload(f,{bucket:'docs'});
+ for(const f of files){toast(D.up);try{const m=parseDocName(f.name);if(input.dataset.kind)m.kind=input.dataset.kind;const a=await assets.upload(f,{bucket:'docs'});
   const nf={id:a.id,kind:m.kind,ver:m.ver,name:f.name,url:a.url,type:f.type||'application/pdf',size:f.size,ts:Date.now()};if(m.kind==='plan'&&d.geoPreset&&!docFiles(k,'plan').some(x=>x.geo))nf.geo=JSON.parse(JSON.stringify(d.geoPreset));d.files.push(nf);if(String(a.url).startsWith('pending:'))toast(D.up+' (офлайн, отправлю позже)')}catch(e){console.warn('doc',e);toast(t.uplErr+': '+(e&&e.message||e))}}
  await saveCab(k,d);toast(D.ok);render();
 }
@@ -794,7 +795,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v25 (12.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v26 (12.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
