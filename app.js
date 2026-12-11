@@ -764,11 +764,11 @@ function settingsView(){
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
  ${!hasOld?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`:impNew?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.impNew(impNew))}</button></div>`:''}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
- <div class="exp"><label>${esc(t.x.compL)}<input class="in" id="company" value="${esc(LS('company')||'')}" placeholder="Sirti"></label><p class="note">${esc(t.x.compN)}</p><label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="galAuto"${LS('galAuto')!=='0'?' checked':''}> ${esc(t.x.galAutoL)}</label></div>
+ <div class="exp"><label>${esc(t.x.compL)}<input class="in" id="company" list="compList" value="${esc(LS('company')||'')}" placeholder="Sirti / Sartori"><datalist id="compList"><option value="Sirti"><option value="Sartori"></datalist></label><p class="note">${esc(t.x.compN)}</p><label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="galAuto"${LS('galAuto')!=='0'?' checked':''}> ${esc(t.x.galAutoL)}</label></div>
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v19 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v20 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
