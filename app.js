@@ -610,15 +610,142 @@ document.addEventListener('click',e=>{const el=e.target.closest('#bulkOpen,#bulk
   BULK.groups.splice(gi+1,0,ng);const y=sheet.scrollTop;bulkDraw();sheet.scrollTop=y;return}if(el.id==='bulkOpen')return openBulk();if(el.id==='bulkGo')return bulkGo()});
 
 /* ---------- settings ---------- */
+/* ---------- Google Drive: копии фото в несколько папок ---------- */
+const GX={
+ ru:{h:'Копии фото на Google Диск',off:'Вход через Google ещё не настроен в приложении (нужен Client ID в config.js).',add:'+ Добавить папку',none:'Папок пока нет',all:'вся работа',city:'Город',rs:'Шкафы R',rsPh:'например 12, 28',since:'С даты',link:'Подключить на этом телефоне',linked:'Подключено здесь',del:'Убрать',wait:n=>`ждут: ${n}`,done:n=>`скопировано: ${n}`,note:'Каждая папка получает копии фото по своему правилу: пустые поля = вся работа. Свою папку добавьте и подключите сами. Папку инженера добавляет один человек, остальные нажимают «Подключить на этом телефоне». Приложение видит только выбранные папки, а не весь Диск.',confirm:'Подтвердите эту папку',other:'Выбрана другая папка',err:'Google Диск: ошибка',by:'добавил',askDel:'Убрать эту папку из списка? Уже скопированные фото останутся на Диске.'},
+ it:{h:'Copie foto su Google Drive',off:'Accesso Google non ancora configurato (serve Client ID in config.js).',add:'+ Aggiungi cartella',none:'Nessuna cartella',all:'tutto il lavoro',city:'Città',rs:'Armadi R',rsPh:'es. 12, 28',since:'Dal',link:'Collega su questo telefono',linked:'Collegata qui',del:'Rimuovi',wait:n=>`da copiare: ${n}`,done:n=>`copiate: ${n}`,note:'Ogni cartella riceve le foto secondo la sua regola: campi vuoti = tutto il lavoro. La cartella dell\'ingegnere la aggiunge una persona, gli altri premono «Collega su questo telefono». L\'app vede solo le cartelle scelte.',confirm:'Conferma questa cartella',other:'Hai scelto un\'altra cartella',err:'Google Drive: errore',by:'da',askDel:'Rimuovere questa cartella? Le foto già copiate restano su Drive.'},
+ en:{h:'Photo copies on Google Drive',off:'Google sign-in is not configured yet (Client ID needed in config.js).',add:'+ Add folder',none:'No folders yet',all:'all work',city:'City',rs:'Cabinets R',rsPh:'e.g. 12, 28',since:'From',link:'Connect on this phone',linked:'Connected here',del:'Remove',wait:n=>`waiting: ${n}`,done:n=>`copied: ${n}`,note:'Each folder gets photo copies by its own rule: empty fields = all work. One person adds the engineer\'s folder, others tap «Connect on this phone». The app only sees the chosen folders.',confirm:'Confirm this folder',other:'You picked a different folder',err:'Google Drive error',by:'by',askDel:'Remove this folder from the list? Photos already copied stay on Drive.'}
+};
+const gx=()=>GX[UI]||GX.ru;
+const GCFG=()=>window.APP_CONFIG&&APP_CONFIG.GOOGLE_CLIENT_ID?APP_CONFIG:null;
+let gCfg=null;            // документ cfg-drive: {dests:[{id,name,city,rs,since,by,folders:{}}]}
+const G={tok:null,exp:0,busy:false,err:''};
+try{const s=JSON.parse(sessionStorage.getItem('g_tok')||'null');if(s&&s.exp>Date.now()){G.tok=s.tok;G.exp=s.exp}}catch(e){}
+const gLinked=()=>{try{return JSON.parse(LS('g_linked')||'[]')}catch(e){return[]}};
+const gSetLinked=a=>LS('g_linked',JSON.stringify([...new Set(a)]));
+const gDests=()=>(gCfg&&gCfg.dests)||[];
+const SLOTN={ROE:{before:'prima',out:'esterno',in:'interno',cass:'cassetta'},MUFOLA:{in:'interno',cass:'cassette',pozz:'pozzetto'},ARMADIO:{before:'prima',cass:'cassette',after:'dopo'}};
+const gT=r=>r.type==='MUFOLA'?'MUF':r.type==='ARMADIO'?'ARM':r.type==='ROE'?'ROE':'ALTRO';
+function gName(r,p,i){
+ const n=String(r.nums||'').replace(/[:\/\\]/g,'-').replace(/\s+/g,'');
+ const s=p.slot==='extra'?'extra':((SLOTN[r.type]||{})[p.slot]||p.slot||'foto');
+ return [rKey(r)?'R'+rKey(r):'R-',gT(r)+n,r.date||'',s+(i>1?'_'+i:'')].join('_')+'.jpg';
+}
+function gDir(r){return [rKey(r)?'R'+rKey(r):'senza R',`${r.date||'senza data'} ${gT(r)} ${r.nums||''}`.trim()]}
+const gRs=d=>String(d.rs||'').split(/[\s,;]+/).map(x=>x.replace(/^R/i,'')).filter(Boolean);
+function gMatch(d,r){
+ if(d.since&&(r.date||'')<d.since)return false;
+ if(d.city&&!String(r.city||'').toLowerCase().includes(d.city.toLowerCase()))return false;
+ const rs=gRs(d);if(rs.length&&!rs.includes(String(rKey(r))))return false;return true;
+}
+const gHas=(p,id)=>p.drive&&typeof p.drive==='object'&&p.drive[id];
+function gPending(d){const out=[];for(const r of recs){if(!r.photos||!gMatch(d,r))continue;r.photos.forEach((p,k)=>{if(!gHas(p,d.id)&&/^(https?:|imp\/)/.test(String(p.url)))out.push([r,p,k])})}return out}
+function gDone(d){let n=0;for(const r of recs)for(const p of (r.photos||[]))if(gHas(p,d.id))n++;return n}
+function gLoad(){return Promise.all([loadLib('https://accounts.google.com/gsi/client'),loadLib('https://apis.google.com/js/api.js')])}
+async function gToken(prompt){
+ const c=GCFG();if(!c)throw new Error('cfg');await gLoad();
+ return new Promise((ok,no)=>{
+  const tc=google.accounts.oauth2.initTokenClient({client_id:c.GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.file',
+   callback:r=>{if(r.error){no(new Error(r.error));return}G.tok=r.access_token;G.exp=Date.now()+(r.expires_in-120)*1000;sessionStorage.setItem('g_tok',JSON.stringify({tok:G.tok,exp:G.exp}));ok(G.tok)},
+   error_callback:e=>no(new Error(e&&e.type||'popup'))});
+  tc.requestAccessToken({prompt:prompt||''});
+ });
+}
+const gOk=()=>G.tok&&G.exp>Date.now();
+async function gApi(url,opt={}){
+ const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+G.tok}});
+ if(r.status===401){G.tok=null;sessionStorage.removeItem('g_tok');throw new Error('401')}
+ if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));
+ return r.json();
+}
+async function gPick(fileId){
+ if(!gOk())await gToken('consent');
+ await new Promise(ok=>gapi.load('picker',ok));
+ const c=GCFG();
+ return new Promise(ok=>{
+  const mk=()=>new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder');
+  const v=mk();if(fileId&&v.setFileIds)v.setFileIds(fileId);
+  const b=new google.picker.PickerBuilder().addView(v).addView(mk().setEnableDrives(true)).setOAuthToken(G.tok).setTitle(fileId?gx().confirm:gx().add.replace('+ ','')).enableFeature(google.picker.Feature.SUPPORT_DRIVES)
+   .setCallback(d=>{if(d.action===google.picker.Action.PICKED){const f=d.docs[0];ok({id:f.id,name:f.name})}else if(d.action===google.picker.Action.CANCEL)ok(null)});
+  if(c.GOOGLE_API_KEY)b.setDeveloperKey(c.GOOGLE_API_KEY);if(c.GOOGLE_APP_ID)b.setAppId(c.GOOGLE_APP_ID);
+  b.build().setVisible(true);
+ });
+}
+async function gSaveCfg(){gCfg=gCfg||{};gCfg.type='CONFIG';gCfg.updated=Date.now();const d=JSON.parse(JSON.stringify(gCfg));delete d.id;await db.collection('jobs').doc('cfg-drive').set(d)}
+async function gAdd(){
+ try{const f=await gPick();if(!f)return;const S=window.SBX?SBX.status():{};
+  gCfg=gCfg||{};gCfg.dests=gDests().filter(d=>d.id!==f.id);gCfg.dests.push({id:f.id,name:f.name,city:'',rs:'',since:today(),by:S.email||'',folders:{}});
+  await gSaveCfg();gSetLinked([...gLinked(),f.id]);G.err='';render();gSync();
+ }catch(e){G.err=String(e.message||e);render()}
+}
+async function gLink(id){
+ try{const f=await gPick(id);if(!f)return;if(f.id!==id){toast(gx().other);return}gSetLinked([...gLinked(),id]);G.err='';render();gSync()}catch(e){G.err=String(e.message||e);render()}
+}
+async function gFolder(d,path,parent){
+ const key=path.join('/');const cache=d.folders||(d.folders={});
+ if(cache[key])return cache[key];
+ const nm=path[path.length-1];
+ const q=`name='${nm.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}' and '${parent}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`;
+ const l=await gApi('https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)&q='+encodeURIComponent(q));
+ const id=l.files&&l.files[0]?l.files[0].id:(await gApi('https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,mimeType:'application/vnd.google-apps.folder',parents:[parent]})})).id;
+ cache[key]=id;return id;
+}
+async function gSync(){
+ if(G.busy||!gOk()||!navigator.onLine)return;
+ const mine=gDests().filter(d=>gLinked().includes(d.id));if(!mine.length)return;
+ G.busy=true;let n=0;const marks={};
+ const flushMarks=async()=>{for(const id in marks){const cur=recs.find(x=>x.id===id);if(!cur)continue;const doc=JSON.parse(JSON.stringify(cur));delete doc.id;
+   for(const [k,did,fid] of marks[id]){const p=doc.photos[k];if(!p)continue;if(!p.drive||typeof p.drive!=='object')p.drive={};p.drive[did]=fid}
+   await db.collection('jobs').doc(id).set(doc);Object.assign(cur,doc);delete marks[id]}};
+ try{
+  for(const d of mine){
+   for(const [r,p,k] of gPending(d)){
+    const [d1,d2]=gDir(r);const p1=await gFolder(d,[d1],d.id);const p2=await gFolder(d,[d1,d2],p1);
+    const same=r.photos.filter((x,j)=>j<=k&&x.slot===p.slot).length;
+    const blob=await (await fetch(p.url)).blob();
+    const meta={name:gName(r,p,same),parents:[p2],description:[rKey(r)?'R'+rKey(r):'',r.type,r.nums,fmtD(r.date),r.city,r.address,p.lat?`GPS ${p.lat}, ${p.lng}`:''].filter(Boolean).join(' · ')};
+    const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
+    const f=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id',{method:'POST',body:fd});
+    (marks[r.id]=marks[r.id]||[]).push([k,d.id,f.id]);
+    if(++n%5===0)await flushMarks();
+   }
+  }
+  G.err='';
+ }catch(e){G.err=String(e.message||e);console.warn('gdrive',e)}
+ finally{try{await flushMarks();if(n)await gSaveCfg()}catch(e){}G.busy=false;if(location.hash==='#set')render()}
+}
+function driveBlock(){
+ const g=gx();if(!GCFG())return `<div class="exp"><h3>${esc(g.h)}</h3><p class="note">${esc(g.off)}</p></div>`;
+ const L=gLinked();
+ const rows=gDests().map(d=>{const on=L.includes(d.id);return `<div class="gd" data-gd="${esc(d.id)}" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0">
+  <b>📁 ${esc(d.name)}</b> <span class="note">${d.by?esc(g.by)+' '+esc(d.by):''}</span>
+  <div class="g3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0"><label class="note">${esc(g.city)}<input class="in" data-gf="city" value="${esc(d.city||'')}" placeholder="${esc(g.all)}"></label><label class="note">${esc(g.rs)}<input class="in" data-gf="rs" value="${esc(d.rs||'')}" placeholder="${esc(g.rsPh)}"></label><label class="note">${esc(g.since)}<input class="in" type="date" data-gf="since" value="${esc(d.since||'')}"></label></div>
+  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${on?`<span class="note">✓ ${esc(g.linked)}</span>`:`<button class="btn pri" data-glink="${esc(d.id)}">${esc(g.link)}</button>`}<span class="note">${esc(g.done(gDone(d)))}${on?' · '+esc(g.wait(gPending(d).length)):''}${on&&G.busy?' …':''}</span><button class="btn dang" data-gdel="${esc(d.id)}" style="margin-left:auto">${esc(g.del)}</button></div></div>`}).join('');
+ return `<div class="exp"><h3>${esc(g.h)}</h3>${rows||`<p class="note">${esc(g.none)}</p>`}
+  ${G.err?`<p class="note" style="color:var(--redo)">${esc(g.err)}: ${esc(G.err)}</p>`:''}
+  <button class="btn pri" id="gAdd" style="margin-top:6px">${esc(g.add)}</button><p class="note">${esc(g.note)}</p></div>`;
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('#gAdd,[data-glink],[data-gdel],#syncNow,#saveRec');if(!el||!GCFG())return;
+ if(el.id==='gAdd')return gAdd();
+ if(el.dataset.glink)return gLink(el.dataset.glink);
+ if(el.dataset.gdel){if(!await ask(gx().askDel))return;gCfg.dests=gDests().filter(d=>d.id!==el.dataset.gdel);gSetLinked(gLinked().filter(x=>x!==el.dataset.gdel));await gSaveCfg();render();return}
+ // сохранение записи или «Синхронизировать»: по нажатию браузер разрешает тихо обновить вход Google
+ if(!gDests().some(d=>gLinked().includes(d.id)))return;
+ if(gOk())setTimeout(gSync,4000);else gToken('').then(()=>setTimeout(gSync,4000)).catch(()=>{});
+});
+document.addEventListener('change',async e=>{const f=e.target.dataset&&e.target.dataset.gf;if(!f)return;const id=e.target.closest('[data-gd]').dataset.gd;const d=gDests().find(x=>x.id===id);if(!d)return;d[f]=e.target.value.trim();await gSaveCfg();render()});
+setInterval(()=>{if(gOk())gSync()},120000);
 function settingsView(){
  const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;if(impAll===null)checkImp();const impNew=impCount();
  return `<div class="exp"><h3>${esc(X.acc)}</h3><dl class="kv"><dt>${esc(X.who2)}</dt><dd>${esc(S.email||'—')}</dd><dt>${esc(X.online)}</dt><dd>${esc(S.online?X.yes2:X.no2)}</dd><dt>${esc(X.pend)}</dt><dd>${S.pending||0}</dd></dl>
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
  ${!hasOld?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`:impNew?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.impNew(impNew))}</button></div>`:''}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
+ ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v8 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v9 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -793,6 +920,6 @@ applyUI();route();
  db=d;assets=a;downloads=dl;
  if(!db){useLocal();return}
  const timer=setTimeout(()=>{if(!ready){ready=true;route();toast(t.notLoaded)}},10000);
- db.collection('jobs').onSnapshot(s=>{const all=s.docs.map(x=>({id:x.id,...x.data()}));cabDocs={};all.filter(x=>x.type==='CABDOCS').forEach(x=>cabDocs[x.r]=x);recs=all.filter(x=>x.type!=='CABDOCS');if(!s.metadata.fromCache)clearTimeout(timer);ready=true;if(sheet.hidden)render()},err=>{clearTimeout(timer);if(!recs.length)useLocal();else toast(t.lost)});
+ db.collection('jobs').onSnapshot(s=>{const all=s.docs.map(x=>({id:x.id,...x.data()}));cabDocs={};all.filter(x=>x.type==='CABDOCS').forEach(x=>cabDocs[x.r]=x);gCfg=all.find(x=>x.id==='cfg-drive')||null;recs=all.filter(x=>x.type!=='CABDOCS'&&x.type!=='CONFIG');if(gOk())setTimeout(gSync,3000);if(!s.metadata.fromCache)clearTimeout(timer);ready=true;if(sheet.hidden)render()},err=>{clearTimeout(timer);if(!recs.length)useLocal();else toast(t.lost)});
 })();
 }
