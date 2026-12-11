@@ -768,7 +768,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v17 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v18 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -895,22 +895,24 @@ function drawStamp(x,w,h,lines){
  const bh=pad*2+lh*lines.length,by=h-bh-Math.round(fs*0.6),bx=Math.round(fs*0.6),bw=w-bx*2;
  x.fillStyle='rgba(0,0,0,.55)';if(x.roundRect){x.beginPath();x.roundRect(bx,by,bw,bh,fs*0.6);x.fill()}else x.fillRect(bx,by,bw,bh);
  x.textBaseline='top';
- lines.forEach((l,i)=>{x.font=`${i===0?'700 ':'400 '}${i===0?Math.round(fs*1.15):fs}px system-ui,-apple-system,Roboto,sans-serif`;x.fillStyle=i===0?'#f5c400':'#fff';
+ lines.forEach((l,i)=>{x.font=`${i===0?'700 ':'400 '}${i===0?Math.round(fs*1.15):fs}px system-ui,-apple-system,Roboto,sans-serif`;x.fillStyle='#fff';
   let t=String(l);while(x.measureText(t).width>bw-pad*2&&t.length>4)t=t.slice(0,-2)+'…';x.fillText(t,bx+pad,by+pad+lh*i+(i===0?-Math.round(fs*0.08):0))});
 }
-const addrCache={};
+const addrCache={},addrCity={};
 async function revGeo(lat,lng){
  const k=(+lat).toFixed(4)+','+(+lng).toFixed(4);if(addrCache[k])return addrCache[k];
  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),4000);
   const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=it&lat=${lat}&lon=${lng}`,{signal:ctl.signal});const j=await r.json();const ad=j.address||{};
   const s=[[ad.road,ad.house_number].filter(Boolean).join(' '),ad.village||ad.suburb||ad.hamlet,ad.town||ad.city||ad.municipality,ad.postcode].filter(Boolean).join(', ');
+  addrCity[k]=[ad.town||ad.city||ad.municipality||ad.village,ad.state,'Italia'].filter(Boolean).join(', ');
   return addrCache[k]=s||j.display_name||'';
  }catch(e){return ''}
 }
 function stampLines(f,slot,gps,addr,ts){
  const d=new Date(ts),tz=-d.getTimezoneOffset(),tzs=`GMT${tz>=0?'+':'-'}${pad(Math.floor(Math.abs(tz)/60))}:${pad(Math.abs(tz)%60)}`;
- const I=I18N.it,sl=slot?(slot==='extra'?I.slot.extra:(I.slot[f.type]||{})[slot]||''):'';const head=[rKey(f)?'R'+rKey(f):'',f.type==='OTHER'?'':(I.T[f.type]||f.type),f.nums,sl].filter(Boolean).join(' · ')||'Giunti';
- return [head,addr||f.address||f.city||'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs].filter(Boolean);
+ const I=I18N.it,sl=slot?(slot==='extra'?I.slot.extra:(I.slot[f.type]||{})[slot]||''):'';const work=[rKey(f)?'R'+rKey(f):'',f.type==='OTHER'?'':(I.T[f.type]||f.type),f.nums,sl].filter(Boolean).join(' · ');
+ const city=(gps&&addrCity[(+gps.lat).toFixed(4)+','+(+gps.lng).toFixed(4)])||f.city||'';
+ return [city||work||'—',addr||f.address||'',city?work:'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs].filter(Boolean);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function toGallery(blob,name){
