@@ -144,7 +144,8 @@ function render(name=curView()){
  else if(name==='set')view.innerHTML=banner+settingsView();
  else view.innerHTML=banner+list();
 }
-const allR=()=>[...new Set(recs.map(rKey).filter(Boolean))].sort((a,b)=>(+a||1e9)-(+b||1e9)||a.localeCompare(b));
+// шкафы по дате добавления (первая запись этого R), новые сверху
+const allR=()=>{const first={};for(const r of recs){const k=rKey(r);if(!k)continue;const d=r.date||'9999';if(!first[k]||d<first[k])first[k]=d}return Object.keys(first).sort((a,b)=>first[b].localeCompare(first[a])||(+a||1e9)-(+b||1e9))};
 function filtered(){
  const q=st.q.trim().toLowerCase();const qn=/^\d+$/.test(q)?+q:null;const qr=q.match(/^r\s*(\d+)$/);
  return recs.filter(r=>{
@@ -755,7 +756,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v11 (11.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v12 (11.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
