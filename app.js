@@ -1,3 +1,4 @@
+const cabOpen=new Set();
 {
 const I18N={
 ru:{
@@ -200,7 +201,7 @@ function tree(){
   const mufHtml=muf.map(m=>{const ns=nums(m.nums);const kids=roe.filter(r=>{for(const n of nums(r.nums))if(ns.has(n))return true;return false});kids.forEach(c=>used.add(c.id));return node(m,1)+kids.map(c=>node(c,2)).join('')}).join('');
   const rest=roe.filter(r=>!used.has(r.id));
   const q=roe.reduce((s,r)=>s+(+r.q||0),0),a=rs.reduce((s,r)=>s+ag(r),0);
-  return `<details class="cab"${keys.length<4?' open':''}><summary><span class="rn">${k?'R'+esc(k):esc(t.noR)}</span><span class="sum">${esc(t.treeSum(roe.length,q,a,muf.length,arm.length))}</span></summary>
+  return `<details class="cab" data-cabk="${esc(k)}"${keys.length<4||cabOpen.has(String(k))?' open':''}><summary><span class="rn">${k?'R'+esc(k):esc(t.noR)}</span><span class="sum">${esc(t.treeSum(roe.length,q,a,muf.length,arm.length))}</span></summary>
    ${k?docsBlock(k):''}${arm.map(x=>node(x,0)).join('')}${mufHtml}${rest.length?`<div class="node" style="--lv:1;cursor:default"><span class="note">${esc(t.orphan)}</span></div>`+rest.map(c=>node(c,2)).join(''):''}</details>`;
  };
  return csel+`<p class="note">${esc(t.treeNote)}</p>`+keys.map(k=>block(k,recs.filter(r=>rKey(r)===k&&r.type!=='OTHER'))).join('')+(none.length?block('',none):'');
@@ -351,7 +352,7 @@ function docsBlock(k){
  const row=kind=>{const fs=docFiles(k,kind);if(kind==='other'&&!fs.length)return '';
   return `<div class="cabdoc"><b>${esc(D[kind])}</b>${fs.length?docLine(k,fs[0],true):`<span class="note">${esc(D.none)}</span>`}
    ${fs.length>1?`<details><summary class="note">${esc(D.hist)} (${fs.length-1})</summary>${fs.slice(1).map(f=>docLine(k,f,false)).join('')}</details>`:''}
-   ${kind!=='other'?`<label class="btn sm" style="justify-self:start">${esc(D.add)}<input type="file" data-cabdoc="1" data-kind="${kind}" data-r="${esc(k)}" hidden></label>`:''}</div>`};
+   ${kind!=='other'?`<button class="btn sm" style="justify-self:start" data-cabadd="${kind}" data-r="${esc(k)}">${esc(D.add)}</button>`:''}</div>`};
  const pc=d.plan?planCheck(k):null;const de=docMsg[k];
  return `<div class="cabdocs"><div class="note" style="font-weight:600">${esc(D.docs)}</div>${de?`<div class="note" style="color:${de.err?'#c0392b':'#1e7e34'};font-weight:600">${esc(de.t)}</div>`:''}${row('sin')}${row('plan')}${row('other')}
   ${pc?`<button class="btn" data-chk="${esc(k)}">${esc(D.chkBtn(pc.cnt.done,pc.cnt.roe))}</button>`:''}
@@ -502,6 +503,11 @@ function openCheck(k){
  </div>`);
 }
 /* --- events --- */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-cabk]'))return;d.open?cabOpen.add(d.dataset.cabk):cabOpen.delete(d.dataset.cabk)},true);
+/* one input outside the re-rendered page: Android returns from the picker, the page refreshes and re-renders; an input inside it would be gone before «change» */
+const cabIn=document.createElement('input');cabIn.type='file';cabIn.hidden=true;document.body.appendChild(cabIn);
+cabIn.addEventListener('change',()=>{const fs=[...cabIn.files];const fake={files:fs,dataset:{...cabIn.dataset}};cabIn.value='';addCabDocs(fake)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cabadd]');if(!b)return;e.preventDefault();e.stopPropagation();cabIn.dataset.r=b.dataset.r;cabIn.dataset.kind=b.dataset.cabadd;cabIn.click()},true);
 document.addEventListener('change',e=>{const el=e.target;
  if(el.matches('input[type=file][data-cabdoc]'))return addCabDocs(el);
  if(el.id==='pgS')return openDoc(el.dataset.r,el.dataset.id,+el.value);
@@ -803,7 +809,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v28 (12.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v29 (12.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
