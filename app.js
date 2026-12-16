@@ -120,7 +120,7 @@ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 let UI=LS('ui')||'ru';if(!I18N[UI])UI='ru';
 let t=I18N[UI];
 const slotLabel=(type,s)=>s==='extra'?t.slot.extra:(t.slot[type]||{})[s]||s;
-const toastBtn=(x,label,fn)=>{const e=$('#toast');e.textContent=x+' ';const b=document.createElement('button');b.className='btn sm';b.style.marginLeft='8px';b.textContent=label;b.onclick=ev=>{ev.stopPropagation();e.hidden=true;fn()};e.appendChild(b);e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,20000)};
+const toastBtn=(x,label,fn)=>{const e=$('#toast');e.textContent=x+' ';const b=document.createElement('button');b.className='btn sm pri';b.style.marginLeft='8px';b.style.color='#1b1b1b';b.textContent=label;b.onclick=ev=>{ev.stopPropagation();e.hidden=true;fn()};e.appendChild(b);e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,20000)};
 const toast=x=>{const e=$('#toast');e.textContent=x;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
 const ask=x=>new Promise(r=>{$('#dlgT').textContent=x;$('#dlg').hidden=false;$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;r(true)};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true;r(false)}});
 
@@ -729,7 +729,7 @@ async function gFolder(d,path,parent){
  cache[key]=id;return id;
 }
 const gFail=[];
-async function gBlob(p){const u=String(p.url||'');
+async function gBlob(p){const u=String(p.url||'');if(p.id&&window.SBX&&SBX.cacheGet){const c=await SBX.cacheGet('gal:'+p.id);if(c)return c}
  if(u.startsWith('pending:')){const b=window.SBX&&SBX.cacheGet?await SBX.cacheGet(u.slice(8)):null;if(b)return b;throw new Error('фото ещё не загружено в базу')}
  if(u.startsWith('/_blob/')){const b=window.SBX&&SBX.cacheGet?await SBX.cacheGet(u.slice(7)):null;if(b)return b}
  let r;try{r=await fetch(u)}catch(e){throw new Error('нет доступа к '+u.slice(0,60))}if(!r.ok)throw new Error('HTTP '+r.status+' '+u.slice(0,60));return r.blob()}
@@ -814,7 +814,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v33 (16.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v34 (16.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -1050,7 +1050,7 @@ function galBlock(){const L=glx();const all=(inbox&&inbox.photos)||[];if(!all.le
  return `<div style="margin-top:12px;display:grid;gap:8px"><b>${esc(L.h)}</b><p class="note">${esc(n?L.n(n,all.length):L.none)}</p>
  ${n?`${navigator.canShare?`<button class="btn pri" id="galShare">${esc(L.sh(Math.min(n,10)))}</button><p class="note">${esc(L.shTip)}</p>`:''}<button class="btn" id="galAll">${esc(L.dl(Math.min(n,6)))}</button>`:''}<button class="btn sm" id="galReset" style="justify-self:start">${esc(L.again)}</button><p class="note">${esc(L.tip)}</p></div>`}
 async function galMark(ids){if(!inbox||!ids.length)return;const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])if(ids.includes(p.id))p.gal=1;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur)}
-const galCache={};async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await (await fetch(p.url)).blob();const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e)}}return out}
+const galCache={};async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await gBlob(p);const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e)}}return out}
 document.addEventListener('click',async e=>{if(!e.target.closest('#galReset')||!inbox)return;e.preventDefault();const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])delete p.gal;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);render()});
 document.addEventListener('click',async e=>{const el=e.target.closest('#galAll,#galShare');if(!el)return;e.preventDefault();const L=glx();const ps=galTodo().slice(0,el.id==='galShare'?10:6);if(!ps.length)return;
  if(ps.some(p=>!galCache[p.id])){toast('⏳ '+ps.length+'…');const fs=await galFiles(ps);if(!fs.length){toast(t.uplErr);return}toastBtn('✓ '+fs.length,el.textContent.replace(/\(\d+\)/,'('+fs.length+')'),()=>document.getElementById(el.id)&&document.getElementById(el.id).click());return}
@@ -1067,7 +1067,7 @@ async function camShot(file){
   const f0={r:lab?String(+lab.r):'',type:lab?'ROE':'OTHER',nums:lab?lab.n:'',address:''};
   let blob=await shrink(file,stampLines(f0,'',gps,addr,ts));blob=await withExif(blob,{lat:gps?gps.lat:'',lng:gps?gps.lng:'',dt:exifDT(ts),desc:'Giunti'+(lab?` R${+lab.r} ROE ${lab.n}`:'')});
   const nm=phName(f0,{slot:'extra',ts});
-  const a=await assets.upload(blob);
+  const a=await assets.upload(blob);galCache[a.id]=new File([blob],nm,{type:'image/jpeg'});if(window.SBX&&SBX.cachePut)SBX.cachePut('gal:'+a.id,blob).catch(()=>{});
   const cur=JSON.parse(JSON.stringify(inbox||{photos:[]}));delete cur.id;cur.type='INBOX';cur.photos=cur.photos||[];
   cur.photos.push({id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts,addr,lab:lab||null,slot:'extra'});cur.updated=Date.now();
   inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);

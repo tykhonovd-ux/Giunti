@@ -174,6 +174,7 @@ window.SBX={
   await putBlob('file:'+id,data).catch(()=>{});return data;
  },
  cacheGet:k=>getBlob(k).catch(()=>null),
+ cachePut:(k,blob)=>putBlob(k,blob),
  cachePut:(k,v)=>putBlob(k,v).catch(()=>{})
 };
 })();
