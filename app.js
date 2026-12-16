@@ -814,7 +814,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v34 (16.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v35 (16.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -1050,14 +1050,16 @@ function galBlock(){const L=glx();const all=(inbox&&inbox.photos)||[];if(!all.le
  return `<div style="margin-top:12px;display:grid;gap:8px"><b>${esc(L.h)}</b><p class="note">${esc(n?L.n(n,all.length):L.none)}</p>
  ${n?`${navigator.canShare?`<button class="btn pri" id="galShare">${esc(L.sh(Math.min(n,10)))}</button><p class="note">${esc(L.shTip)}</p>`:''}<button class="btn" id="galAll">${esc(L.dl(Math.min(n,6)))}</button>`:''}<button class="btn sm" id="galReset" style="justify-self:start">${esc(L.again)}</button><p class="note">${esc(L.tip)}</p></div>`}
 async function galMark(ids){if(!inbox||!ids.length)return;const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])if(ids.includes(p.id))p.gal=1;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur)}
-const galCache={};async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await gBlob(p);const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e)}}return out}
+const galCache={},galTried=new Set();async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await gBlob(p);const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e)}}return out}
 document.addEventListener('click',async e=>{if(!e.target.closest('#galReset')||!inbox)return;e.preventDefault();const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])delete p.gal;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);render()});
 document.addEventListener('click',async e=>{const el=e.target.closest('#galAll,#galShare');if(!el)return;e.preventDefault();const L=glx();const ps=galTodo().slice(0,el.id==='galShare'?10:6);if(!ps.length)return;
- if(ps.some(p=>!galCache[p.id])){toast('⏳ '+ps.length+'…');const fs=await galFiles(ps);if(!fs.length){toast(t.uplErr);return}toastBtn('✓ '+fs.length,el.textContent.replace(/\(\d+\)/,'('+fs.length+')'),()=>document.getElementById(el.id)&&document.getElementById(el.id).click());return}
- if(el.id==='galShare'){const fs=await galFiles(ps);
+ const miss=ps.filter(p=>!galCache[p.id]&&!galTried.has(p.id));
+ if(miss.length){toast('⏳ '+ps.length+'…');await galFiles(ps);miss.forEach(p=>galTried.add(p.id));const fs=ps.filter(p=>galCache[p.id]);if(!fs.length){toast('Эти снимки не найдены ни в телефоне, ни в базе');return}toastBtn('✓ '+fs.length,el.textContent.replace(/\(\d+\)/,'('+fs.length+')'),()=>document.getElementById(el.id)&&document.getElementById(el.id).click());return}
+ const ok=ps.filter(p=>galCache[p.id]);if(!ok.length){toast('Эти снимки не найдены ни в телефоне, ни в базе');return}
+ if(el.id==='galShare'){const fs=await galFiles(ok);
   try{await navigator.share({files:fs.map(x=>x.file)});await galMark(fs.map(x=>x.p.id));toast(L.ok(fs.length).split('.')[0]);render()}catch(err){if(!(err&&err.name==='AbortError'))toast(String(err&&err.message||err))}return}
- let n=0;for(const x of await galFiles(ps)){const u=URL.createObjectURL(x.file);const a=document.createElement('a');a.href=u;a.download=x.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);n++;await new Promise(r=>setTimeout(r,400))}
- const done=ps.slice(0,n).map(p=>p.id);await galMark(done);toast(L.ok(n));render()});
+ let n=0;for(const x of await galFiles(ok)){const u=URL.createObjectURL(x.file);const a=document.createElement('a');a.href=u;a.download=x.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);n++;await new Promise(r=>setTimeout(r,400))}
+ const done=ok.slice(0,n).map(p=>p.id);await galMark(done);toast(L.ok(n));render()});
 async function camShot(file){
  camBusy++;camBadge();
  try{const buf=await file.arrayBuffer();let gps=exifGPS(buf);
