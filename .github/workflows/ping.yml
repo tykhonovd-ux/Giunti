@@ -1,0 +1,4 @@
+name: ping
+on: {push: {branches: [apk-test]}}
+jobs:
+  p: {runs-on: ubuntu-latest, steps: [{run: "echo $ANDROID_HOME; ls $ANDROID_HOME/build-tools"}]}
