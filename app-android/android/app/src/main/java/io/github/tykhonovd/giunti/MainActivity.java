@@ -24,6 +24,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         WebView wv = bridge.getWebView();
+        wv.getSettings().setTextZoom(100); // системный крупный шрифт ломал шапку
         wv.addJavascriptInterface(new GiuntiNative(), "GiuntiNative");
         handleAuth(getIntent());
     }
