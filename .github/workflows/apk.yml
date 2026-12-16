@@ -18,7 +18,9 @@ jobs:
       - name: SDK
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E "platforms;android-3[6-9]" | head -10 || true
+          p=$($ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -oE "platforms;android-37[^ ]*" | sort -u | tail -1)
+          echo "install $p"; [ -n "$p" ] && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "$p" >/dev/null || true
       - name: Build
         working-directory: app-android
         run: |
