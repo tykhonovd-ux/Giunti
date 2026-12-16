@@ -805,11 +805,11 @@ function settingsView(){
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
  ${!hasOld?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.imp)}</button></div>`:impNew?`<div class="exp"><button class="btn pri big" id="impOld">${esc(X.impNew(impNew))}</button></div>`:''}
  <div class="exp"><button class="btn pri big" id="bulkOpen">${esc(bx().btn)}</button></div>
- <div class="exp"><label>${esc(t.x.compL)}<input class="in" id="company" list="compList" value="${esc(LS('company')||'')}" placeholder="Sirti / Sartori"><datalist id="compList"><option value="Sirti"><option value="Sartori"></datalist></label><p class="note">${esc(t.x.compN)}</p><label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="galAuto"${LS('galAuto')!=='0'?' checked':''}> ${esc(t.x.galAutoL)}</label></div>
+ <div class="exp"><label>${esc(t.x.compL)}<input class="in" id="company" list="compList" value="${esc(LS('company')||'')}" placeholder="Sirti / Sartori"><datalist id="compList"><option value="Sirti"><option value="Sartori"></datalist></label><p class="note">${esc(t.x.compN)}</p><label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="galAuto"${LS('galAuto')!=='0'?' checked':''}> ${esc(t.x.galAutoL)}</label>${galBlock()}</div>
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v29 (12.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v30 (16.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -1036,6 +1036,22 @@ function findByLabel(r,n,day){
 let inbox=null;const inboxId=()=>'inbox-'+String((window.SBX&&SBX.status().email)||'local').replace(/[^a-z0-9]/gi,'_');
 let camQ=Promise.resolve(),camBusy=0;
 function camBadge(){const el=$('#camN');if(!el)return;const n=((inbox&&inbox.photos)||[]).length+camBusy;el.hidden=!n;el.textContent=n}
+const GLX={ru:{h:'Снимки камеры в телефоне',n:(a,b)=>`Не сохранено в телефон: ${a} из ${b}.`,dl:n=>`⬇ Сохранить в телефон (${n})`,sh:n=>`Отправить в Google Фото (${n})`,ok:n=>`Сохранено: ${n}. Файлы в папке «Download».`,tip:'Чтобы они сами попадали в Google Фото: Google Фото → Настройки → Резервное копирование → Папки на устройстве → включить «Download».',none:'Все снимки уже сохранены.'},
+it:{h:'Foto della fotocamera nel telefono',n:(a,b)=>`Non salvate nel telefono: ${a} di ${b}.`,dl:n=>`⬇ Salva nel telefono (${n})`,sh:n=>`Invia a Google Foto (${n})`,ok:n=>`Salvate: ${n}. File nella cartella «Download».`,tip:'Per averle in Google Foto: Google Foto → Impostazioni → Backup → Cartelle del dispositivo → attiva «Download».',none:'Tutte le foto sono già salvate.'},
+en:{h:'Camera shots on the phone',n:(a,b)=>`Not saved to the phone: ${a} of ${b}.`,dl:n=>`⬇ Save to phone (${n})`,sh:n=>`Send to Google Photos (${n})`,ok:n=>`Saved: ${n}. Files are in «Download».`,tip:'To get them into Google Photos: Google Photos → Settings → Backup → Device folders → turn on «Download».',none:'All shots are saved.'}};
+const glx=()=>GLX[UI]||GLX.ru;
+const galTodo=()=>((inbox&&inbox.photos)||[]).filter(p=>!p.gal);
+function galBlock(){const L=glx();const all=(inbox&&inbox.photos)||[];if(!all.length)return '';const n=galTodo().length;if(n)setTimeout(()=>galFiles(galTodo()).catch(()=>{}),300);
+ return `<div style="margin-top:12px;display:grid;gap:8px"><b>${esc(L.h)}</b><p class="note">${esc(n?L.n(n,all.length):L.none)}</p>
+ ${n?`<button class="btn" id="galAll">${esc(L.dl(n))}</button>${navigator.canShare?`<button class="btn" id="galShare">${esc(L.sh(n))}</button>`:''}`:''}<p class="note">${esc(L.tip)}</p></div>`}
+async function galMark(ids){if(!inbox||!ids.length)return;const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])if(ids.includes(p.id))p.gal=1;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur)}
+const galCache={};async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await (await fetch(p.url)).blob();const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e)}}return out}
+document.addEventListener('click',async e=>{const el=e.target.closest('#galAll,#galShare');if(!el)return;e.preventDefault();const L=glx();const ps=galTodo();if(!ps.length)return;
+ if(ps.some(p=>!galCache[p.id])){toast('⏳ '+ps.length+'…');const fs=await galFiles(ps);if(!fs.length){toast(t.uplErr);return}toastBtn('✓ '+fs.length,el.textContent.replace(/\(\d+\)/,'('+fs.length+')'),()=>document.getElementById(el.id)&&document.getElementById(el.id).click());return}
+ if(el.id==='galShare'){const fs=await galFiles(ps);
+  try{await navigator.share({files:fs.map(x=>x.file)});await galMark(fs.map(x=>x.p.id));toast(L.ok(fs.length).split('.')[0]);render()}catch(err){if(!(err&&err.name==='AbortError'))toast(String(err&&err.message||err))}return}
+ let n=0;for(const x of await galFiles(ps)){const u=URL.createObjectURL(x.file);const a=document.createElement('a');a.href=u;a.download=x.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);n++;await new Promise(r=>setTimeout(r,400))}
+ const done=ps.slice(0,n).map(p=>p.id);await galMark(done);toast(L.ok(n));render()});
 async function camShot(file){
  camBusy++;camBadge();
  try{const buf=await file.arrayBuffer();let gps=exifGPS(buf);
@@ -1049,7 +1065,7 @@ async function camShot(file){
   const cur=JSON.parse(JSON.stringify(inbox||{photos:[]}));delete cur.id;cur.type='INBOX';cur.photos=cur.photos||[];
   cur.photos.push({id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts,addr,lab:lab||null,slot:'extra'});cur.updated=Date.now();
   inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);
-  if(LS('galAuto')!=='0')toastBtn(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''),'⬇ '+t.x.galSave,()=>toGallery(blob,nm));else toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''));
+  if(LS('galAuto')!=='0')toastBtn(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''),'⬇ '+t.x.galSave,()=>toGallery(blob,nm).then(ok=>ok&&galMark([a.id])));else toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''));
   if(gOk())setTimeout(gSync,2000);
  }catch(e){console.warn('cam',e);toast(t.uplErr)}finally{camBusy--;camBadge()}
 }
