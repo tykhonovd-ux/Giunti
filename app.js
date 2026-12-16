@@ -728,6 +728,11 @@ async function gFolder(d,path,parent){
  const id=l.files&&l.files[0]?l.files[0].id:(await gApi('https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,mimeType:'application/vnd.google-apps.folder',parents:[parent]})})).id;
  cache[key]=id;return id;
 }
+const gFail=[];
+async function gBlob(p){const u=String(p.url||'');
+ if(u.startsWith('pending:')){const b=window.SBX&&SBX.cacheGet?await SBX.cacheGet(u.slice(8)):null;if(b)return b;throw new Error('фото ещё не загружено в базу')}
+ if(u.startsWith('/_blob/')){const b=window.SBX&&SBX.cacheGet?await SBX.cacheGet(u.slice(7)):null;if(b)return b}
+ let r;try{r=await fetch(u)}catch(e){throw new Error('нет доступа к '+u.slice(0,60))}if(!r.ok)throw new Error('HTTP '+r.status+' '+u.slice(0,60));return r.blob()}
 async function gSync(){
  if(G.busy||!gOk()||!navigator.onLine)return;
  const mine=gDests().filter(d=>gLinked().includes(d.id));if(!mine.length)return;
@@ -735,15 +740,15 @@ async function gSync(){
  const flushMarks=async()=>{for(const id in marks){const cur=recs.find(x=>x.id===id);if(!cur)continue;const doc=JSON.parse(JSON.stringify(cur));delete doc.id;
    for(const [k,did,fid] of marks[id]){const p=doc.photos[k];if(!p)continue;if(!p.drive||typeof p.drive!=='object')p.drive={};p.drive[did]=fid}
    await db.collection('jobs').doc(id).set(doc);Object.assign(cur,doc);delete marks[id]}};
- try{
+ gFail.length=0;try{
   for(const d of mine){
    for(const [r,p,k] of gPending(d)){
     const [d1,d2]=gDir(r);const p1=await gFolder(d,[d1],d.id);const p2=await gFolder(d,[d1,d2],p1);
     const same=r.photos.filter((x,j)=>j<=k&&x.slot===p.slot).length;
-    const blob=await (await fetch(p.url)).blob();
+    let blob;try{blob=await gBlob(p)}catch(e){gFail.push((rKey(r)?'R'+rKey(r)+' ':'')+(r.nums||r.type)+': '+(e&&e.message||e));continue}
     const meta={name:gName(r,p,same),parents:[p2],description:[rKey(r)?'R'+rKey(r):'',r.type,r.nums,fmtD(r.date),r.city,r.address,p.lat?`GPS ${p.lat}, ${p.lng}`:''].filter(Boolean).join(' · ')};
     const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
-    const f=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id',{method:'POST',body:fd});
+    let f;try{f=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id',{method:'POST',body:fd})}catch(e){if(/401|auth|token/i.test(String(e&&e.message)))throw e;gFail.push('Drive '+(rKey(r)?'R'+rKey(r)+' ':'')+(r.nums||'')+': '+(e&&e.message||e)+' ('+Math.round(blob.size/1024)+' KB)');continue}
     (marks[r.id]=marks[r.id]||[]).push([k,d.id,f.id]);
     if(++n%5===0)await flushMarks();
    }
@@ -754,7 +759,7 @@ async function gSync(){
    for(const d of mine){if(d.city||gRs(d).length)continue;
     for(const p of ib.photos){if(gHas(p,d.id)||!/^https?:/.test(String(p.url)))continue;const day=new Date(p.ts).toISOString().slice(0,10);if(d.since&&day<d.since)continue;
      const p1=await gFolder(d,['Da smistare'],d.id);const p2=await gFolder(d,['Da smistare',day],p1);
-     const blob=await (await fetch(p.url)).blob();const nm=phName({r:p.lab?p.lab.r:'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''},{slot:'extra',ts:p.ts});
+     let blob;try{blob=await gBlob(p)}catch(e){gFail.push('📷 '+new Date(p.ts).toLocaleString()+': '+(e&&e.message||e));continue}const nm=phName({r:p.lab?p.lab.r:'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''},{slot:'extra',ts:p.ts});
      const meta={name:nm,parents:[p2],description:[p.addr,p.lat?`GPS ${p.lat}, ${p.lng}`:''].filter(Boolean).join(' · ')};
      const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
      const f=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id',{method:'POST',body:fd});
@@ -771,7 +776,7 @@ async function gSync(){
    if(ch){await db.collection('jobs').doc(r.id).set(doc);Object.assign(r,doc)}}
   G.err='';
  }catch(e){G.err=String(e.message||e);console.warn('gdrive',e)}
- finally{try{await flushMarks();if(n)await gSaveCfg()}catch(e){}G.busy=false;G.last=gx().res(n,new Date().toTimeString().slice(0,5));if(location.hash==='#set')render()}
+ finally{try{await flushMarks();if(n)await gSaveCfg()}catch(e){}G.busy=false;G.last=gx().res(n,new Date().toTimeString().slice(0,5))+(gFail.length?` · не скопировано ${gFail.length}: `+gFail.slice(0,3).join('; ')+(gFail.length>3?'…':''):'');if(location.hash==='#set')render()}
 }
 function driveBlock(){
  const g=gx();if(!GCFG())return `<div class="exp"><h3>${esc(g.h)}</h3><p class="note">${esc(g.off)}</p></div>`;
@@ -809,7 +814,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v31 (16.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v32 (16.12.2026)</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
