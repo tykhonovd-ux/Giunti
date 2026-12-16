@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Giunti</string>
+    <string name="title_activity_main">Giunti</string>
+    <string name="package_name">io.github.tykhonovd.giunti</string>
+    <string name="custom_url_scheme">io.github.tykhonovd.giunti</string>
+</resources>

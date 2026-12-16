@@ -657,7 +657,8 @@ const gx=()=>GX[UI]||GX.ru;
 const GCFG=()=>window.APP_CONFIG&&APP_CONFIG.GOOGLE_CLIENT_ID?APP_CONFIG:null;
 let gCfg=null;            // документ cfg-drive: {dests:[{id,name,city,rs,since,by,folders:{}}]}
 const G={tok:null,exp:0,busy:false,err:''};
-try{const s=JSON.parse(sessionStorage.getItem('g_tok')||'null');if(s&&s.exp>Date.now()){G.tok=s.tok;G.exp=s.exp}}catch(e){}
+const NAT=window.GiuntiNative||null;
+try{const s=JSON.parse((NAT?localStorage:sessionStorage).getItem('g_tok')||'null');if(s&&s.exp>Date.now()){G.tok=s.tok;G.exp=s.exp}}catch(e){}
 const gLinked=()=>{try{return JSON.parse(LS('g_linked')||'[]')}catch(e){return[]}};
 const gSetLinked=a=>LS('g_linked',JSON.stringify([...new Set(a)]));
 const gDests=()=>(gCfg&&gCfg.dests)||[];
@@ -680,8 +681,17 @@ function gPending(d){const out=[];for(const r of recs){if(!r.photos||!gMatch(d,r
 function gInboxWait(d){if(d.city||gRs(d).length)return 0;return ((inbox&&inbox.photos)||[]).filter(p=>!gHas(p,d.id)&&/^https?:/.test(String(p.url))&&(!d.since||new Date(p.ts).toISOString().slice(0,10)>=d.since)).length}
 function gDone(d){let n=0;for(const r of recs)for(const p of (r.photos||[]))if(gHas(p,d.id))n++;return n}
 function gLoad(){return Promise.all([loadLib('https://accounts.google.com/gsi/client'),loadLib('https://apis.google.com/js/api.js')])}
+/* APK: Google не пускает вход внутри WebView — открываем вход в Chrome, токен возвращается ссылкой giunti://auth */
+let natAuth=null;
+window.gNativeAuth=q=>{const m=new URLSearchParams(String(q||'').replace(/^[#?]/,''));const tok=m.get('access_token');const w=natAuth;natAuth=null;
+ if(!tok){w&&w.no(new Error(m.get('error')||'auth'));return}G.tok=tok;G.exp=Date.now()+((+m.get('expires_in')||3600)-120)*1000;localStorage.setItem('g_tok',JSON.stringify({tok:G.tok,exp:G.exp}));LS('g_ok','1');
+ if(!LS('g_hint'))fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+G.tok}}).then(x=>x.json()).then(j=>{if(j.user&&j.user.emailAddress)LS('g_hint',j.user.emailAddress)}).catch(()=>{});
+ w&&w.ok(G.tok);if(location.hash==='#set')render()};
+function gTokenNative(c){return new Promise((ok,no)=>{natAuth={ok,no};const st=Math.random().toString(36).slice(2);
+ const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:c.GOOGLE_CLIENT_ID,redirect_uri:location.origin+'/Giunti/oauth.html',response_type:'token',scope:'https://www.googleapis.com/auth/drive.file',state:st,include_granted_scopes:'true',...(LS('g_hint')?{login_hint:LS('g_hint')}:{})});
+ NAT.openUrl(u);setTimeout(()=>{if(natAuth&&natAuth.ok===ok){natAuth=null;no(new Error('вход не завершён'))}},300000)})}
 async function gToken(prompt){
- const c=GCFG();if(!c)throw new Error('cfg');await gLoad();
+ const c=GCFG();if(!c)throw new Error('cfg');if(NAT)return gTokenNative(c);await gLoad();
  return new Promise((ok,no)=>{
   const tc=google.accounts.oauth2.initTokenClient({client_id:c.GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.file',
    callback:r=>{if(r.error){no(new Error(r.error));return}G.tok=r.access_token;G.exp=Date.now()+(r.expires_in-120)*1000;sessionStorage.setItem('g_tok',JSON.stringify({tok:G.tok,exp:G.exp}));LS('g_ok','1');if(!LS('g_hint'))fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+G.tok}}).then(x=>x.json()).then(j=>{if(j.user&&j.user.emailAddress)LS('g_hint',j.user.emailAddress)}).catch(()=>{});ok(G.tok)},
@@ -717,6 +727,8 @@ async function gAdd(){
  }catch(e){G.err=String(e.message||e);render()}
 }
 async function gLink(id){
+ if(NAT){try{if(!gOk())await gToken('');const r=await fetch('https://www.googleapis.com/drive/v3/files/'+id+'?supportsAllDrives=true&fields=id',{headers:{Authorization:'Bearer '+G.tok}});
+  if(!r.ok){toast('Эту папку сначала подключи на сайте в Chrome (кнопка там же), потом нажми здесь ещё раз');return}gSetLinked([...gLinked(),id]);G.err='';render();gSync()}catch(e){G.err=String(e.message||e);render()}return}
  try{const f=await gPick(id);if(!f)return;if(f.id!==id){toast(gx().other);return}gSetLinked([...gLinked(),id]);G.err='';render();gSync()}catch(e){G.err=String(e.message||e);render()}
 }
 async function gFolder(d,path,parent){
@@ -793,7 +805,7 @@ document.addEventListener('click',async e=>{
  const tab=e.target.closest('.tabs a');
  if(tab&&GCFG()&&!gOk()&&LS('g_ok')&&LS('g_hint')&&!G.asking&&gDests().some(d=>gLinked().includes(d.id)&&(gPending(d).length||gInboxWait(d)))){G.asking=1;gToken('').then(()=>setTimeout(gSync,1500)).catch(()=>{}).finally(()=>G.asking=0);return}
  const el=e.target.closest('#gAdd,[data-glink],[data-gdel],[data-grun],#syncNow,#saveRec');if(!el||!GCFG())return;
- if(el.id==='gAdd')return gAdd();
+ if(el.id==='gAdd'){if(NAT){toast('Новую папку добавь на сайте в Chrome, здесь она появится сама');return}return gAdd()}
  if(el.dataset.grun){G.err='';G.last='';try{if(!gOk())await gToken('');}catch(err){G.err=String(err.message||err);render();return}G.last=gx().started;render();await gSync();return}
  if(el.dataset.glink)return gLink(el.dataset.glink);
  if(el.dataset.gdel){if(!await ask(gx().askDel))return;gCfg.dests=gDests().filter(d=>d.id!==el.dataset.gdel);gSetLinked(gLinked().filter(x=>x!==el.dataset.gdel));await gSaveCfg();render();return}
@@ -814,7 +826,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v36 (16.12.2026)</p>`;
+ <p class="note" style="text-align:center">Giunti · v37 (16.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -961,7 +973,10 @@ function stampLines(f,slot,gps,addr,ts){
  return [city||work||'—',addr||f.address||'',city?work:'',gps?`Lat ${(+gps.lat).toFixed(6)}, Long ${(+gps.lng).toFixed(6)}`:'GPS —',d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+tzs,LS('company')?'Ditta: '+LS('company'):'',gps?`maps.google.com/?q=${(+gps.lat).toFixed(6)},${(+gps.lng).toFixed(6)}`:''].filter(Boolean);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function natSave(blob,name){const res=NAT.saveJpeg(await b64(blob),name);if(res!=='ok')throw new Error(res);return true}
 async function toGallery(blob,name){
+ if(NAT){try{await natSave(blob,name);toast('✓ Галерея → Giunti');return true}catch(e){toast('Галерея: '+(e.message||e));return false}}
  const file=new File([blob],name,{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return true}catch(e){if(e&&e.name==='AbortError')return false}}
  const u=URL.createObjectURL(blob);const el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true;
@@ -1048,9 +1063,10 @@ const glx=()=>GLX[UI]||GLX.ru;
 const galTodo=()=>((inbox&&inbox.photos)||[]).filter(p=>!p.gal);
 function galBlock(){const L=glx();const all=(inbox&&inbox.photos)||[];if(!all.length)return '';const n=galTodo().length;if(n)setTimeout(()=>galFiles(galTodo()).catch(()=>{}),300);
  return `<div style="margin-top:12px;display:grid;gap:8px"><b>${esc(L.h)}</b><p class="note">${esc(n?L.n(n,all.length):L.none)}</p>
- ${n?`${navigator.canShare?`<button class="btn pri" id="galShare">${esc(L.sh(Math.min(n,10)))}</button><p class="note">${esc(L.shTip)}</p>`:''}<button class="btn" id="galAll">${esc(L.dl(Math.min(n,6)))}</button>`:''}<button class="btn sm" id="galReset" style="justify-self:start">${esc(L.again)}</button>${galBad().length?`<button class="btn sm" id="galDelBad" style="justify-self:start;color:#c0392b">🗑 Удалить снимки, которые не открываются (${galBad().length})</button>`:''}<p class="note">${esc(L.tip)}</p></div>`}
+ ${n&&NAT?`<button class="btn pri" id="galNat">⬇ В Галерею (${n})</button>`:''}${n&&!NAT?`${navigator.canShare?`<button class="btn pri" id="galShare">${esc(L.sh(Math.min(n,10)))}</button><p class="note">${esc(L.shTip)}</p>`:''}<button class="btn" id="galAll">${esc(L.dl(Math.min(n,6)))}</button>`:''}<button class="btn sm" id="galReset" style="justify-self:start">${esc(L.again)}</button>${galBad().length?`<button class="btn sm" id="galDelBad" style="justify-self:start;color:#c0392b">🗑 Удалить снимки, которые не открываются (${galBad().length})</button>`:''}<p class="note">${esc(L.tip)}</p></div>`}
 async function galMark(ids){if(!inbox||!ids.length)return;const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;for(const p of cur.photos||[])if(ids.includes(p.id))p.gal=1;cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur)}
 const galCache={},galTried=new Set();async function galFiles(ps){const out=[];for(const p of ps){if(galCache[p.id]){out.push({p,file:galCache[p.id]});continue}try{const b=await gBlob(p);const f0={r:p.lab?String(+p.lab.r):'',type:p.lab?'ROE':'OTHER',nums:p.lab?p.lab.n:''};galCache[p.id]=new File([b],phName(f0,{slot:'extra',ts:p.ts}),{type:'image/jpeg'});out.push({p,file:galCache[p.id]})}catch(e){console.warn('gal',e);if(!galTried.has(p.id)){galTried.add(p.id);clearTimeout(galFiles.t);galFiles.t=setTimeout(()=>{if(location.hash==='#set')render()},500)}}}return out}
+document.addEventListener('click',async e=>{if(!e.target.closest('#galNat'))return;e.preventDefault();const ps=galTodo();const fs=await galFiles(ps);const done=[];for(const x of fs){try{await natSave(x.file,x.file.name);done.push(x.p.id)}catch(err){toast('Галерея: '+(err.message||err));break}}await galMark(done);toast('✓ Галерея: '+done.length);render()});
 const galBad=()=>((inbox&&inbox.photos)||[]).filter(p=>galTried.has(p.id)&&!galCache[p.id]);
 document.addEventListener('click',async e=>{if(!e.target.closest('#galDelBad')||!inbox)return;e.preventDefault();const bad=new Set(galBad().map(p=>p.id));if(!bad.size)return;
  const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;cur.photos=(cur.photos||[]).filter(p=>!bad.has(p.id));cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);camBadge();toast('Удалено: '+bad.size);render()});
@@ -1076,7 +1092,8 @@ async function camShot(file){
   const cur=JSON.parse(JSON.stringify(inbox||{photos:[]}));delete cur.id;cur.type='INBOX';cur.photos=cur.photos||[];
   cur.photos.push({id:a.id,url:a.url||('/_blob/'+a.id),lat:gps?gps.lat:'',lng:gps?gps.lng:'',ts,addr,lab:lab||null,slot:'extra'});cur.updated=Date.now();
   inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);
-  if(LS('galAuto')!=='0')toastBtn(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''),'⬇ '+t.x.galSave,()=>toGallery(blob,nm).then(ok=>ok&&galMark([a.id])));else toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''));
+  if(NAT){let ok=false;try{ok=await natSave(blob,nm)}catch(e){toast('Галерея: '+(e.message||e))}if(ok){await galMark([a.id]);toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:'')+' · ✓ Галерея')}}
+  else if(LS('galAuto')!=='0')toastBtn(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''),'⬇ '+t.x.galSave,()=>toGallery(blob,nm).then(ok=>ok&&galMark([a.id])));else toast(t.x.camOk(lab?`R${+lab.r} · ${lab.n}`:''));
   if(gOk())setTimeout(gSync,2000);
  }catch(e){console.warn('cam',e);toast(t.uplErr)}finally{camBusy--;camBadge()}
 }

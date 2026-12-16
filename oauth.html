@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giunti · Google</title>
+<style>body{font:18px system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f3f4f6;color:#1b1b1b}main{max-width:420px;padding:24px;text-align:center}a{display:block;margin-top:20px;padding:18px;border-radius:14px;background:#eec643;color:#1b1b1b;font-weight:700;text-decoration:none}</style>
+<main><p id="m">Возвращаюсь в приложение Giunti…</p><a id="b" href="#">Вернуться в Giunti</a></main>
+<script>
+var h=location.hash.replace(/^#/,'');
+var u='intent://auth?'+h+'#Intent;scheme=giunti;package=io.github.tykhonovd.giunti;end';
+document.getElementById('b').href=u;
+if(!/access_token=/.test(h)){document.getElementById('m').textContent='Google не дал доступ: '+(new URLSearchParams(h).get('error')||'нет ответа')+'. Вернись в приложение и попробуй ещё раз.'}
+location.replace(u);
+</script></html>

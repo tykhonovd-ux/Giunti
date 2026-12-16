@@ -1,0 +1,35 @@
+name: apk
+on:
+  push:
+    branches: [main]
+    paths: ['app-android/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - name: SDK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" || true
+      - name: Build
+        working-directory: app-android
+        run: |
+          npm ci
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+          ls -la app/build/outputs/apk/debug/
+      - name: Release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          f=$(ls app-android/android/app/build/outputs/apk/debug/*.apk | head -1)
+          cp "$f" giunti.apk
+          tag=apk-${{ github.run_number }}
+          gh release create "$tag" giunti.apk --title "Giunti APK ${{ github.run_number }}" --notes "APK для Android. Установка: скачать и открыть файл." --latest
