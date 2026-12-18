@@ -827,11 +827,13 @@ function settingsView0(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v40 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
+ <p class="note" style="text-align:center">Giunti · v41 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
-function impCount(){const have=Object.fromEntries(recs.map(x=>[x.id,x]));return (impAll||[]).filter(x=>!have[x.id]||(x.fix&&Object.keys(x.fix).some(k=>have[x.id][k]!==x.fix[k]))).length}
+const nrm=s=>String(s||'').replace(/\s+/g,'');
+const impDup=(x,list)=>x.dedupe&&list.some(y=>y.id!==x.id&&y.type===x.type&&String(y.r||'')===String(x.r||'')&&nrm(y.nums)===nrm(x.nums)&&(x.dedupe==='trn'||y.date===x.date));
+function impCount(){const have=Object.fromEntries(recs.map(x=>[x.id,x]));return (impAll||[]).filter(x=>(!have[x.id]&&!impDup(x,recs))||(x.fix&&Object.keys(x.fix).some(k=>have[x.id][k]!==x.fix[k]))).length}
 async function doImport(){
  const b=$('#impOld');if(b)b.disabled=true;
  try{const r=await fetch('import.json',{cache:'no-store'});const all=await r.json();
