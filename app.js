@@ -127,7 +127,12 @@ const ask=x=>new Promise(r=>{$('#dlgT').textContent=x;$('#dlg').hidden=false;$('
 /* номера: "26:29", "43:48-51:53", "39,40,41:43" */
 function nums(s){const out=new Set();String(s||'').split(/[\s,;\-–]+/).forEach(x=>{const m=x.match(/^(\d+)(?::(\d+))?$/);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(b<a)[a,b]=[b,a];if(b-a>400)b=a+400;for(let i=a;i<=b;i++)out.add(i)});return out}
 const ag=r=>(+r.ag||0)||(+r.q||0)*4;
-const rKey=r=>String(r.r||'').replace(/^\s*R\s*/i,'').trim();
+const rNum=r=>String(r.r||'').replace(/^\s*A?R\s*/i,'').trim();
+/* шкаф = номер + город: AR13 в Vago и AR13 в Valdagno разные. «Домашний» город номера (самый частый) и записи без города дают просто «13», другой город даёт «13 Valdagno» */
+let homeC={},homeN=-1,homeR=null;
+function cabHome(){if(homeR===recs&&homeN===recs.length)return homeC;const cnt={};for(const x of recs){const n=rNum(x);const c=String(x.city||'').trim();if(!n||!c)continue;(cnt[n]=cnt[n]||{})[c]=(cnt[n][c]||0)+1}
+ homeC={};for(const n in cnt){homeC[n]=Object.entries(cnt[n]).sort((p,q)=>q[1]-p[1])[0][0]}homeR=recs;homeN=recs.length;return homeC}
+const rKey=r=>{const n=rNum(r);if(!n)return '';const c=String(r.city||'').trim();if(!c)return n;const h=cabHome()[n];return !h||h===c?n:n+' '+c};
 
 let cabDocs={};let db=null,assets=null,downloads=null,recs=[],ready=false,offline=false;
 const st={q:'',type:'',r:'',status:'',month:'',repMonth:today().slice(0,7),lang:LS('lang')||'it',mapR:''};
@@ -149,15 +154,15 @@ function render(name=curView()){
 // шкафы по дате добавления (первая запись этого R), старые сверху, новые внизу
 const allR=()=>{const first={};for(const r of recs){const k=rKey(r);if(!k)continue;const d=r.date||'9999';if(!first[k]||d<first[k])first[k]=d}return Object.keys(first).sort((a,b)=>first[a].localeCompare(first[b])||(+a||1e9)-(+b||1e9))};
 function filtered(){
- const q=st.q.trim().toLowerCase();const qn=/^\d+$/.test(q)?+q:null;const qr=q.match(/^r\s*(\d+)$/);
+ const q=st.q.trim().toLowerCase();const qn=/^\d+$/.test(q)?+q:null;const qr=q.match(/^a?r\s*(\d+)$/);
  return recs.filter(r=>{
   if(st.type&&r.type!==st.type)return false;
   if(st.r&&rKey(r)!==st.r)return false;
   if(st.status&&r.status!==st.status)return false;
   if(st.month&&!(r.date||'').startsWith(st.month))return false;
   if(!q)return true;
-  if(qr)return rKey(r)===qr[1];
-  if(qn!==null&&(nums(r.nums).has(qn)||rKey(r)===q))return true;
+  if(qr)return rNum(r)===qr[1];
+  if(qn!==null&&(nums(r.nums).has(qn)||rNum(r)===q))return true;
   const names=Object.values(I18N).map(L=>L.T[r.type]).join(' ');
   return [r.address,r.city,r.notes,r.who,r.type,names,r.nums,(r.flags||[]).join(' '),'r'+rKey(r),'ar'+rKey(r)].join(' ').toLowerCase().includes(q);
  }).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
@@ -679,7 +684,7 @@ const gRs=d=>String(d.rs||'').split(/[\s,;]+/).map(x=>x.replace(/^R/i,'')).filte
 function gMatch(d,r){
  if(d.since&&(r.date||'')<d.since)return false;
  if(d.city&&!String(r.city||'').toLowerCase().includes(d.city.toLowerCase()))return false;
- const rs=gRs(d);if(rs.length&&!rs.includes(String(rKey(r))))return false;return true;
+ const rs=gRs(d);if(rs.length&&!rs.includes(String(rNum(r))))return false;return true;
 }
 const gHas=(p,id)=>p.drive&&typeof p.drive==='object'&&p.drive[id];
 function gPending(d){const out=[];for(const r of recs){if(!r.photos||!gMatch(d,r))continue;r.photos.forEach((p,k)=>{if(!gHas(p,d.id)&&/^(https?:|imp\/)/.test(String(p.url)))out.push([r,p,k])})}return out}
@@ -832,7 +837,7 @@ function settingsView0(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v42 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
+ <p class="note" style="text-align:center">Giunti · v43 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
@@ -1057,7 +1062,7 @@ const OX={ru:{found:(r,n)=>`На наклейке: AR${r}, № ${n}. Подст�
 const ox=()=>OX[UI]||OX.ru;
 const numsHas=(nums,n)=>String(nums||'').split(/[-,;\s]+/).some(p=>{const m=p.match(/^(\d+)(?::(\d+))?$/);return m&&+n>=+m[1]&&+n<=+(m[2]||m[1])});
 function findByLabel(r,n,day){
- const c=recs.filter(x=>x.type==='ROE'&&rKey(x)===String(+r)&&numsHas(x.nums,n));
+ const c=recs.filter(x=>x.type==='ROE'&&rNum(x)===String(+r)&&numsHas(x.nums,n)).sort((p,q)=>(String(q.city||'')===(LS('city')||'')?1:0)-(String(p.city||'')===(LS('city')||'')?1:0));
  return c.find(x=>x.date===day)||c.sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0]||null;
 }
 /* камера на нижней панели: только снимаем (плашка, GPS, наклейка как подсказка), разбор потом в «Разобрать фото» */
