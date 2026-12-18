@@ -184,7 +184,7 @@ function list(){
   <input class="in" id="fM" type="month" value="${esc(st.month)}" aria-label="${esc(t.month)}">
  </div>
  <p class="note">${esc(t.count(rs.length,recs.length)+(st.r?t.atR(st.r,roeN.length,roeN.reduce((s,r)=>s+(+r.q||0),0)):''))}</p>
- ${rs.length?rs.map(entry).join(''):`<div class="empty">${esc(recs.length?t.noFound:t.emptyJ)}</div>`}`;
+ ${rs.length?'<div class="entries">'+rs.map(entry).join('')+'</div>':`<div class="empty">${esc(recs.length?t.noFound:t.emptyJ)}</div>`}`;
 }
 function tree(){
  if(!recs.length)return `<div class="empty">${esc(t.noRec)}</div>`;
@@ -816,7 +816,8 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{if(e.target.id==='company'){LS('company',e.target.value.trim());toast(t.saved||'OK');return}if(e.target.id==='treeCity'){LS('treeCity',e.target.value);render();return}if(e.target.id==='galAuto')LS('galAuto',e.target.checked?'1':'0')});
 document.addEventListener('change',async e=>{const f=e.target.dataset&&e.target.dataset.gf;if(!f)return;const id=e.target.closest('[data-gd]').dataset.gd;const d=gDests().find(x=>x.id===id);if(!d)return;d[f]=e.target.value.trim();await gSaveCfg();render()});
 setInterval(()=>{if(gOk())gSync()},120000);
-function settingsView(){
+function settingsView(){return '<div class="setgrid">'+settingsView0()+'</div>'}
+function settingsView0(){
  const S=window.SBX?SBX.status():{};const X=t.x;const hasOld=recs.some(r=>r.id==='h000')&&cabDocs['28']&&cabDocs['28'].plan&&cabDocs['12']&&cabDocs['12'].plan;if(impAll===null)checkImp();const impNew=impCount();
  return `<div class="exp"><h3>${esc(X.acc)}</h3><dl class="kv"><dt>${esc(X.who2)}</dt><dd>${esc(S.email||'—')}</dd><dt>${esc(X.online)}</dt><dd>${esc(S.online?X.yes2:X.no2)}</dd><dt>${esc(X.pend)}</dt><dd>${S.pending||0}</dd></dl>
   <div class="g2" style="margin-top:10px"><button class="btn" id="syncNow">${esc(X.sync)}</button><button class="btn dang" id="logout">${esc(X.logout)}</button></div></div>
@@ -826,7 +827,7 @@ function settingsView(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v39 (17.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
+ <p class="note" style="text-align:center">Giunti · v40 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
