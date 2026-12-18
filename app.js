@@ -610,11 +610,11 @@ function bulkDraw(){
    <div style="display:flex;gap:4px;overflow-x:auto">${g.items.map((x,xi)=>`<figure style="margin:0;text-align:center">${x.th?`<img src="${esc(x.th)}" alt="" style="height:64px;border-radius:6px">`:'<div style="width:48px;height:64px;background:#ddd;border-radius:6px"></div>'}<figcaption class="note" style="font-size:11px">${x.ts?hm(x.ts):''}${xi?` <button class="btn sm" data-bsplit="${gi}:${xi}" title="${esc(B.split)}">✂</button>`:''}</figcaption></figure>`).join('')}</div>
    <div class="note">${esc(g.nodate?B.noDate:fmtD(g.day)+' · '+hm(g.items[0].ts)+(g.items.length>1?'–'+hm(g.items[g.items.length-1].ts):''))} · ${esc(B.photos(g.items.length))} · ${gps?'GPS':esc(B.noGps)}${g.lab?` · 🏷 <b>AR${esc(+g.lab.r)} · ${esc(g.lab.n)}</b>`:''}${g.c?` · <a href="${gmaps(g.c.lat,g.c.lng)}" target="_blank" rel="noopener">🗺</a>`:''}</div>
    <div class="g2"><label>${esc(B.date)}<input class="in" type="date" data-bday="${gi}" value="${esc(g.day)}"></label>
-   <label>&nbsp;<select data-brec="${gi}"><option value="">${esc(rs.length?B.skip:B.none)}</option>${rs.map(r=>`<option value="${esc(r.id)}"${g.rec===r.id?' selected':''}>${esc(recLabel(r))}</option>`).join('')}${['ROE','MUFOLA','ARMADIO'].map(ty=>`<option value="new:${ty}"${g.rec==='new:'+ty?' selected':''}>+ ${esc(B.nw)} ${esc(t.T[ty])}</option>`).join('')}</select></label></div></div>`}).join('');
+   <label>&nbsp;<select data-brec="${gi}"><option value="">${esc(rs.length?B.skip:B.none)}</option><option value="del"${g.rec==='del'?' selected':''}>🗑 ${esc(UI==='it'?'Elimina queste foto':UI==='en'?'Delete these photos':'Удалить эти снимки')}</option>${rs.map(r=>`<option value="${esc(r.id)}"${g.rec===r.id?' selected':''}>${esc(recLabel(r))}</option>`).join('')}${['ROE','MUFOLA','ARMADIO'].map(ty=>`<option value="new:${ty}"${g.rec==='new:'+ty?' selected':''}>+ ${esc(B.nw)} ${esc(t.T[ty])}</option>`).join('')}</select></label></div></div>`}).join('');
  const go=$('#bulkGo');if(go)go.disabled=!BULK.groups.some(g=>g.rec);
 }
 async function bulkGo(){
- const B=bx();if(!BULK)return;const todo=BULK.groups.filter(g=>g.rec);const total=todo.reduce((s,g)=>s+g.items.length,0);
+ const B=bx();if(!BULK)return;const dels=new Set(BULK.groups.filter(g=>g.rec==='del').flatMap(g=>g.items.filter(x=>x.p).map(x=>x.p.id)));const todo=BULK.groups.filter(g=>g.rec&&g.rec!=='del');const total=todo.reduce((s,g)=>s+g.items.length,0);
  const go=$('#bulkGo');if(go)go.disabled=true;let n=0,ok=0;const touched=new Set();const usedIn=new Set();
  for(const g of todo){let r0=recs.find(r=>r.id===g.rec);
   if(!r0&&String(g.rec).startsWith('new:')){const ty=g.rec.slice(4);const L0=ty==='ROE'&&g.lab;r0={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:ty,date:g.day||today(),city:LS('city')||'',place:'',nums:L0?g.lab.n:'',r:L0?String(+g.lab.r):'',q:L0?'1':'',ag:'',cables:'',cassettes:'',conn:'',status:'done',flags:[],notes:B.fromPh,address:'',who:LS('who')||'',lat:'',lng:'',photos:[],created:Date.now()}}
@@ -625,6 +625,7 @@ async function bulkGo(){
    try{const a=x.p?{id:x.p.id,url:x.p.url}:await assets.upload(await shrink(x.f));r.photos.push({slot:bySlot?slots[k]:'extra',id:a.id,url:a.url,lat:x.lat||'',lng:x.lng||'',ts:x.ts||Date.now(),src:x.src,...(x.p&&x.p.drive?{drive:x.p.drive,dsm:x.p.dsm}:{})});ok++;if(x.p)usedIn.add(x.p.id)}catch(e){toast(t.uplErr)}}
   if(!r.lat&&g.c){r.lat=+g.c.lat.toFixed(6);r.lng=+g.c.lng.toFixed(6)}
   r.updated=Date.now();const {id,...body}=r;await db.collection('jobs').doc(id).set(body);touched.add(id)}
+ dels.forEach(id=>usedIn.add(id));
  if(usedIn.size&&inbox){const cur=JSON.parse(JSON.stringify(inbox));delete cur.id;cur.photos=(cur.photos||[]).filter(p=>!usedIn.has(p.id));cur.updated=Date.now();inbox={id:inboxId(),...cur};await db.collection('jobs').doc(inboxId()).set(cur);camBadge()}
  toast(B.done(ok,touched.size));BULK=null;closeSheet();render();if(gOk())setTimeout(gSync,3000);
 }
@@ -827,7 +828,7 @@ function settingsView0(){
  ${driveBlock()}
  <div class="exp"><h3>${esc(X.bak)}</h3><div class="g2"><button class="btn" id="bakX">${esc(X.bakX)}</button><button class="btn" id="bakJ">${esc(X.bakJ)}</button></div><p class="note">${esc(X.bakNote)}</p></div>
  <div class="exp"><h3>${esc(X.inst)}</h3><p class="note">${esc(X.instNote)}</p></div>
- <p class="note" style="text-align:center">Giunti · v41 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
+ <p class="note" style="text-align:center">Giunti · v42 (18.12.2026)${window.GiuntiNative?' · APK':''}</p>`;
 }
 let impAll=null;
 async function checkImp(){impAll=[];try{const r=await fetch('import.json',{cache:'no-store'});impAll=(await r.json()).filter(x=>x.type!=='CABDOCS')}catch(e){}if(impCount())render()}
