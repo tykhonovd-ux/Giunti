@@ -162,7 +162,9 @@ window.SBX={
  status:()=>({online:navigator.onLine,pending:outbox.length,email:user&&user.email,member,configured:!!sb}),
  signOut:async()=>{try{await sb.auth.signOut()}catch(e){}localStorage.removeItem('sb_user');localStorage.removeItem('sb_cache');location.reload()},
  sync:refresh,
- importJSON:async list=>{const have=merged();const all=Object.entries(have).map(([id,v])=>({id,...v}));const nrm=s=>String(s||'').replace(/\s+/g,'');let n=0;for(const r of list){if(!r.id)continue;const {id,fix,dedupe,...doc}=r;if(!have[id]&&dedupe&&all.some(y=>y.id!==id&&y.type===doc.type&&String(y.r||'')===String(doc.r||'')&&nrm(y.nums)===nrm(doc.nums)&&(dedupe==='trn'||y.date===doc.date)))continue;if(have[id]){if(fix&&Object.keys(fix).some(k=>have[id][k]!==fix[k])){outbox.push({op:'set',id,doc:{...have[id],...fix,updated:Date.now()}});n++}continue}outbox.push({op:'set',id,doc});n++}saveLocal();emit(true);await flush();return n},
+ importJSON:async list=>{const have=merged();const all=Object.entries(have).map(([id,v])=>({id,...v}));const nrm=s=>String(s||'').replace(/\s+/g,'');let n=0;for(const r of list){if(!r.id)continue;const {id,fix,dedupe,addPh,...doc}=r;const dupY=dedupe?all.find(y=>y.id!==id&&y.type===doc.type&&String(y.r||'')===String(doc.r||'')&&nrm(y.nums)===nrm(doc.nums)&&(dedupe==='trn'||y.date===doc.date)):null;
+ if(addPh){const tid=have[id]?id:dupY?dupY.id:null;if(tid){const cur=have[tid];const ids=new Set((cur.photos||[]).map(p=>p.id));const add=addPh.filter(p=>!ids.has(p.id));if(add.length){outbox.push({op:'set',id:tid,doc:{...cur,photos:[...(cur.photos||[]),...add],updated:Date.now()}});n++}continue}else doc.photos=[...(doc.photos||[]),...addPh]}
+ if(!have[id]&&dupY)continue;if(have[id]){if(fix&&Object.keys(fix).some(k=>have[id][k]!==fix[k])){outbox.push({op:'set',id,doc:{...have[id],...fix,updated:Date.now()}});n++}continue}outbox.push({op:'set',id,doc});n++}saveLocal();emit(true);await flush();return n},
  dump:()=>merged(),
  // документ из закрытой папки docs: сначала с телефона, потом с сервера (и сохраняем на телефоне)
  docBlob:async(id,url)=>{

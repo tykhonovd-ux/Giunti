@@ -5821,16 +5821,61 @@
 "r": "28",
 "status": "done",
 "city": "Valdagno",
-"notes": "Из журнала (2.12): FATO, 4 cavi, 28 AG.",
+"notes": "Из журнала (2.12): FATO, 4 cavi, 28 AG. Та же муфта, что 18.11 (тогда 2 cavi, 16 AG).",
 "flags": [],
 "photos": [],
 "created": 1797612178776,
 "updated": 1797612178776,
 "who": "",
-"dedupe": "trn",
+"dedupe": "date",
 "ag": "28",
 "cables": "4",
-"q": ""
+"q": "",
+"addPh": [
+{
+"slot": "pozz",
+"id": "imp-IMG_6085",
+"url": "imp/2026-12-02/IMG_6085.jpg",
+"lat": "45.634501",
+"lng": "11.298227",
+"ts": 1796227641000
+},
+{
+"slot": "cass",
+"id": "imp-IMG_5976",
+"url": "imp/2026-12-02/IMG_5976.jpg",
+"lat": "45.634555",
+"lng": "11.298722",
+"ts": 1796227440000
+},
+{
+"slot": "cass",
+"id": "imp-IMG_5928",
+"url": "imp/2026-12-02/IMG_5928.jpg",
+"lat": "45.634433",
+"lng": "11.298285",
+"ts": 1796227445000
+},
+{
+"slot": "cass",
+"id": "imp-IMG_6240",
+"url": "imp/2026-12-02/IMG_6240.jpg",
+"lat": "45.634555",
+"lng": "11.298722",
+"ts": 1796227449000
+},
+{
+"slot": "cass",
+"id": "imp-IMG_6195",
+"url": "imp/2026-12-02/IMG_6195.jpg",
+"lat": "45.634555",
+"lng": "11.298722",
+"ts": 1796227452000
+}
+],
+"address": "Via Aldo Moro, Belfiore",
+"lat": "45.634555",
+"lng": "11.298722"
 },
 {
 "id": "j3-02",
