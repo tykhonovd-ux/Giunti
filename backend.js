@@ -19,6 +19,9 @@ const LSget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cache=LSget('sb_cache',{});      // id -> doc (последнее известное с сервера)
 let outbox=LSget('sb_outbox',[]);    // [{op:'set'|'del',id,doc}]
+// фото, уже загруженные на сервер: ключ -> ссылка (нужно, если запись изменили во время отправки)
+let uploaded=LSget('sb_uploaded',{});
+const markUp=(k,url)=>{uploaded[k]=url;const ks=Object.keys(uploaded);if(ks.length>500)delete uploaded[ks[0]];LSset('sb_uploaded',uploaded)};
 const saveLocal=()=>{LSset('sb_cache',cache);LSset('sb_outbox',outbox)};
 
 /* ---------- IndexedDB for photos taken offline ---------- */
@@ -101,25 +104,29 @@ async function uploadBlob(key,blob,bucket){
 async function flush(){
  if(flushing)return flushing;
  flushing=(async()=>{
-  while(outbox.length&&sb&&navigator.onLine){
-   const o=outbox[0];
+  const failed=new Set();let lastErr=null;
+  while(sb&&navigator.onLine){
+   const o=outbox.find(x=>!failed.has(x));if(!o)break;
+   try{
    if(o.op==='set'){
     // сначала догружаем фото, снятые без связи
     for(const p of (o.doc.photos||[])){
-     if(String(p.url).startsWith('pending:')){const k=p.url.slice(8);const b=await getBlob(k);
-      if(b){p.url=await uploadBlob(k,b);p.id=k;await delBlob(k).catch(()=>{})}}
+     if(String(p.url).startsWith('pending:')){const k=p.url.slice(8);if(uploaded[k]){p.url=uploaded[k];p.id=k;continue}const b=await getBlob(k);
+      if(b){p.url=await uploadBlob(k,b);p.id=k;markUp(k,p.url);await delBlob(k).catch(()=>{})}}
     }
     for(const p of (o.doc.files||[])){
-     if(String(p.url).startsWith('pending:')){const k=p.url.slice(8);const b=await getBlob(k);
-      if(b){p.url=await uploadBlob(k,b,'docs');await delBlob(k).catch(()=>{})}}
+     if(String(p.url).startsWith('pending:')){const k=p.url.slice(8);if(uploaded[k]){p.url=uploaded[k];continue}const b=await getBlob(k);
+      if(b){p.url=await uploadBlob(k,b,'docs');markUp(k,p.url);await delBlob(k).catch(()=>{})}}
     }
     const {error}=await sb.from('jobs').upsert({id:o.id,doc:o.doc,updated_at:new Date().toISOString()});
     if(error)throw error;cache[o.id]=o.doc;
    }else{
     const {error}=await sb.from('jobs').delete().eq('id',o.id);if(error)throw error;delete cache[o.id];
    }
-   outbox.shift();saveLocal();
+   outbox=outbox.filter(x=>x!==o);saveLocal();
+   }catch(e){failed.add(o);lastErr=e;if(/fetch|network/i.test(String(e&&e.message||e)))break}
   }
+  if(lastErr)throw lastErr;
  })().then(()=>true).catch(e=>{console.warn('sync',e);return false}).then(okRun=>{flushing=null;emit(false);if(okRun&&outbox.length&&sb&&navigator.onLine)setTimeout(flush,300)});
  return flushing;
 }
